@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Avaibe SOC · Security Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.27.0/lib/msal-browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#07060c;--bg2:#0d0b16;--panel:rgba(20,16,34,.72);--panel2:rgba(28,22,48,.85);--line:rgba(160,120,255,.14);--line2:rgba(255,255,255,.06);
+  --ink:#ece9f7;--muted:#8e93a8;--dim:#5b6478;
+  --p:#8000ff;--p2:#b46bff;--cyan:#2ee6d6;--green:#22e58b;--amber:#ffb020;--red:#ff4d6d;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font:14px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(128,0,255,.22),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(46,230,214,.10),transparent 60%),
+  linear-gradient(rgba(160,120,255,.045) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(160,120,255,.045) 1px,transparent 1px) 0 0/44px 44px}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px)}
+a{color:var(--p2);text-decoration:none}a:hover{color:var(--cyan)}
+button,select{font:inherit;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;padding:7px 13px;cursor:pointer;transition:.15s}
+button:hover,select:hover{border-color:rgba(180,107,255,.5);background:rgba(128,0,255,.12)}
+select option{background:#151021}
+button.primary{background:linear-gradient(135deg,#8000ff,#a640ff);border-color:transparent;font-weight:700;box-shadow:0 0 24px rgba(128,0,255,.45)}
+.mono{font-family:var(--mono)}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:0 22px;height:62px;background:rgba(7,6,12,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px;font-size:17px;color:#fff}
+.brand svg{width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(128,0,255,.7))}
+.brand small{font-family:var(--mono);font-weight:500;font-size:11px;color:var(--p2);letter-spacing:2px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;margin-left:4px}
+.live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--green);padding:4px 10px;border-radius:99px;background:rgba(34,229,139,.08);border:1px solid rgba(34,229,139,.25)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.top .sp{flex:1}
+.clock{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.stamp{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.user{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;background:linear-gradient(135deg,#8000ff,#2ee6d6)}
+/* layout */
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100vh - 62px)}
+.side{position:sticky;top:62px;height:calc(100vh - 62px);padding:22px 14px;border-right:1px solid var(--line);background:rgba(10,8,18,.55)}
+.side .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:2px;color:var(--dim);margin:6px 10px 10px}
+.side a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--muted);font-weight:600;font-size:13.5px;margin-bottom:2px;border:1px solid transparent}
+.side a:hover{color:#fff;background:rgba(128,0,255,.10)}
+.side a.on{color:#fff;background:linear-gradient(90deg,rgba(128,0,255,.25),rgba(128,0,255,.05));border-color:var(--line);box-shadow:inset 3px 0 0 var(--p2)}
+.side a span{width:18px;text-align:center;font-family:var(--mono);color:var(--p2)}
+.side .foot{position:absolute;bottom:18px;left:14px;right:14px;font-family:var(--mono);font-size:10.5px;color:var(--dim);line-height:1.7;padding:12px;border:1px dashed var(--line);border-radius:10px}
+.side .foot b{color:var(--green)}
+main{padding:24px 26px 60px;max-width:1400px;width:100%}
+.sec{margin-bottom:26px;scroll-margin-top:80px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.sh h2{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--p2);font-weight:700}
+.sh h2:before{content:"// ";color:var(--dim)}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;backdrop-filter:blur(10px);min-width:0;box-shadow:0 0 0 1px rgba(255,255,255,.02) inset,0 20px 50px -30px rgba(0,0,0,.8)}
+.panel:before{content:"";position:absolute;inset:-1px;border-radius:16px;padding:1px;background:linear-gradient(135deg,rgba(180,107,255,.35),transparent 35%,transparent 65%,rgba(46,230,214,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.ph{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.muted{color:var(--muted)}.small{font-size:12px}
+/* hero */
+.hero{display:grid;grid-template-columns:300px 1fr 280px;gap:16px;margin-bottom:16px}
+.gauge{display:grid;place-items:center;text-align:center;padding:18px}
+.gwrap{position:relative;width:210px;height:210px}
+.gwrap svg{transform:rotate(-90deg)}
+.gwrap .trk{fill:none;stroke:rgba(255,255,255,.06);stroke-width:12}
+.gwrap .tick{fill:none;stroke:rgba(180,107,255,.25);stroke-width:2;stroke-dasharray:2 7}
+#gaugeVal{fill:none;stroke:url(#gg);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px rgba(160,80,255,.8))}
+.gin{position:absolute;inset:0;display:grid;place-content:center}
+.gin .n{font-family:var(--mono);font-size:46px;font-weight:700;line-height:1;color:#fff;text-shadow:0 0 18px rgba(180,107,255,.6)}
+.gin .n small{font-size:20px;color:var(--muted)}
+.gin .l{font-family:var(--mono);font-size:10.5px;letter-spacing:2px;color:var(--muted);margin-top:8px}
+.gstate{margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:2.5px;font-weight:700;padding:5px 12px;border-radius:99px;display:inline-block}
+.ok{--c:var(--green)}.warn{--c:var(--amber)}.bad{--c:var(--red)}.dim{--c:var(--dim)}
+.gstate.ok,.gstate.warn,.gstate.bad{color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.gsub{font-size:12px;color:var(--muted);margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;position:relative;background:var(--panel2);border:1px solid var(--line2);border-radius:13px;padding:14px 15px;overflow:hidden;transition:.2s}
+.tile:hover{border-color:rgba(180,107,255,.35);transform:translateY(-2px)}
+.tile:after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c,var(--p)) 30%,transparent),transparent 70%);opacity:.6}
+.tile .l{font-family:var(--mono);font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.tile .n{font-family:var(--mono);font-size:30px;font-weight:700;margin-top:6px;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile .d{font-size:12px;color:var(--muted);margin-top:4px}
+.tile.bad .n{color:var(--red);text-shadow:0 0 14px rgba(255,77,109,.45)}.tile.warn .n{color:var(--amber)}.tile.ok .n{color:var(--green)}.tile.cy .n{color:var(--cyan)}
+.up{color:var(--green)}.down{color:var(--red)}
+.tbar{height:5px;border-radius:9px;background:rgba(255,255,255,.07);margin-top:9px;overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--red));border-radius:9px}
+.tlevel{display:flex;flex-direction:column;justify-content:space-between;--c:var(--dim)}
+.tlevel.ok{--c:var(--green)}.tlevel.warn{--c:var(--amber)}.tlevel.bad{--c:var(--red)}
+.tlevel .big{font-family:var(--mono);font-size:34px;font-weight:700;letter-spacing:3px;color:var(--c);text-shadow:0 0 22px color-mix(in srgb,var(--c) 60%,transparent);margin:6px 0 10px}
+#tbars{display:flex;gap:6px;margin-bottom:12px}#tbars i{flex:1;height:8px;border-radius:3px;background:rgba(255,255,255,.07)}
+#tbars i.on{background:var(--c);box-shadow:0 0 12px var(--c)}
+.radar{position:absolute;right:16px;top:16px;width:54px;height:54px;border-radius:50%;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:repeating-radial-gradient(circle,transparent 0 8px,color-mix(in srgb,var(--c) 18%,transparent) 8px 9px);overflow:hidden}
+.radar:after{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,color-mix(in srgb,var(--c) 55%,transparent),transparent 25%);animation:sweep 3s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+/* grids */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px}
+.chartbox{position:relative;height:250px}
+.bar{display:grid;grid-template-columns:96px 1fr 64px;align-items:center;gap:12px;margin:14px 0}
+.bar .bl{font-weight:600}
+.bar .track{background:rgba(255,255,255,.06);border-radius:6px;height:10px;overflow:hidden}
+.bar .fill{height:100%;border-radius:6px;background:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 70%,transparent);transition:width 1.2s}
+.bar .v{text-align:right;font-family:var(--mono);font-size:13px}
+/* feed */
+#feed{display:grid;gap:8px;max-height:288px;overflow:auto;padding-right:4px}
+.fi{display:flex;gap:11px;padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid var(--line2);border-left:3px solid var(--c);animation:fin .4s both}
+@keyframes fin{from{opacity:0;transform:translateX(8px)}}
+.fic{font-size:17px;line-height:1.3}
+.fb{min-width:0;flex:1}.ft{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}.ft b{color:var(--c)}.ft span{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.fs{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fsub{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{padding:18px;border-radius:11px;border:1px dashed rgba(34,229,139,.3);color:var(--green);font-size:13px;text-align:center}
+/* tables */
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line2);vertical-align:top;font-size:13px}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:500;background:rgba(128,0,255,.06);cursor:pointer;user-select:none;white-space:nowrap;position:sticky;top:0}
+tbody tr{transition:background .12s}tbody tr:hover{background:rgba(128,0,255,.07)}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono);font-size:12px;text-align:right;white-space:nowrap;color:#cfcbe0}
+td.wrap{white-space:normal;max-width:340px;word-break:break-word}
+.mbar{width:70px;height:4px;border-radius:9px;background:rgba(255,255,255,.08);margin:0 0 5px auto;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--cyan))}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:600;white-space:nowrap;letter-spacing:.3px}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.p-done{color:var(--green);background:rgba(34,229,139,.1);border:1px solid rgba(34,229,139,.25)}
+.p-part{color:var(--amber);background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.25)}
+.p-open{color:var(--red);background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.28)}
+.p-risk{color:#9aa3b8;background:rgba(255,255,255,.05);border:1px solid var(--line2)}
+.sev-high{color:var(--red);background:rgba(255,77,109,.1)}.sev-medium{color:var(--amber);background:rgba(255,176,32,.1)}.sev-low,.sev-informational{color:var(--cyan);background:rgba(46,230,214,.08)}
+#alerts table th,#outAlerts table th,#geoBox table th,#rulesBox table th,#linksBox table th,#targetBox table th,#zapBox table th,#acadBox table th{position:static}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{border:none;border-radius:0;background:transparent;font-family:var(--mono);font-size:12px}
+.seg button.on{background:linear-gradient(135deg,#8000ff,#a640ff);color:#fff}
+.right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.err,.info{border-radius:12px;padding:11px 15px;margin-bottom:14px;font-size:13px}
+.err{background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.3);color:#ff9aac}
+.info{background:rgba(46,230,214,.07);border:1px solid rgba(46,230,214,.25);color:#8ff5ec}
+.note{font-size:12px;color:var(--dim);margin:8px 4px 0}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.links a{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line2);color:var(--ink);font-weight:600;font-size:13px;transition:.15s}
+.links a:hover{border-color:rgba(180,107,255,.45);background:rgba(128,0,255,.1);color:#fff}
+.links a span{font-family:var(--mono);color:var(--p2)}
+/* sign in */
+#signin{position:relative;z-index:1;min-height:calc(100vh - 62px);display:grid;place-items:center;padding:24px}
+.si{max-width:430px;text-align:center;padding:40px 36px}
+.scan{position:relative;width:120px;height:120px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+.scan:before{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(from 0deg,rgba(180,107,255,.8),transparent 30%);animation:sweep 2.6s linear infinite;-webkit-mask:radial-gradient(circle,transparent 57px,#000 58px);mask:radial-gradient(circle,transparent 57px,#000 58px)}
+.scan svg{width:54px;height:54px;filter:drop-shadow(0 0 12px rgba(128,0,255,.8))}
+.si h2{font-size:22px;margin:0 0 6px}.si .mono{color:var(--p2);font-size:11px;letter-spacing:2px}
+.obanner{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;margin-bottom:18px;background:linear-gradient(90deg,rgba(255,77,109,.18),rgba(255,77,109,.04));border:1px solid rgba(255,77,109,.45);color:#ffc2cd;animation:obpulse 2.4s ease-in-out infinite}
+.obanner.warn{background:linear-gradient(90deg,rgba(255,176,32,.16),rgba(255,176,32,.03));border-color:rgba(255,176,32,.45);color:#ffe0a3;animation:none}
+.obanner b{color:#fff}.obanner .oi{font-size:22px}.obanner a{color:inherit;text-decoration:underline;margin-left:auto;white-space:nowrap}
+@keyframes obpulse{50%{box-shadow:0 0 0 4px rgba(255,77,109,.12),0 0 28px rgba(255,77,109,.25)}}
+.obar{display:inline-block;width:64px;height:6px;border-radius:9px;background:rgba(255,255,255,.08);vertical-align:middle;margin-right:8px;overflow:hidden;position:relative}
+.obar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--green)}.obar.warn i{background:var(--amber)}.obar.bad i{background:var(--red)}
+@media (max-width:1180px){.hero{grid-template-columns:1fr 1fr}.hero .tiles{grid-column:1/-1;order:3}.g3{grid-template-columns:1fr}}
+@media (max-width:860px){.shell{grid-template-columns:1fr}.side{display:none}.hero{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.top .clock,.top .stamp{display:none}main{padding:18px 14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 1092 1092"><g fill="#a040ff"><rect x="142" y="17" width="905" height="128"/><rect x="17" y="142" width="129" height="933"/><polygon points="715,198 1057,198 1057,327 785,327 258,1072 155,997"/><rect x="929" y="198" width="128" height="742"/><rect x="713" y="632" width="134" height="133"/><rect x="590" y="942" width="343" height="133"/></g></svg>avaibe <small>SOC</small></div>
+  <span class="live"><i></i>LIVE · MICROSOFT DEFENDER</span>
+  <span class="sp"></span>
+  <span class="clock" id="clock"></span>
+  <span class="stamp" id="stamp"></span>
+  <button id="refreshBtn" hidden>⟳ Refresh</button>
+  <div class="user"><div class="av" id="uav">··</div><span id="who"></span></div>
+  <button id="signOutBtn" hidden>Sign out</button>
+</header>
+
+<div id="signin" hidden>
+  <div class="panel si">
+    <div class="scan"><svg viewBox="0 0 1092 1092"><g fill="#a040ff"><rect x="142" y="17" width="905" height="128"/><rect x="17" y="142" width="129" height="933"/><polygon points="715,198 1057,198 1057,327 785,327 258,1072 155,997"/><rect x="929" y="198" width="128" height="742"/><rect x="713" y="632" width="134" height="133"/><rect x="590" y="942" width="343" height="133"/></g></svg></div>
+    <div class="mono">AVAIBE SECURITY OPERATIONS</div>
+    <h2>Authentication required</h2>
+    <p class="muted" style="margin:0 0 24px">Sign in with your Avaibe Microsoft account. Only Global Admins, Security Admins and Security Readers can see this data.</p>
+    <button class="primary" id="signInBtn" style="width:100%;padding:12px">Sign in with Microsoft</button>
+  </div>
+</div>
+
+<div class="shell">
+<nav class="side" id="side" hidden>
+  <div class="lbl">NAVIGATION</div>
+  <a href="#overview" class="on"><span>◉</span>Overview</a>
+  <a href="#posture"><span>▲</span>Posture</a>
+  <a href="#threats"><span>⚠</span>Email threats</a>
+  <a href="#intel"><span>≋</span>Threat feed</a>
+  <a href="#mail"><span>✉</span>Flagged mail</a>
+  <a href="#outbound"><span>⇪</span>Outbound watch</a>
+  <a href="#identity"><span>◎</span>Identity &amp; data</a>
+  <a href="#actions-sec"><span>✓</span>Actions</a>
+  <a href="#links"><span>↗</span>Quick links</a>
+  <div class="foot">TENANT · avaibe.com<br>SOURCE · Graph Security API<br>STATUS · <b>● MONITORING</b></div>
+</nav>
+<main id="app" hidden>
+  <div id="msgs"></div>
+  <div id="outBanner"></div>
+
+  <section class="sec" id="overview">
+    <div class="hero">
+      <div class="panel gauge">
+        <div class="ph" style="width:100%;justify-content:center"><span>Secure Score</span></div>
+        <div class="gwrap"><svg width="210" height="210" viewBox="0 0 210 210"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8000ff"/><stop offset="1" stop-color="#2ee6d6"/></linearGradient></defs>
+          <circle cx="105" cy="105" r="98" class="tick"/><circle cx="105" cy="105" r="86" class="trk"/><circle cx="105" cy="105" r="86" id="gaugeVal" stroke-dasharray="540" stroke-dashoffset="540"/></svg>
+          <div class="gin"><div class="n"><span id="t-score">—</span><small>%</small></div><div class="l">OUT OF 100</div></div></div>
+        <span class="gstate" id="gaugeState">SCANNING</span>
+        <div class="gsub mono" id="t-score-d"></div>
+        <div class="gsub" id="compare"></div>
+      </div>
+      <div class="tiles">
+        <div class="tile" style="--c:var(--p)"><div class="l">Points</div><div class="n" id="t-points" style="font-size:24px;white-space:nowrap">—</div><div class="d" id="t-points-d"></div></div>
+        <div class="tile warn" style="--c:var(--amber)"><div class="l">Open actions</div><div class="n" id="t-open">—</div><div class="d" id="t-open-d"></div></div>
+        <div class="tile ok" style="--c:var(--green)"><div class="l">Controls done</div><div class="n" id="t-done">—</div><div class="d" id="t-done-d"></div></div>
+        <div class="tile cy" style="--c:var(--cyan)"><div class="l">Active alerts</div><div class="n" id="alertCount">—</div><div class="d">last 30 days, not resolved</div></div>
+        <div class="tile bad" style="--c:var(--red)"><div class="l">Defender trial</div><div class="n" id="t-trial">—</div><div class="d">days left · ends 14 Mar 2027</div><div class="tbar"><i id="trialBar" style="width:0"></i></div></div>
+        <div class="tile" style="--c:var(--p2)"><div class="l">Malware caught</div><div class="n" id="e-malware">—</div><div class="d">attachments blocked</div></div>
+      </div>
+      <div class="panel tlevel" id="tlevelBox">
+        <div class="radar"></div>
+        <div><div class="ph"><span>Threat level</span></div>
+          <div class="big" id="tlevel">···</div>
+          <div id="tbars"><i></i><i></i><i></i></div>
+          <div class="small muted" id="tlevelNote">Analysing email activity…</div></div>
+        <div class="note" style="margin:12px 0 0">Shows how hard Avaibe is being targeted (incoming attack volume), not whether anything was breached. It turns red at once if a dangerous click gets through.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="posture">
+    <div class="sh"><h2>Security posture</h2></div>
+    <div class="g2">
+      <div class="panel"><div class="ph"><span>Secure Score · last 90 days</span></div><div class="chartbox"><canvas id="trend"></canvas></div></div>
+      <div class="panel"><div class="ph"><span>Score by category</span></div><div id="cats"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="threats">
+    <div class="sh"><h2>Email threats</h2><div class="seg" id="range"><button data-d="7">7D</button><button data-d="30" class="on">30D</button></div></div>
+    <div id="threatMsg"></div>
+    <div class="tiles" id="threatTiles" style="margin-bottom:16px">
+      <div class="tile bad" style="--c:var(--red)"><div class="l">Phishing caught</div><div class="n" id="e-phish">—</div><div class="d">incl. impersonation</div></div>
+      <div class="tile warn" style="--c:var(--amber)"><div class="l">Fake senders</div><div class="n" id="e-imp">—</div><div class="d">outsiders using "Avaibe" or a staff name</div></div>
+      <div class="tile cy" style="--c:var(--cyan)"><div class="l">Spam filtered</div><div class="n" id="e-spam">—</div></div>
+      <div class="tile" style="--c:var(--p)"><div class="l">Quarantined</div><div class="n" id="e-quar">—</div><div class="d" id="e-total"></div></div>
+      <div class="tile bad" style="--c:var(--red)"><div class="l">Risky clicks</div><div class="n" id="e-clicks">—</div><div class="d" id="e-clicks-d"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="intel">
+    <div class="g3">
+      <div class="panel"><div class="ph"><span>Flagged emails per day</span></div><div class="chartbox"><canvas id="threatChart"></canvas></div></div>
+      <div class="panel"><div class="ph"><span>Live threat feed</span><span class="live" style="font-size:9.5px;padding:2px 8px"><i></i>REAL-TIME</span></div><div id="feed"><div class="empty" style="color:var(--muted);border-color:var(--line)">Loading…</div></div></div>
+    </div>
+    <div class="panel"><div class="ph"><span>Defender security alerts</span></div><div id="alerts" class="small"><span class="muted">—</span></div></div>
+  </section>
+
+  <section class="sec" id="mail">
+    <div class="sh"><h2>Recent flagged emails</h2>
+      <select id="fKind"><option value="">All types</option><option>Phishing</option><option>Malware</option><option>Fake sender</option><option>Spam</option><option>Blocked</option></select></div>
+    <div class="tablewrap" style="max-height:520px">
+      <table id="flagged">
+        <thead><tr><th>When</th><th>From</th><th>To</th><th>Subject</th><th>Type</th><th>What happened</th></tr></thead>
+        <tbody><tr><td colspan="6" class="muted">—</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">From Microsoft Defender's email records (inbound mail). Shows flagged mail only; nothing is stored by this page.</p>
+  </section>
+
+  <section class="sec" id="outbound">
+    <div class="sh"><h2>Outbound mail watch</h2><span class="mono small muted" id="outStamp"></span></div>
+    <div id="outMsg"></div>
+    <div class="tiles" style="margin-bottom:16px">
+      <div class="tile" style="--c:var(--p)"><div class="l">Staff sending · 24h</div><div class="n" id="o-senders">—</div><div class="d" id="o-emails"></div></div>
+      <div class="tile cy" style="--c:var(--cyan)"><div class="l">External recipients · 24h</div><div class="n" id="o-ext">—</div><div class="d" id="o-int"></div></div>
+      <div class="tile warn" style="--c:var(--amber)"><div class="l">Busiest hour</div><div class="n" id="o-peak">—</div><div class="d" id="o-peak-d"></div></div>
+      <div class="tile bad" style="--c:var(--red)"><div class="l">Flagged staff</div><div class="n" id="o-flag">—</div><div class="d" id="o-flag-d">bulk or unusual sending</div></div>
+    </div>
+    <div class="g2">
+      <div class="panel"><div class="ph"><span>Recipients per hour · last 24h</span></div><div class="chartbox"><canvas id="outChart"></canvas></div></div>
+      <div class="panel"><div class="ph"><span>Microsoft sending alerts · 30 days</span></div><div id="outAlerts" class="small"><span class="muted">—</span></div></div>
+    </div>
+    <div class="tablewrap">
+      <table id="outTable">
+        <thead><tr><th>Staff</th><th>Emails sent</th><th>External recipients</th><th>Internal recipients</th><th>Busiest hour</th><th>Daily limit used</th><th>vs normal</th><th>Status</th></tr></thead>
+        <tbody><tr><td colspan="8" class="muted">—</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">Last 24 hours of mail sent by Avaibe staff, counted per recipient (one email to 10 people = 10). <b>Watch</b> = at least 30 external or 60 internal recipients in an hour, more than 100 in a day, or 3× their normal day. <b>Bulk</b> = at the sending limit (100 external or 200 internal an hour, 200 a day), where Microsoft blocks the account and emails you. Refreshes every 5 minutes.</p>
+  </section>
+
+  <section class="sec" id="identity">
+    <div class="sh"><h2>Identity &amp; data</h2><span class="mono small muted" id="idStamp"></span></div>
+    <div id="idMsg"></div>
+    <div class="tiles" style="margin-bottom:16px">
+      <div class="tile" style="--c:var(--green)" id="t-mfa"><div class="l">Staff with strong MFA</div><div class="n" id="i-mfa">—</div><div class="d" id="i-mfa-d"></div></div>
+      <div class="tile" style="--c:var(--red)" id="t-geo"><div class="l">Sign-ins outside UAE / India · 7d</div><div class="n" id="i-geo">—</div><div class="d" id="i-geo-d"></div></div>
+      <div class="tile" style="--c:var(--amber)" id="t-rules"><div class="l">Mailbox rules changed · 7d</div><div class="n" id="i-rules">—</div><div class="d" id="i-rules-d"></div></div>
+      <div class="tile" style="--c:var(--cyan)" id="t-links"><div class="l">"Anyone" links · 7d</div><div class="n" id="i-links">—</div><div class="d" id="i-links-d"></div></div>
+      <div class="tile" style="--c:var(--p)" id="t-acad"><div class="l">Security course done</div><div class="n" id="i-acad">—</div><div class="d" id="i-acad-d"></div></div>
+    </div>
+
+    <div class="g2">
+      <div class="panel"><div class="ph"><span>MFA coverage</span><span class="small" id="mfaNote"></span></div><div class="tablewrap" style="max-height:380px;border:none"><table id="mfaTable"><thead><tr><th>Staff</th><th>MFA</th><th>Methods</th></tr></thead><tbody><tr><td colspan="3" class="muted">—</td></tr></tbody></table></div></div>
+      <div class="panel"><div class="ph"><span>Sign-ins by country · last 7 days</span></div><div id="geoBox" class="small"><span class="muted">—</span></div></div>
+    </div>
+
+    <div class="g2">
+      <div class="panel"><div class="ph"><span>Inbox &amp; forwarding rule changes</span><span class="small muted">account-takeover sign</span></div><div id="rulesBox" class="small"><span class="muted">—</span></div></div>
+      <div class="panel"><div class="ph"><span>Files shared with "Anyone" or outsiders</span></div><div id="linksBox" class="small"><span class="muted">—</span></div></div>
+    </div>
+
+    <div class="g2">
+      <div class="panel"><div class="ph"><span>Most targeted staff · phishing &amp; malware · 30d</span></div><div id="targetBox" class="small"><span class="muted">—</span></div></div>
+      <div class="panel"><div class="ph"><span>Pulled back after delivery · 30d</span><span class="small muted">may have been seen</span></div><div id="zapBox" class="small"><span class="muted">—</span></div></div>
+    </div>
+
+    <div class="panel"><div class="ph"><span>Cyber Security Essentials · completion</span><span class="small muted" id="acadDue"></span></div><div id="acadBox" class="small"><span class="muted">—</span></div></div>
+    <p class="note">Sign-in, MFA and directory data come from Microsoft Entra; mailbox rules and sharing come from the Microsoft 365 audit log, which Microsoft compiles on request (usually 5–15 minutes; the last report is reused for up to 6 hours). Nothing is stored by this page.</p>
+  </section>
+
+  <section class="sec" id="actions-sec">
+    <div class="sh"><h2>Recommended actions</h2>
+      <div class="right">
+        <select id="fStatus"><option value="open">Open only</option><option value="all">All</option><option value="done">Completed only</option></select>
+        <select id="fCat"><option value="">All categories</option></select>
+      </div></div>
+    <div class="tablewrap">
+      <table id="actions">
+        <thead><tr><th data-k="rank">#</th><th data-k="title">Action</th><th data-k="cat">Category</th><th data-k="gain">Points</th><th data-k="pct">Progress</th><th data-k="state">Status</th><th data-k="cost">Effort</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Microsoft rescans about once a day, so changes made today usually show tomorrow. Click a column to sort; click an action to open it in Defender.</p>
+  </section>
+
+  <section class="sec" id="links">
+    <div class="sh"><h2>Quick links</h2></div>
+    <div class="links">
+      <a href="https://security.microsoft.com/securescore" target="_blank" rel="noopener"><span>↗</span>Secure Score (Defender)</a>
+      <a href="https://security.microsoft.com/presetSecurityPolicies" target="_blank" rel="noopener"><span>↗</span>Preset security policies</a>
+      <a href="https://security.microsoft.com/quarantine" target="_blank" rel="noopener"><span>↗</span>Quarantine</a>
+      <a href="https://admin.exchange.microsoft.com/#/transportrules" target="_blank" rel="noopener"><span>↗</span>Mail flow rules</a>
+      <a href="https://entra.microsoft.com/#view/Microsoft_AAD_IAM/EnterpriseApplicationListBlade" target="_blank" rel="noopener"><span>↗</span>Enterprise apps</a>
+      <a href="https://claude.ai/artifact/B3crMdHNSQpcQCCRx2hzYp" target="_blank" rel="noopener"><span>↗</span>Security checklist</a>
+      <a href="https://academy.avaibe.com/" rel="noopener"><span>→</span>Avaibe Academy</a>
+      <a href="https://attendance.avaibe.com/" rel="noopener"><span>→</span>Attendance board</a>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+const CONFIG = {
+  clientId: "55833e79-a769-4d81-897d-93824a9402f0",
+  tenantId: "41385911-2567-4873-bcf2-e28193046199",
+  trialEnds: "2027-03-14",
+  historyDays: 90
+};
+const SCOPES = ["SecurityEvents.Read.All", "SecurityAlert.Read.All", "ThreatHunting.Read.All"];
+const GRAPH = "https://graph.microsoft.com/v1.0";
+const inIframe = window.self !== window.top;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const msalLib = window.msal;
+const pca = new msalLib.PublicClientApplication({
+  auth: { clientId: CONFIG.clientId, authority: `https://login.microsoftonline.com/${CONFIG.tenantId}`, redirectUri: window.location.origin + window.location.pathname },
+  cache: { cacheLocation: "localStorage" }
+});
+
+async function getToken() {
+  const account = pca.getActiveAccount() || pca.getAllAccounts()[0];
+  if (!account) throw new Error("not-signed-in");
+  pca.setActiveAccount(account);
+  try { return (await pca.acquireTokenSilent({ scopes: SCOPES, account })).accessToken; }
+  catch (e) {
+    if (e instanceof msalLib.InteractionRequiredAuthError) {
+      try { return (await pca.acquireTokenPopup({ scopes: SCOPES, account })).accessToken; }
+      catch (e2) { if (!inIframe) await pca.acquireTokenRedirect({ scopes: SCOPES, account }); throw e2; }
+    }
+    throw e;
+  }
+}
+async function signIn() {
+  if (inIframe) { const r = await pca.loginPopup({ scopes: SCOPES }); pca.setActiveAccount(r.account); start(); }
+  else await pca.loginRedirect({ scopes: SCOPES });
+}
+async function graph(path, token) {
+  const res = await fetch(path.startsWith("http") ? path : GRAPH + path, { headers: { Authorization: "Bearer " + token } });
+  if (!res.ok) {
+    let msg = res.status + " " + res.statusText;
+    try { const j = await res.json(); msg += " – " + (j.error?.message || ""); } catch {}
+    const err = new Error(msg); err.status = res.status; throw err;
+  }
+  return res.json();
+}
+async function graphAll(path, token, max = 2000) {
+  let out = [], url = path;
+  while (url && out.length < max) { const j = await graph(url, token); out = out.concat(j.value || []); url = j["@odata.nextLink"]; }
+  return out;
+}
+function msg(html, cls = "err") { $("msgs").insertAdjacentHTML("beforeend", `<div class="${cls}">${html}</div>`); }
+
+if (window.Chart) { Chart.defaults.color = "#8e93a8"; Chart.defaults.borderColor = "rgba(255,255,255,.06)"; Chart.defaults.font.family = "'JetBrains Mono', ui-monospace, monospace"; Chart.defaults.font.size = 11; }
+function setGauge(p) {
+  const r = 86, c = 2 * Math.PI * r, el = $("gaugeVal");
+  el.style.strokeDasharray = c; el.style.strokeDashoffset = c * (1 - Math.max(0, Math.min(100, p)) / 100);
+  const g = p >= 80 ? ["SECURE", "ok"] : p >= 60 ? ["MODERATE", "warn"] : ["AT RISK", "bad"];
+  $("gaugeState").textContent = g[0]; $("gaugeState").className = "gstate " + g[1];
+}
+function setThreatLevel(phish, malware, clicks, fake) {
+  const pts = clicks * 5 + malware * 3 + phish + fake * 0.5;
+  const lv = clicks > 0 || pts >= 25 ? ["HIGH", "bad", 3] : pts >= 8 ? ["ELEVATED", "warn", 2] : ["LOW", "ok", 1];
+  $("tlevel").textContent = lv[0]; $("tlevelBox").className = "panel tlevel " + lv[1];
+  document.querySelectorAll("#tbars i").forEach((b, i) => b.classList.toggle("on", i < lv[2]));
+  $("tlevelNote").innerHTML = clicks > 0 ? `<b style="color:var(--red)">${clicks} dangerous link click${clicks > 1 ? "s" : ""} got through.</b> Check those users now.` : `${phish + malware} phishing/malware and ${fake} fake-sender emails aimed at Avaibe in ${RANGE} days. <b style="color:var(--green)">All stopped: no risky clicks got through.</b>`;
+}
+function drawFeed() {
+  const ico = { Phishing: "🎣", Malware: "☣", "Fake sender": "🎭", Blocked: "⛔", Spam: "✉", Other: "•" };
+  const cls = { Phishing: "bad", Malware: "bad", "Fake sender": "warn", Blocked: "dim", Spam: "dim", Other: "dim" };
+  const rows = FLAGGED.filter((r) => r.kind !== "Spam").slice(0, 7);
+  $("feed").innerHTML = rows.length ? rows.map((r) => `<div class="fi ${cls[r.kind]}"><span class="fic">${ico[r.kind] || "•"}</span><div class="fb"><div class="ft"><b>${esc(r.kind)}</b><span>${new Date(r.Timestamp).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></div><div class="fs">${esc(r.fromName || r.SenderFromAddress)} → ${esc((r.RecipientEmailAddress || "").split("@")[0])}</div><div class="fsub">${esc(r.Subject || "(no subject)")}</div></div></div>`).join("")
+    : `<div class="empty">No phishing, malware or fake-sender email in this period.</div>`;
+}
+let ACTIONS = [], sortKey = "gain", sortDir = -1, chart;
+
+function showSignIn() { $("signin").hidden = false; $("app").hidden = true; $("side").hidden = true; $("refreshBtn").hidden = true; $("signOutBtn").hidden = true; }
+
+async function start() {
+  $("signin").hidden = true; $("app").hidden = false; $("side").hidden = false; $("refreshBtn").hidden = false; $("signOutBtn").hidden = false;
+  const acct = pca.getActiveAccount() || pca.getAllAccounts()[0];
+  if (acct) { $("who").textContent = acct.username; $("uav").textContent = (acct.name || acct.username).split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join(""); }
+  await load();
+}
+
+async function load() {
+  $("msgs").innerHTML = "";
+  $("stamp").textContent = "Loading…";
+  let token;
+  try { token = await getToken(); } catch (e) { if (e.message === "not-signed-in") return showSignIn(); msg(esc(e.message)); return; }
+  loadThreats(token);
+  loadOutbound(token);
+  loadIdentity();
+  try {
+    const [scores, profiles] = await Promise.all([
+      graph(`/security/secureScores?$top=${CONFIG.historyDays}`, token),
+      graphAll(`/security/secureScoreControlProfiles?$top=200`, token)
+    ]);
+    render((scores.value || []).sort((a, b) => a.createdDateTime < b.createdDateTime ? -1 : 1), profiles);
+    $("stamp").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  } catch (e) {
+    $("stamp").textContent = "";
+    if (e.status === 403 || e.status === 401) msg("Your account can't read Secure Score. Only Global Administrators, Security Administrators and Security Readers can see this page.");
+    else msg("Couldn't load Secure Score: " + esc(e.message));
+  }
+}
+
+
+/* ===== EMAIL THREATS ===== */
+let RANGE = 30, FLAGGED = [], tchart;
+const KIND_OF = (r) => {
+  const t = (r.ThreatTypes || "") + " " + (r.DetectionMethods || "");
+  if (/Malware/i.test(t)) return "Malware";
+  if (/Phish|Impersonation/i.test(t)) return "Phishing";
+  if (/Outsider/i.test(r.OrgLevelPolicy || "")) return "Fake sender";
+  if (/Block/i.test((r.OrgLevelPolicy || "") + (r.OrgLevelAction || "") + (r.DeliveryAction || ""))) return "Blocked";
+  if (/Spam/i.test(t)) return "Spam";
+  return "Other";
+};
+async function hunt(q, token) {
+  const res = await fetch(GRAPH + "/security/runHuntingQuery", { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ Query: q }) });
+  if (!res.ok) { let m = res.status + ""; try { const j = await res.json(); m += " – " + (j.error?.message || ""); } catch {} const e = new Error(m); e.status = res.status; throw e; }
+  return (await res.json()).results || [];
+}
+function threatNote(e) {
+  const box = $("threatMsg");
+  if (/not provisioned|provision/i.test(e.message)) box.innerHTML = '<div class="info">Microsoft Defender is still setting up its data store for Avaibe (started 15 Dec 2026). Email threat data appears here within a few hours.</div>';
+  else if (e.status === 403) box.innerHTML = '<div class="info">Your account can\'t read Defender email data. Security Readers, Security Admins and Global Admins can.</div>';
+  else box.innerHTML = '<div class="err">Couldn\'t load email threats: ' + esc(e.message) + '</div>';
+}
+async function loadThreats(token) {
+  $("threatMsg").innerHTML = "";
+  const flaggedWhere = `(isnotempty(ThreatTypes) or DeliveryLocation has "Quarantine" or OrgLevelPolicy has "Outsider" or OrgLevelAction has "Block" or DeliveryAction == "Blocked")`;
+  const qList = `EmailEvents | where Timestamp > ago(${RANGE}d) and EmailDirection == "Inbound" | where ${flaggedWhere}
+    | project NetworkMessageId, Timestamp, SenderFromAddress, RecipientEmailAddress, Subject, ThreatTypes, DetectionMethods, DeliveryAction, DeliveryLocation, OrgLevelPolicy, OrgLevelAction | top 300 by Timestamp desc`;
+  // Same conditions as the two red-banner mail rules (outsider using "Avaibe" or a staff name), minus trusted Microsoft senders and the Jira exemption
+  const qImp = `EmailEvents | where Timestamp > ago(${RANGE}d) and EmailDirection == "Inbound" and SenderFromDomain !~ "avaibe.com"
+    | where SenderFromAddress !~ "jira@avaibe-team-hqmc81gv.atlassian.net" and not(SenderFromDomain has_any ("teams.mail.microsoft","email.teams.microsoft.com","microsoft.com","microsoftonline.com","planner.office365.com","sharepointonline.com"))
+    | where not(SenderFromAddress in~ ("notifications@github.com","newsletters-noreply@linkedin.com","abhilashu655@gmail.com") and AuthenticationDetails has '"DMARC":"pass"')
+    | where SenderDisplayName has "avaibe" or SenderFromAddress has "avaibe" or SenderDisplayName has_any ("anoop","abhilash","athithya","sujit")
+    | project NetworkMessageId, Timestamp, SenderFromAddress, SenderDisplayName, RecipientEmailAddress, Subject, ThreatTypes, DetectionMethods, DeliveryAction, DeliveryLocation, OrgLevelPolicy, OrgLevelAction | top 300 by Timestamp desc`;
+  const qTotal = `EmailEvents | where Timestamp > ago(${RANGE}d) and EmailDirection == "Inbound" | count`;
+  const qClicks = `UrlClickEvents | where Timestamp > ago(${RANGE}d) | summarize blocked=countif(ActionType == "ClickBlocked"), through=countif(IsClickedThrough == true)`;
+  try {
+    const [list, total, clicks, imp] = await Promise.all([hunt(qList, token), hunt(qTotal, token), hunt(qClicks, token).catch(() => []), hunt(qImp, token).catch(() => [])]);
+    const key = (r) => r.NetworkMessageId + "|" + r.RecipientEmailAddress;
+    const impKeys = new Set(imp.map(key));
+    const merged = new Map();
+    for (const r of list) merged.set(key(r), { ...r, kind: KIND_OF(r) });
+    for (const r of imp) { const k = key(r); const ex = merged.get(k); if (!ex || ex.kind === "Spam" || ex.kind === "Other") merged.set(k, { ...r, kind: "Fake sender", fromName: r.SenderDisplayName }); }
+    FLAGGED = [...merged.values()].sort((a, b) => a.Timestamp < b.Timestamp ? 1 : -1);
+    const c = (k) => FLAGGED.filter((r) => r.kind === k).length;
+    $("e-phish").textContent = c("Phishing");
+    $("e-malware").textContent = c("Malware");
+    $("e-imp").textContent = c("Fake sender");
+    $("e-spam").textContent = c("Spam");
+    $("e-quar").textContent = FLAGGED.filter((r) => /Quarantine/i.test(r.DeliveryLocation || "")).length;
+    const tot = total[0]?.Count ?? total[0]?.count;
+    $("e-total").textContent = tot != null ? `of ${tot} inbound emails` : "";
+    const ck = clicks[0] || {};
+    $("e-clicks").textContent = ck.through ?? 0;
+    $("e-clicks-d").textContent = (ck.blocked ?? 0) + " clicks blocked by Safe Links";
+    if (list.length >= 300) $("e-total").textContent += " · showing latest 300";
+    drawThreatChart(); drawFlagged(); drawFeed();
+    setThreatLevel(c("Phishing"), c("Malware"), +(ck.through ?? 0), c("Fake sender"));
+  } catch (e) { threatNote(e); FLAGGED = []; drawFlagged(); drawFeed(); $("tlevel").textContent = "N/A"; }
+  try {
+    const since = new Date(Date.now() - RANGE * 86400000).toISOString();
+    const a = await graph(`/security/alerts_v2?$filter=createdDateTime ge ${since}&$top=50`, token);
+    const rows = (a.value || []).sort((x, y) => x.createdDateTime < y.createdDateTime ? 1 : -1);
+    $("alertCount").textContent = rows.filter((r) => r.status !== "resolved").length;
+    $("alerts").innerHTML = rows.length ? `<table><thead><tr><th>When</th><th>Alert</th><th>Severity</th><th>Status</th></tr></thead><tbody>${rows.slice(0, 15).map((r) => `<tr>
+      <td class="num">${new Date(r.createdDateTime).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</td>
+      <td class="wrap">${/^https:\/\//.test(r.alertWebUrl || "") ? `<a href="${esc(r.alertWebUrl)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}</td>
+      <td><span class="pill sev-${esc(String(r.severity).toLowerCase())}">${esc(r.severity)}</span></td>
+      <td>${esc(r.status)}</td></tr>`).join("")}</tbody></table>` : '<span class="muted">No alerts in this period.</span>';
+  } catch (e) {
+    $("alerts").innerHTML = /provision/i.test(e.message) ? '<span class="muted">Defender is still setting up. Alerts appear within a few hours.</span>' : `<span class="muted">Couldn't load alerts: ${esc(e.message)}</span>`;
+  }
+}
+function drawThreatChart() {
+  const days = [];
+  for (let i = RANGE - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 86400000); days.push(d.toISOString().slice(0, 10)); }
+  const kinds = [["Phishing", "#ff4d6d"], ["Malware", "#b14dff"], ["Fake sender", "#ffb020"], ["Blocked", "#5b6478"], ["Spam", "#2ee6d6"]];
+  const datasets = kinds.map(([k, col]) => ({ label: k, backgroundColor: col, borderRadius: 3, maxBarThickness: 18, data: days.map((d) => FLAGGED.filter((r) => r.kind === k && String(r.Timestamp).slice(0, 10) === d).length) }));
+  if (tchart) tchart.destroy();
+  tchart = new Chart($("threatChart"), { type: "bar", data: { labels: days.map((d) => new Date(d + "T00:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" })), datasets },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true } } }, scales: { x: { stacked: true, grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } } });
+}
+function drawFlagged() {
+  const k = $("fKind").value;
+  const rows = FLAGGED.filter((r) => !k || r.kind === k);
+  const cls = { Phishing: "p-open", Malware: "p-open", "Fake sender": "p-part", Blocked: "p-risk", Spam: "p-risk", Other: "p-risk" };
+  $("flagged").querySelector("tbody").innerHTML = rows.slice(0, 200).map((r) => `<tr>
+    <td class="num">${new Date(r.Timestamp).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</td>
+    <td class="wrap">${r.fromName ? `<b>${esc(r.fromName)}</b><br>` : ""}${esc(r.SenderFromAddress)}</td>
+    <td class="wrap">${esc(r.RecipientEmailAddress)}</td>
+    <td class="wrap">${esc(r.Subject)}</td>
+    <td><span class="pill ${cls[r.kind]}">${esc(r.kind)}</span></td>
+    <td class="wrap">${esc([r.DeliveryAction, r.DeliveryLocation].filter(Boolean).join(" → "))}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">${$("threatMsg").innerHTML ? "—" : "No flagged emails in this period."}</td></tr>`;
+}
+$("fKind").onchange = drawFlagged;
+document.querySelectorAll("#range button").forEach((b) => b.onclick = async () => {
+  document.querySelectorAll("#range button").forEach((x) => x.classList.toggle("on", x === b));
+  RANGE = +b.dataset.d; try { await loadThreats(await getToken()); } catch (e) { threatNote(e); }
+});
+
+/* ===== OUTBOUND MAIL WATCH ===== */
+const OUT = { extHr: 100, intHr: 200, day: 200, warnExtHr: 30, warnIntHr: 60, warnDay: 100 };
+let ochart;
+async function loadOutbound(token) {
+  $("outMsg").innerHTML = "";
+  const base = `EmailEvents | where SenderFromDomain =~ "avaibe.com" and EmailDirection in ("Outbound","Intra-org")`;
+  const qHour = `${base} | where Timestamp > ago(24h) | summarize ext=countif(EmailDirection == "Outbound"), intra=countif(EmailDirection == "Intra-org"), emails=dcount(NetworkMessageId) by Sender=tolower(SenderFromAddress), Hour=bin(Timestamp, 1h)`;
+  const qBase = `${base} | where Timestamp between (ago(8d) .. ago(1d)) | summarize rec=count() by Sender=tolower(SenderFromAddress), Day=bin(Timestamp, 1d) | summarize avgDay=avg(rec), days=count() by Sender`;
+  try {
+    const [hours0, baseRows] = await Promise.all([hunt(qHour, token), hunt(qBase, token).catch(() => [])]);
+    const hours = hours0.map((h) => ({ ...h, int: h.intra ?? 0 }));
+    const normal = new Map(baseRows.map((r) => [r.Sender, (r.avgDay || 0) * (r.days || 0) / 7]));
+    const ppl = new Map();
+    for (const h of hours) {
+      const p = ppl.get(h.Sender) || { sender: h.Sender, ext: 0, int: 0, emails: 0, peakExt: 0, peakInt: 0, peakAt: null };
+      p.ext += h.ext; p.int += h.int; p.emails += h.emails;
+      if (h.ext + h.int > p.peakExt + p.peakInt) { p.peakExt = h.ext; p.peakInt = h.int; p.peakAt = h.Hour; }
+      ppl.set(h.Sender, p);
+    }
+    const rows = [...ppl.values()].map((p) => {
+      const total = p.ext + p.int, norm = normal.get(p.sender) || 0;
+      const bulk = p.peakExt >= OUT.extHr || p.peakInt >= OUT.intHr || total >= OUT.day;
+      const watch = !bulk && (p.peakExt >= OUT.warnExtHr || p.peakInt >= OUT.warnIntHr || total > OUT.warnDay || (norm >= 5 && total >= 30 && total > norm * 3));
+      const why = bulk ? (p.peakExt >= OUT.extHr ? `${p.peakExt} external in one hour` : p.peakInt >= OUT.intHr ? `${p.peakInt} internal in one hour` : `${total} recipients today`)
+        : watch ? (p.peakExt >= OUT.warnExtHr ? `${p.peakExt} external in one hour` : p.peakInt >= OUT.warnIntHr ? `${p.peakInt} internal in one hour` : total > OUT.warnDay ? `${total} recipients today` : `${Math.round(total / Math.max(1, norm))}× their normal day`) : "";
+      return { ...p, total, norm, status: bulk ? "bulk" : watch ? "watch" : "ok", why };
+    }).sort((a, b) => ({ bulk: 0, watch: 1, ok: 2 }[a.status] - { bulk: 0, watch: 1, ok: 2 }[b.status]) || b.total - a.total);
+    drawOutbound(rows, hours);
+  } catch (e) {
+    $("outMsg").innerHTML = e.status === 403 ? '<div class="info">Your account can\'t read Defender email data.</div>' : '<div class="err">Couldn\'t load outbound mail: ' + esc(e.message) + '</div>';
+    $("outTable").querySelector("tbody").innerHTML = '<tr><td colspan="8" class="muted">—</td></tr>';
+  }
+  try {
+    const since = new Date(Date.now() - 30 * 86400000).toISOString();
+    const a = await graph(`/security/alerts_v2?$filter=createdDateTime ge ${since}&$top=100`, token);
+    const rel = (a.value || []).filter((r) => /send|restricted|forward|outbound|spam/i.test(r.title || "")).sort((x, y) => x.createdDateTime < y.createdDateTime ? 1 : -1);
+    const open = rel.filter((r) => r.status !== "resolved");
+    $("outAlerts").innerHTML = rel.length ? `<table><thead><tr><th>When</th><th>Alert</th><th>Status</th></tr></thead><tbody>${rel.slice(0, 8).map((r) => `<tr>
+      <td class="num">${new Date(r.createdDateTime).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</td>
+      <td class="wrap">${/^https:\/\//.test(r.alertWebUrl || "") ? `<a href="${esc(r.alertWebUrl)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}</td>
+      <td><span class="pill ${r.status === "resolved" ? "p-done" : "p-open"}">${esc(r.status)}</span></td></tr>`).join("")}</tbody></table>`
+      : '<div class="empty" style="color:var(--muted);border-color:var(--line)">No sending-limit, restricted-user or forwarding alerts in 30 days.</div>';
+    if (open.length) outBannerAlert = `Microsoft alert: <b>${esc(open[0].title)}</b>${open.length > 1 ? ` (+${open.length - 1} more)` : ""}`;
+    else outBannerAlert = "";
+    paintBanner();
+  } catch (e) { $("outAlerts").innerHTML = `<span class="muted">Couldn't load alerts: ${esc(e.message)}</span>`; }
+  $("outStamp").textContent = "Checked " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+let outBannerRows = [], outBannerAlert = "";
+function paintBanner() {
+  const bulk = outBannerRows.filter((r) => r.status === "bulk"), watch = outBannerRows.filter((r) => r.status === "watch");
+  const who = (list) => list.slice(0, 3).map((r) => `<b>${esc(r.sender.split("@")[0])}</b> (${esc(r.why)})`).join(", ") + (list.length > 3 ? ` and ${list.length - 3} more` : "");
+  let html = "";
+  if (bulk.length || outBannerAlert) html = `<div class="obanner"><span class="oi">⚠</span><div>${bulk.length ? `Bulk sending detected: ${who(bulk)}. Check whether the account is compromised.` : ""}${bulk.length && outBannerAlert ? "<br>" : ""}${outBannerAlert}</div><a href="#outbound">Review</a></div>`;
+  else if (watch.length) html = `<div class="obanner warn"><span class="oi">◔</span><div>Unusual sending: ${who(watch)}.</div><a href="#outbound">Review</a></div>`;
+  $("outBanner").innerHTML = html;
+}
+function drawOutbound(rows, hours) {
+  outBannerRows = rows; paintBanner();
+  const sum = (k) => rows.reduce((t, r) => t + r[k], 0);
+  $("o-senders").textContent = rows.length;
+  $("o-emails").textContent = sum("emails") + " emails sent";
+  $("o-ext").textContent = sum("ext");
+  $("o-int").textContent = sum("int") + " internal recipients";
+  const top = [...rows].sort((a, b) => (b.peakExt + b.peakInt) - (a.peakExt + a.peakInt))[0];
+  $("o-peak").textContent = top ? top.peakExt + top.peakInt : 0;
+  $("o-peak-d").textContent = top ? `${top.sender.split("@")[0]} · ${new Date(top.peakAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "no mail sent";
+  const flagged = rows.filter((r) => r.status !== "ok");
+  $("o-flag").textContent = flagged.length;
+  $("o-flag").parentElement.className = "tile " + (rows.some((r) => r.status === "bulk") ? "bad" : flagged.length ? "warn" : "ok");
+  const pill = { bulk: ["p-open", "Bulk"], watch: ["p-part", "Watch"], ok: ["p-done", "Normal"] };
+  $("outTable").querySelector("tbody").innerHTML = rows.length ? rows.map((r) => {
+    const used = Math.min(100, r.total / OUT.day * 100), cls = r.status === "bulk" ? "bad" : r.status === "watch" ? "warn" : "";
+    const vs = r.norm >= 1 ? (r.total >= r.norm ? `<span class="${r.total > r.norm * 3 ? "down" : ""}">${(r.total / r.norm).toFixed(1)}×</span>` : `${(r.total / r.norm).toFixed(1)}×`) : '<span class="muted">new</span>';
+    return `<tr>
+      <td class="wrap"><b>${esc(r.sender.split("@")[0])}</b><br><span class="muted small">${esc(r.sender)}</span></td>
+      <td class="num">${r.emails}</td><td class="num">${r.ext}</td><td class="num">${r.int}</td>
+      <td class="num">${r.peakExt + r.peakInt} <span class="muted">at ${new Date(r.peakAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span></td>
+      <td class="num"><span class="obar ${cls}"><i style="width:${used}%"></i></span>${r.total} / ${OUT.day}</td>
+      <td class="num">${vs}</td>
+      <td><span class="pill ${pill[r.status][0]}">${pill[r.status][1]}</span>${r.why ? `<div class="small muted" style="margin-top:4px">${esc(r.why)}</div>` : ""}</td></tr>`;
+  }).join("") : '<tr><td colspan="8" class="muted">No mail sent by staff in the last 24 hours.</td></tr>';
+  // chart: external vs internal recipients per hour
+  const now = Date.now(), slots = [];
+  for (let i = 23; i >= 0; i--) { const t = new Date(now - i * 3600e3); t.setMinutes(0, 0, 0); slots.push(t.getTime()); }
+  const by = (k) => slots.map((t) => hours.filter((h) => Math.abs(Date.parse(h.Hour) - t) < 1800e3).reduce((s, h) => s + h[k], 0));
+  if (ochart) ochart.destroy();
+  if (!window.Chart) return;
+  ochart = new Chart($("outChart"), { type: "bar", data: { labels: slots.map((t) => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })), datasets: [
+    { label: "External", data: by("ext"), backgroundColor: "#2ee6d6", borderRadius: 3, stack: "a", maxBarThickness: 16 },
+    { label: "Internal", data: by("int"), backgroundColor: "#8000ff", borderRadius: 3, stack: "a", maxBarThickness: 16 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true } } }, scales: { x: { stacked: true, grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } } });
+}
+setInterval(async () => { if (!$("app").hidden && document.visibilityState === "visible") { try { loadOutbound(await getToken()); } catch {} } }, 5 * 60000);
+
+/* ===== IDENTITY & DATA ===== */
+const ID_SCOPES = ["Directory.Read.All", "UserAuthenticationMethod.Read.All", "AuditLog.Read.All", "AuditLogsQuery.Read.All", "Sites.ReadWrite.All"];
+const HOME_COUNTRIES = ["AE", "IN"];
+const COUNTRY = { AE: "UAE", IN: "India", SA: "Saudi Arabia", US: "United States", GB: "United Kingdom", DE: "Germany", NL: "Netherlands", IE: "Ireland", SG: "Singapore", QA: "Qatar", OM: "Oman", KW: "Kuwait", BH: "Bahrain", PK: "Pakistan", RU: "Russia", CN: "China", NG: "Nigeria", FR: "France" };
+const cname = (c) => COUNTRY[c] || c || "Unknown";
+const AUDIT_OPS = ["New-InboxRule", "Set-InboxRule", "UpdateInboxRules", "Set-Mailbox", "AnonymousLinkCreated", "SharingInvitationCreated", "AddedToSecureLink", "CompanyLinkCreated"];
+const fmtWhen = (t) => new Date(t).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const nm = (upn) => String(upn || "").split("@")[0];
+let idToken = null;
+
+async function getIdToken(interactive = false) {
+  const account = pca.getActiveAccount() || pca.getAllAccounts()[0];
+  if (!account) throw new Error("not-signed-in");
+  try { return (await pca.acquireTokenSilent({ scopes: ID_SCOPES, account })).accessToken; }
+  catch (e) {
+    if (!interactive) { const err = new Error("consent-needed"); err.inner = e; throw err; }
+    if (inIframe) return (await pca.acquireTokenPopup({ scopes: ID_SCOPES, account })).accessToken;
+    await pca.acquireTokenRedirect({ scopes: ID_SCOPES, account }); throw e;
+  }
+}
+async function gbatch(paths, token) {
+  const out = {};
+  for (let i = 0; i < paths.length; i += 20) {
+    const reqs = paths.slice(i, i + 20).map((url, j) => ({ id: String(i + j), method: "GET", url }));
+    const res = await fetch(GRAPH + "/$batch", { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ requests: reqs }) });
+    if (!res.ok) throw new Error("batch " + res.status);
+    for (const r of (await res.json()).responses || []) out[r.id] = r;
+  }
+  return paths.map((_, i) => out[String(i)]);
+}
+function setTile(id, cls) { const t = $(id); if (t) t.className = "tile " + (cls || ""); }
+
+async function loadIdentity() {
+  $("idMsg").innerHTML = "";
+  let token;
+  try { token = await getIdToken(false); idToken = token; }
+  catch (e) {
+    if (e.message === "not-signed-in") return;
+    $("idMsg").innerHTML = `<div class="info">This section needs 4 extra read-only permissions (sign-in log, audit log, MFA methods, directory). <button class="primary" id="idConsent" style="margin-left:10px;padding:6px 12px">Approve and load</button></div>`;
+    $("idConsent").onclick = async () => { try { await getIdToken(true); loadIdentity(); } catch (x) { $("idMsg").innerHTML = `<div class="err">Couldn't get permission: ${esc(x.message)}</div>`; } };
+    return;
+  }
+  const htoken = await getToken().catch(() => null);
+  await Promise.allSettled([loadMfa(token), loadSignins(token), loadAudit(token), htoken ? loadTargets(htoken) : null, loadAcademy(token)]);
+  $("idStamp").textContent = "Checked " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+/* --- MFA coverage --- */
+const STRONG = ["microsoftAuthenticatorAuthenticationMethod", "fido2AuthenticationMethod", "softwareOathAuthenticationMethod", "windowsHelloForBusinessAuthenticationMethod", "platformCredentialAuthenticationMethod", "passkeyAuthenticationMethod"];
+const MLABEL = { microsoftAuthenticatorAuthenticationMethod: "Authenticator app", fido2AuthenticationMethod: "Security key / passkey", softwareOathAuthenticationMethod: "Code app", windowsHelloForBusinessAuthenticationMethod: "Windows Hello", platformCredentialAuthenticationMethod: "Platform passkey", passkeyAuthenticationMethod: "Passkey", phoneAuthenticationMethod: "Phone (SMS/call)", emailAuthenticationMethod: "Email", temporaryAccessPassAuthenticationMethod: "Temporary pass" };
+async function loadMfa(token) {
+  try {
+    const users = (await graphAll(`/users?$filter=accountEnabled eq true and userType eq 'Member'&$select=id,displayName,userPrincipalName,assignedLicenses&$top=999`, token)).filter((u) => (u.assignedLicenses || []).length);
+    let admins = new Set();
+    try { const roles = await graph(`/directoryRoles?$expand=members($select=id)`, token); for (const r of roles.value || []) if (/Administrator/i.test(r.displayName)) (r.members || []).forEach((m) => admins.add(m.id)); } catch {}
+    const res = await gbatch(users.map((u) => `/users/${u.id}/authentication/methods`), token);
+    const rows = users.map((u, i) => {
+      const types = ((res[i]?.body?.value) || []).map((m) => (m["@odata.type"] || "").replace("#microsoft.graph.", "")).filter((t) => t !== "passwordAuthenticationMethod");
+      const lvl = res[i]?.status !== 200 ? "unknown" : types.some((t) => STRONG.includes(t)) ? "strong" : types.includes("phoneAuthenticationMethod") ? "weak" : "none";
+      return { name: u.displayName, upn: u.userPrincipalName, admin: admins.has(u.id), lvl, types: [...new Set(types)] };
+    }).sort((a, b) => ({ none: 0, weak: 1, unknown: 2, strong: 3 }[a.lvl] - { none: 0, weak: 1, unknown: 2, strong: 3 }[b.lvl]) || a.name.localeCompare(b.name));
+    const strong = rows.filter((r) => r.lvl === "strong").length, none = rows.filter((r) => r.lvl === "none");
+    $("i-mfa").textContent = `${strong}/${rows.length}`;
+    $("i-mfa-d").textContent = none.length ? `${none.length} with no MFA at all` : rows.some((r) => r.lvl === "weak") ? "some on SMS only" : "everyone covered";
+    setTile("t-mfa", none.some((r) => r.admin) || none.length ? "bad" : strong < rows.length ? "warn" : "ok");
+    $("mfaNote").innerHTML = none.some((r) => r.admin) ? '<span class="down">An admin has no MFA</span>' : "";
+    const pill = { strong: ["p-done", "Strong"], weak: ["p-part", "SMS only"], none: ["p-open", "None"], unknown: ["p-risk", "Unknown"] };
+    $("mfaTable").querySelector("tbody").innerHTML = rows.map((r) => `<tr><td class="wrap"><b>${esc(r.name)}</b>${r.admin ? ' <span class="pill p-risk" style="padding:1px 7px;font-size:10px">ADMIN</span>' : ""}<br><span class="muted small">${esc(r.upn)}</span></td>
+      <td><span class="pill ${pill[r.lvl][0]}">${pill[r.lvl][1]}</span></td><td class="wrap small">${r.types.map((t) => esc(MLABEL[t] || t)).join(", ") || '<span class="muted">password only</span>'}</td></tr>`).join("");
+  } catch (e) { $("mfaTable").querySelector("tbody").innerHTML = `<tr><td colspan="3" class="muted">Couldn't load MFA: ${esc(e.message)}</td></tr>`; }
+}
+
+/* --- Sign-ins by country --- */
+async function loadSignins(token) {
+  const since = new Date(Date.now() - 7 * 86400000).toISOString();
+  try {
+    const rows = await graphAll(`/auditLogs/signIns?$filter=createdDateTime ge ${since}&$top=500&$select=createdDateTime,userPrincipalName,ipAddress,location,status,appDisplayName,clientAppUsed`, token, 3000);
+    const by = new Map(); let fails = 0;
+    for (const s of rows) {
+      const c = s.location?.countryOrRegion || "?"; const ok = !(s.status?.errorCode);
+      if (!ok) fails++;
+      const k = c; const g = by.get(k) || { c, ok: 0, fail: 0, users: new Set(), cities: new Set() };
+      ok ? g.ok++ : g.fail++; g.users.add(nm(s.userPrincipalName)); if (s.location?.city) g.cities.add(s.location.city); by.set(k, g);
+    }
+    const away = rows.filter((s) => s.location?.countryOrRegion && !HOME_COUNTRIES.includes(s.location.countryOrRegion));
+    const awayOk = away.filter((s) => !(s.status?.errorCode));
+    $("i-geo").textContent = away.length;
+    $("i-geo-d").textContent = away.length ? `${awayOk.length} succeeded · ${away.length - awayOk.length} failed` : `${rows.length} sign-ins, all from UAE/India`;
+    setTile("t-geo", awayOk.length ? "bad" : away.length ? "warn" : "ok");
+    const list = [...by.values()].sort((a, b) => (b.ok + b.fail) - (a.ok + a.fail));
+    $("geoBox").innerHTML = rows.length ? `<table><thead><tr><th>Country</th><th>Successful</th><th>Failed</th><th>Who</th></tr></thead><tbody>${list.map((g) => `<tr>
+      <td class="wrap"><b class="${HOME_COUNTRIES.includes(g.c) ? "" : "down"}">${esc(cname(g.c))}</b>${g.cities.size ? `<br><span class="muted small">${esc([...g.cities].slice(0, 3).join(", "))}</span>` : ""}</td>
+      <td class="num">${g.ok}</td><td class="num ${g.fail ? "down" : ""}">${g.fail}</td><td class="wrap small">${esc([...g.users].slice(0, 6).join(", "))}${g.users.size > 6 ? " …" : ""}</td></tr>`).join("")}</tbody></table>
+      ${awayOk.length ? `<div class="err" style="margin:12px 0 0">Successful sign-in from outside UAE/India: ${awayOk.slice(0, 4).map((s) => `<b>${esc(nm(s.userPrincipalName))}</b> from ${esc(cname(s.location.countryOrRegion))} (${fmtWhen(s.createdDateTime)})`).join("; ")}. If they weren't travelling, reset their password and revoke sessions.</div>` : ""}
+      <div class="note">${fails} failed sign-ins in total · ${rows.length} sign-ins in 7 days</div>`
+      : '<span class="muted">No sign-ins recorded in the last 7 days.</span>';
+  } catch (e) {
+    const premium = /premium|P1|license|NonPremium/i.test(e.message);
+    $("i-geo").textContent = "N/A"; $("i-geo-d").textContent = premium ? "needs Entra ID P1" : "unavailable";
+    $("geoBox").innerHTML = premium ? '<div class="info">Microsoft only shares the sign-in log (with countries) through its API on Entra ID P1, included in Business Premium. On Business Basic you can still view the last 7 days in <a href="https://entra.microsoft.com/#view/Microsoft_AAD_IAM/SignInEventsV3Blade" target="_blank" rel="noopener">Entra → Sign-in logs</a>.</div>' : `<span class="muted">Couldn't load sign-ins: ${esc(e.message)}</span>`;
+  }
+}
+
+/* --- Audit log: mailbox rules + sharing --- */
+let auditPoll;
+async function loadAudit(token) {
+  clearTimeout(auditPoll);
+  try {
+    const qs = (await graph(`/security/auditLog/queries`, token)).value || [];
+    const mine = qs.filter((q) => /^AvaibeSOC-7d/.test(q.displayName || "")).sort((a, b) => (a.displayName < b.displayName ? 1 : -1));
+    const fresh = mine.find((q) => q.status === "succeeded" && Date.now() - Date.parse(q.filterEndDateTime) < 6 * 3600e3);
+    const running = mine.find((q) => ["notStarted", "running"].includes(q.status) && Date.now() - Date.parse(q.filterEndDateTime) < 2 * 3600e3);
+    const last = mine.find((q) => q.status === "succeeded");
+    if (fresh) return drawAudit(await auditRecords(fresh.id, token), fresh);
+    if (last) drawAudit(await auditRecords(last.id, token), last, true);
+    let q = running;
+    if (!q) {
+      const end = new Date(), start = new Date(end - 7 * 86400000);
+      q = await (await fetch(GRAPH + "/security/auditLog/queries", { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({ displayName: "AvaibeSOC-7d " + end.toISOString().slice(0, 16), filterStartDateTime: start.toISOString(), filterEndDateTime: end.toISOString(), operationFilters: AUDIT_OPS }) })).json();
+      if (q.error) throw new Error(q.error.message);
+    }
+    if (!last) { $("rulesBox").innerHTML = $("linksBox").innerHTML = '<span class="muted">Microsoft is compiling the audit report (usually 5–15 minutes). This updates by itself.</span>'; $("i-rules").textContent = $("i-links").textContent = "…"; }
+    const poll = async () => {
+      try {
+        const st = await graph(`/security/auditLog/queries/${q.id}`, token);
+        if (st.status === "succeeded") return drawAudit(await auditRecords(q.id, token), st);
+        if (st.status === "failed" || st.status === "cancelled") throw new Error("audit query " + st.status);
+        auditPoll = setTimeout(poll, 30000);
+      } catch (e) { $("rulesBox").innerHTML = `<span class="muted">Audit log: ${esc(e.message)}</span>`; }
+    };
+    auditPoll = setTimeout(poll, 20000);
+  } catch (e) {
+    const msgTxt = /Forbidden|403|permission/i.test(e.message) ? "Your account can't read the audit log." : "Couldn't load the audit log: " + esc(e.message);
+    $("rulesBox").innerHTML = $("linksBox").innerHTML = `<span class="muted">${msgTxt}</span>`; $("i-rules").textContent = $("i-links").textContent = "N/A";
+  }
+}
+async function auditRecords(id, token) { return graphAll(`/security/auditLog/queries/${id}/records?$top=500`, token, 3000); }
+function ruleSummary(r) {
+  const ad = r.auditData || {}, P = {}; (ad.Parameters || []).forEach((p) => P[p.Name] = p.Value);
+  const parts = [];
+  if (P.ForwardTo || P.ForwardAsAttachmentTo || P.RedirectTo) parts.push("forwards to " + (P.ForwardTo || P.ForwardAsAttachmentTo || P.RedirectTo));
+  if (P.ForwardingSmtpAddress || P.ForwardingAddress) parts.push("mailbox forwarding to " + (P.ForwardingSmtpAddress || P.ForwardingAddress).replace(/^smtp:/i, ""));
+  if (P.DeleteMessage === "True") parts.push("deletes messages");
+  if (P.MoveToFolder) parts.push("moves to " + P.MoveToFolder);
+  if (P.MarkAsRead === "True") parts.push("marks read");
+  if (P.SubjectContainsWords || P.BodyContainsWords) parts.push("matches “" + String(P.SubjectContainsWords || P.BodyContainsWords).slice(0, 40) + "”");
+  if (P.Name) parts.unshift("“" + P.Name + "”");
+  const risky = /forward|redirect|deletes|marks read/i.test(parts.join(" ")) || /^(RSS|\.|\s*)$/.test(P.Name || "x");
+  return { text: parts.join(" · ") || (r.operation === "UpdateInboxRules" ? "rule edited in Outlook" : r.operation), risky, external: /@(?!avaibe\.com)/i.test(parts.join(" ")) };
+}
+function drawAudit(recs, q, stale = false) {
+  const rules = recs.filter((r) => /InboxRule|Set-Mailbox/.test(r.operation)).map((r) => ({ ...r, s: ruleSummary(r) })).filter((r) => r.operation !== "Set-Mailbox" || /forward/i.test(r.s.text))
+    .sort((a, b) => (a.createdDateTime < b.createdDateTime ? 1 : -1));
+  const ext = rules.filter((r) => r.s.external), risky = rules.filter((r) => r.s.risky);
+  $("i-rules").textContent = rules.length;
+  $("i-rules-d").textContent = ext.length ? `${ext.length} forward outside Avaibe` : risky.length ? `${risky.length} forward/delete/hide` : rules.length ? "none forward outside" : "no changes";
+  setTile("t-rules", ext.length ? "bad" : risky.length ? "warn" : "ok");
+  const when = `<div class="note">Audit report for ${fmtWhen(q.filterStartDateTime)} – ${fmtWhen(q.filterEndDateTime)}${stale ? " · refreshing in the background" : ""}</div>`;
+  $("rulesBox").innerHTML = (rules.length ? `<table><thead><tr><th>When</th><th>Who</th><th>Rule</th></tr></thead><tbody>${rules.slice(0, 25).map((r) => `<tr>
+    <td class="num">${fmtWhen(r.createdDateTime)}</td><td><b>${esc(nm(r.userPrincipalName))}</b></td>
+    <td class="wrap"><span class="${r.s.external ? "down" : r.s.risky ? "" : "muted"}">${esc(r.s.text)}</span>${r.s.external ? ' <span class="pill p-open" style="padding:1px 7px;font-size:10px">EXTERNAL</span>' : ""}</td></tr>`).join("")}</tbody></table>`
+    : '<div class="empty" style="color:var(--muted);border-color:var(--line)">No inbox or forwarding rules created or changed in 7 days.</div>') + when;
+  const links = recs.filter((r) => /AnonymousLinkCreated|SharingInvitationCreated|AddedToSecureLink|CompanyLinkCreated/.test(r.operation)).map((r) => {
+    const ad = r.auditData || {}; const target = ad.TargetUserOrGroupName || ad.TargetUserOrGroupType || "";
+    const anyone = r.operation === "AnonymousLinkCreated", outsider = /@/.test(target) && !/avaibe\.com$/i.test(target);
+    return { when: r.createdDateTime, who: nm(r.userPrincipalName), file: ad.SourceFileName || (ad.ObjectId || r.objectId || "").split("/").pop(), url: ad.ObjectId || "", anyone, outsider, target, personal: /@(gmail|yahoo|hotmail|outlook|live|icloud|proton)\./i.test(target) };
+  }).filter((l) => l.anyone || l.outsider).sort((a, b) => (a.when < b.when ? 1 : -1));
+  const anyone = links.filter((l) => l.anyone), personal = links.filter((l) => l.personal);
+  $("i-links").textContent = anyone.length;
+  $("i-links-d").textContent = `${links.length - anyone.length} shared with outsiders${personal.length ? ` · ${personal.length} to personal email` : ""}`;
+  setTile("t-links", personal.length ? "bad" : anyone.length ? "warn" : "ok");
+  $("linksBox").innerHTML = (links.length ? `<table><thead><tr><th>When</th><th>Who</th><th>File</th><th>Shared with</th></tr></thead><tbody>${links.slice(0, 25).map((l) => `<tr>
+    <td class="num">${fmtWhen(l.when)}</td><td><b>${esc(l.who)}</b></td><td class="wrap">${/^https:\/\//.test(l.url) ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.file || "file")}</a>` : esc(l.file || "file")}</td>
+    <td class="wrap">${l.anyone ? '<span class="pill p-part">Anyone with link</span>' : `<span class="${l.personal ? "down" : ""}">${esc(l.target)}</span>`}</td></tr>`).join("")}</tbody></table>`
+    : '<div class="empty" style="color:var(--muted);border-color:var(--line)">No "Anyone" links or outside sharing in 7 days.</div>') + when;
+}
+
+/* --- Most targeted staff + pulled back after delivery --- */
+async function loadTargets(token) {
+  const qTop = `EmailEvents | where Timestamp > ago(30d) and EmailDirection == "Inbound" | where ThreatTypes has_any ("Phish","Malware")
+    | summarize Attacks=count(), Delivered=countif(DeliveryAction == "Delivered"), Senders=dcount(SenderFromDomain), Last=max(Timestamp) by Recipient=tolower(RecipientEmailAddress) | top 10 by Attacks desc`;
+  const qZap = `EmailPostDeliveryEvents | where Timestamp > ago(30d)
+    | join kind=leftouter (EmailEvents | where Timestamp > ago(31d) | project NetworkMessageId, RecipientEmailAddress, SenderFromAddress, Subject) on NetworkMessageId, RecipientEmailAddress
+    | join kind=leftouter (UrlClickEvents | where Timestamp > ago(31d) | summarize Clicks=count() by NetworkMessageId, AccountUpn=tolower(AccountUpn)) on NetworkMessageId
+    | project Timestamp, ActionType, ActionResult, Recipient=tolower(RecipientEmailAddress), SenderFromAddress, Subject, Clicks | top 50 by Timestamp desc`;
+  try {
+    const [top, zap] = await Promise.all([hunt(qTop, token), hunt(qZap, token)]);
+    const max = Math.max(1, ...top.map((t) => t.Attacks));
+    $("targetBox").innerHTML = top.length ? `<table><thead><tr><th>Staff</th><th>Phishing / malware</th><th>Reached inbox</th><th>Last</th></tr></thead><tbody>${top.map((t) => `<tr>
+      <td><b>${esc(nm(t.Recipient))}</b></td><td class="num"><span class="obar ${t.Attacks / max > .66 ? "bad" : t.Attacks / max > .33 ? "warn" : ""}"><i style="width:${t.Attacks / max * 100}%"></i></span>${t.Attacks}</td>
+      <td class="num ${t.Delivered ? "down" : ""}">${t.Delivered}</td><td class="num">${fmtWhen(t.Last)}</td></tr>`).join("")}</tbody></table><div class="note">People at the top get the most attacks. Give them extra attention in training.</div>`
+      : '<div class="empty" style="color:var(--muted);border-color:var(--line)">No phishing or malware aimed at staff in 30 days.</div>';
+    const label = { "Phish ZAP": ["p-open", "Phishing"], "Malware ZAP": ["p-open", "Malware"], "Spam ZAP": ["p-risk", "Spam"], "Manual Remediation": ["p-part", "Removed by admin"], "Redelivery": ["p-done", "Released"] };
+    const rows = zap.filter((z) => z.ActionType !== "Redelivery");
+    $("zapBox").innerHTML = rows.length ? `<table><thead><tr><th>When</th><th>To</th><th>From / subject</th><th>Type</th><th>Clicked?</th></tr></thead><tbody>${rows.slice(0, 20).map((z) => `<tr>
+      <td class="num">${fmtWhen(z.Timestamp)}</td><td><b>${esc(nm(z.Recipient))}</b></td><td class="wrap small">${esc(z.SenderFromAddress || "")}<br><span class="muted">${esc(z.Subject || "")}</span></td>
+      <td><span class="pill ${(label[z.ActionType] || ["p-risk"])[0]}">${esc((label[z.ActionType] || [, z.ActionType])[1])}</span></td>
+      <td class="num">${z.Clicks ? `<b class="down">Yes (${z.Clicks})</b>` : '<span class="muted">No</span>'}</td></tr>`).join("")}</tbody></table><div class="note">These landed in an inbox and were removed later by Microsoft (or an admin). If "Clicked?" says Yes, check that person's account.</div>`
+      : '<div class="empty" style="color:var(--muted);border-color:var(--line)">Nothing had to be pulled back from inboxes in 30 days.</div>';
+  } catch (e) { $("targetBox").innerHTML = $("zapBox").innerHTML = `<span class="muted">Couldn't load: ${esc(e.message)}</span>`; }
+}
+
+/* --- Academy completion --- */
+async function loadAcademy(token) {
+  try {
+    const site = await graph(`/sites/avaibe1.sharepoint.com:/sites/SecurityTraining`, token);
+    const drives = (await graph(`/sites/${site.id}/drives`, token)).value || [];
+    const drive = drives.find((d) => d.name === "Course") || drives[0];
+    const file = async (p) => { const r = await fetch(`${GRAPH}/drives/${drive.id}/root:/${p}:/content`, { headers: { Authorization: "Bearer " + token } }); if (!r.ok) throw new Error(p + " " + r.status); return r.json(); };
+    const cat = await file("catalog.json");
+    const C = (cat.courses || []).find((c) => c.id === (cat.defaultCourse || "cyber-security-essentials")) || cat.courses[0];
+    const course = await file((C.path ? C.path.replace(/\/$/, "") + "/" : "") + "course.json");
+    const lists = (await graph(`/sites/${site.id}/lists?$select=id,displayName`, token)).value || [];
+    const L = lists.find((l) => l.displayName === "Training results");
+    const items = (await graphAll(`/sites/${site.id}/lists/${L.id}/items?$expand=fields($select=Email,StaffName,Course,Module,Kind,Passed,Created)&$top=999`, token, 10000)).map((i) => i.fields || {});
+    const mods = (course.modules || []).map((m) => m.id), finalOn = course.final?.enabled !== false && (course.final?.questions || []).length > 0;
+    const isP = (i) => i.Passed === true || i.Passed === "Yes";
+    const people = (C.assignTo === "selected" ? (C.assignees || []) : (C.assignees || [])).map((a) => {
+      const mine = items.filter((i) => (i.Email || "").toLowerCase() === a.mail.toLowerCase() && (i.Course || C.id) === C.id);
+      const passedN = mods.filter((m) => mine.some((i) => i.Kind === "quiz" && +i.Module === m && isP(i))).length;
+      const fin = mine.some((i) => i.Kind === "final" && isP(i));
+      const done = passedN === mods.length && (!finalOn || fin);
+      const last = mine.map((i) => i.Created).sort().pop();
+      return { name: a.name || nm(a.mail), mail: a.mail, passedN, done, last, started: mine.length > 0, due: a.due || C.dueDate };
+    }).sort((x, y) => (x.done - y.done) || (x.passedN - y.passedN));
+    const done = people.filter((p) => p.done).length;
+    const due = C.dueDate ? new Date(C.dueDate + "T23:59:59+04:00") : null, daysLeft = due ? Math.ceil((due - Date.now()) / 86400000) : null;
+    $("i-acad").textContent = `${done}/${people.length}`;
+    $("i-acad-d").textContent = daysLeft != null ? (daysLeft >= 0 ? `${daysLeft} days to deadline` : `deadline passed`) : "";
+    setTile("t-acad", done === people.length ? "ok" : daysLeft != null && daysLeft < 0 ? "bad" : "warn");
+    $("acadDue").textContent = due ? "Due " + due.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "";
+    const total = mods.length + (finalOn ? 1 : 0);
+    $("acadBox").innerHTML = people.length ? `<div class="tablewrap" style="border:none"><table><thead><tr><th>Staff</th><th>Progress</th><th>Status</th><th>Last activity</th></tr></thead><tbody>${people.map((p) => {
+      const pc = Math.round((p.passedN + (p.done && finalOn ? 1 : 0)) / Math.max(1, total) * 100);
+      return `<tr><td class="wrap"><b>${esc(p.name)}</b><br><span class="muted small">${esc(p.mail)}</span></td>
+      <td class="num"><span class="obar ${p.done ? "" : pc ? "warn" : "bad"}"><i style="width:${pc}%"></i></span>${p.passedN}/${mods.length} modules</td>
+      <td><span class="pill ${p.done ? "p-done" : p.started ? "p-part" : "p-open"}">${p.done ? "Complete" : p.started ? "In progress" : "Not started"}</span></td>
+      <td class="num">${p.last ? fmtWhen(p.last) : '<span class="muted">—</span>'}</td></tr>`; }).join("")}</tbody></table></div><div class="note"><a href="https://academy.avaibe.com/" target="_blank" rel="noopener">Open Avaibe Academy</a> for full details and to send reminders.</div>`
+      : '<span class="muted">Nobody is assigned to the course yet.</span>';
+  } catch (e) { $("acadBox").innerHTML = `<span class="muted">Couldn't load Academy data: ${esc(e.message)}</span>`; $("i-acad").textContent = "N/A"; }
+}
+setInterval(() => { if (!$("app").hidden && document.visibilityState === "visible" && idToken) loadIdentity(); }, 15 * 60000);
+
+function fmt(n, d = 2) { return (Math.round(n * 10 ** d) / 10 ** d).toLocaleString(undefined, { maximumFractionDigits: d }); }
+
+function render(scores, profiles) {
+  if (!scores.length) { msg("Microsoft returned no Secure Score history yet.", "info"); return; }
+  const latest = scores[scores.length - 1];
+  const pct = (s) => s.maxScore ? (s.currentScore / s.maxScore) * 100 : 0;
+  const nowPct = pct(latest);
+  $("t-score").textContent = fmt(nowPct, 1); setGauge(nowPct);
+  const ago = (days) => { const t = Date.parse(latest.createdDateTime) - days * 86400000; return [...scores].reverse().find((s) => Date.parse(s.createdDateTime) <= t); };
+  const wk = ago(7);
+  if (wk) { const d = nowPct - pct(wk); $("t-score-d").innerHTML = `<span class="${d >= 0 ? "up" : "down"}">${d >= 0 ? "▲" : "▼"} ${fmt(Math.abs(d))} pts</span> <span class="muted">vs 7 days ago</span>`; }
+  $("t-points").textContent = fmt(latest.currentScore, 0) + " / " + fmt(latest.maxScore, 0);
+  $("t-points-d").textContent = "Scanned " + new Date(latest.createdDateTime).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  const days = Math.max(0, Math.ceil((Date.parse(CONFIG.trialEnds + "T00:00:00Z") - Date.now()) / 86400000));
+  $("t-trial").textContent = days; $("trialBar").style.width = Math.min(100, days / 90 * 100) + "%";
+
+  // controls: latest per-control scores joined with profiles
+  const byId = new Map(profiles.filter((p) => !p.deprecated).map((p) => [p.id, p]));
+  ACTIONS = [];
+  for (const c of latest.controlScores || []) {
+    const p = byId.get(c.controlName); if (!p) continue;
+    const max = p.maxScore || 0; if (!max) continue;
+    const score = c.score || 0;
+    const st = (p.controlStateUpdates || []).slice(-1)[0]?.state || "Default";
+    ACTIONS.push({ id: p.id, rank: p.rank || 999, title: p.title, cat: p.controlCategory || c.controlCategory, max, score,
+      gain: Math.max(0, max - score), pct: max ? Math.min(100, (score / max) * 100) : 0, state: st, cost: p.implementationCost || "",
+      url: p.actionUrl || "https://security.microsoft.com/securescore?viewid=actions" });
+  }
+  const open = ACTIONS.filter((a) => a.gain > 0.001 && a.state !== "Ignored" && a.state !== "ThirdParty");
+  $("t-open").textContent = open.length;
+  $("t-open-d").textContent = fmt(d3sum(open, (a) => a.gain), 0) + " points available";
+  const done = ACTIONS.filter((a) => a.gain <= 0.001);
+  $("t-done").textContent = done.length;
+  $("t-done-d").textContent = "of " + ACTIONS.length + " tracked";
+
+  // categories
+  const cats = {};
+  for (const a of ACTIONS) { cats[a.cat] = cats[a.cat] || { s: 0, m: 0 }; cats[a.cat].s += a.score; cats[a.cat].m += a.max; }
+  $("cats").innerHTML = Object.entries(cats).sort((a, b) => b[1].m - a[1].m).map(([k, v]) => {
+    const p = v.m ? (v.s / v.m) * 100 : 0;
+    return `<div class="bar"><div class="bl">${esc(k)}</div><div class="track"><div class="fill ${p >= 80 ? "ok" : p >= 40 ? "warn" : "bad"}" style="width:${p}%"></div></div><div class="v">${fmt(p, 1)}%</div></div>`;
+  }).join("");
+  const comp = (latest.averageComparativeScores || []).find((x) => x.basis === "TotalSeats");
+  $("compare").textContent = comp ? `Organisations of a similar size average ${fmt((comp.averageScore / latest.maxScore) * 100, 1)}%.` : "";
+
+  const sel = $("fCat"), cur = sel.value;
+  sel.innerHTML = '<option value="">All categories</option>' + Object.keys(cats).sort().map((c) => `<option>${esc(c)}</option>`).join("");
+  sel.value = cur;
+
+  // trend
+  const labels = scores.map((s) => new Date(s.createdDateTime).toLocaleDateString(undefined, { day: "numeric", month: "short" }));
+  const data = scores.map((s) => Math.round(pct(s) * 100) / 100);
+  if (chart) chart.destroy();
+  const ctx = $("trend").getContext("2d"), grad = ctx.createLinearGradient(0, 0, 0, 240);
+  grad.addColorStop(0, "rgba(160,80,255,.45)"); grad.addColorStop(1, "rgba(46,230,214,0)");
+  chart = new Chart($("trend"), {
+    type: "line",
+    data: { labels, datasets: [{ label: "Secure Score %", data, borderColor: "#b46bff", borderWidth: 2, backgroundColor: grad, fill: true, tension: .25, pointRadius: 0, pointHoverRadius: 5, pointHoverBackgroundColor: "#2ee6d6" }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => c.parsed.y + "%" } } },
+      scales: { y: { min: 0, max: 100, ticks: { callback: (v) => v + "%" } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } } } }
+  });
+  drawTable();
+}
+function d3sum(arr, f) { return arr.reduce((t, x) => t + f(x), 0); }
+
+function status(a) {
+  if (a.state === "Ignored" || a.state === "ThirdParty") return ['<span class="pill p-risk">Risk accepted</span>', 3];
+  if (a.gain <= 0.001) return ['<span class="pill p-done">Completed</span>', 2];
+  if (a.score > 0) return ['<span class="pill p-part">Partly done</span>', 1];
+  return ['<span class="pill p-open">To address</span>', 0];
+}
+function drawTable() {
+  const fs = $("fStatus").value, fc = $("fCat").value;
+  let rows = ACTIONS.filter((a) => (!fc || a.cat === fc) && (fs === "all" || (fs === "open" ? a.gain > 0.001 && a.state !== "Ignored" && a.state !== "ThirdParty" : a.gain <= 0.001)));
+  rows.sort((a, b) => {
+    const va = sortKey === "state" ? status(a)[1] : a[sortKey], vb = sortKey === "state" ? status(b)[1] : b[sortKey];
+    return (va > vb ? 1 : va < vb ? -1 : 0) * sortDir;
+  });
+  $("actions").querySelector("tbody").innerHTML = rows.map((a) => `<tr>
+    <td class="num">${a.rank}</td>
+    <td><a href="${/^https:\/\//.test(a.url) ? esc(a.url) : "https://security.microsoft.com/securescore?viewid=actions"}" target="_blank" rel="noopener">${esc(a.title)}</a></td>
+    <td>${esc(a.cat)}</td>
+    <td class="num">${a.gain > 0.001 ? "+" + fmt(a.gain, 1) : "—"}</td>
+    <td class="num"><div class="mbar"><i style="width:${a.pct}%"></i></div>${fmt(a.score, 1)} / ${fmt(a.max, 0)}</td>
+    <td>${status(a)[0]}</td>
+    <td>${esc(a.cost)}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">Nothing to show.</td></tr>`;
+}
+document.querySelectorAll("#actions th").forEach((th) => th.onclick = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (k === "gain" ? -1 : 1); sortKey = k; drawTable(); });
+$("fStatus").onchange = drawTable; $("fCat").onchange = drawTable;
+$("signInBtn").onclick = () => signIn().catch((e) => msg(esc(e.message)));
+$("refreshBtn").onclick = load;
+$("signOutBtn").onclick = () => inIframe ? pca.logoutPopup() : pca.logoutRedirect();
+
+setInterval(() => { const el = $("clock"); if (el) el.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " GST"; }, 1000);
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) document.querySelectorAll(".side a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("main section[id]").forEach((s) => io.observe(s));
+(async () => {
+  try {
+    await pca.initialize();
+    const r = await pca.handleRedirectPromise();
+    if (r?.account) pca.setActiveAccount(r.account);
+    if (pca.getAllAccounts().length) start(); else showSignIn();
+  } catch (e) { showSignIn(); msg(esc(e.message)); }
+})();
+</script>
+<script src="/pulse-nav.js"></script>
+</body>
+</html>
