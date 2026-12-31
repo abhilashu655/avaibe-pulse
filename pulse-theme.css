@@ -1,0 +1,116 @@
+/* ===== Avaibe Pulse theme: "calm ledger" ===== */
+html.pulse{
+  --mist:#F2F4F6;--paper:#FFFFFF;--ink-x:#18202E;--slate:#677084;--faint:#9AA1B0;--rule:#E2E6EB;--violet:#6B2BD9;--violet-soft:#F1EBFC;
+  --ok:#1E8A5C;--warn:#C17A12;--bad:#C93A32;--pf:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+/* shared variables used by team / attendance / academy */
+html.pulse body{
+  --bg:var(--mist);--card:var(--paper);--ink:var(--ink-x);--ink2:#3A4252;--muted:var(--slate);--line:var(--rule);--line2:#EEF1F4;
+  --p:var(--violet);--p2:#5A22B8;--p-soft:var(--violet-soft);--p-line:#DCCDF6;
+  --green:var(--ok);--green-bg:#E7F4EE;--amber:var(--warn);--amber-bg:#FBF1E1;--red:var(--bad);--red-bg:#FBEAE8;
+  --shadow:none;--shadow-h:0 1px 0 var(--rule);--sh:none;--r:10px;
+  font-family:var(--pf)!important;background:var(--mist)!important;color:var(--ink-x);
+  padding-left:232px;font-feature-settings:"tnum" 1;
+}
+html.pulse button,html.pulse input,html.pulse select,html.pulse textarea{font-family:var(--pf)}
+html.pulse :focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+
+/* ---- sidebar ---- */
+#pulseside{position:fixed;left:0;top:0;bottom:0;width:232px;z-index:1000;background:var(--paper);border-right:1px solid var(--rule);display:flex;flex-direction:column;padding:20px 12px 12px;font:500 14.5px/1.4 var(--pf);color:var(--slate)}
+#pulseside .ps-brand{display:flex;align-items:center;gap:10px;padding:2px 10px 20px;font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--ink-x);text-decoration:none}
+#pulseside .ps-brand span{color:var(--slate);font-weight:500}
+#pulseside .ps-brand i{width:20px;height:20px;border-radius:50%;border:2px solid var(--violet);display:grid;place-items:center}
+#pulseside .ps-brand i::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--violet)}
+#pulseside nav{display:flex;flex-direction:column;gap:1px;overflow:auto}
+#pulseside .ps-grp{font-size:12.5px;color:var(--faint);padding:16px 10px 6px}
+#pulseside nav a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:8px;color:var(--slate);text-decoration:none}
+#pulseside nav a:hover{background:var(--mist);color:var(--ink-x)}
+#pulseside nav a.on{background:var(--violet-soft);color:var(--violet);font-weight:600}
+#pulseside nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#pulseside nav b{margin-left:auto;font-size:12px;color:var(--bad);font-weight:600}
+#pulseside .ps-me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 10px 4px;border-top:1px solid var(--rule);font-size:13.5px}
+#pulseside .ps-av{width:28px;height:28px;border-radius:50%;background:#E8E1F7;color:var(--violet);display:grid;place-items:center;font-weight:700;font-size:11px;flex:none}
+#pulseside .ps-mail{margin-left:auto;border:1px solid var(--rule);background:var(--paper);border-radius:8px;width:30px;height:30px;cursor:pointer;color:var(--slate)}
+#pulseside .ps-mail:hover{color:var(--violet);border-color:#CDBDF0}
+
+/* ---- module headers become a quiet sub-header ---- */
+html.pulse body > header, html.pulse body > header.top, html.pulse body > .top{
+  position:sticky!important;top:0!important;z-index:50;background:rgba(242,244,246,.92)!important;backdrop-filter:blur(8px);
+  color:var(--ink-x)!important;box-shadow:none!important;border-bottom:1px solid var(--rule)!important;height:56px!important;min-height:0!important;padding:0 40px!important
+}
+html.pulse body > header .brand, html.pulse body > header.top .brand, html.pulse body > .top .brand, html.pulse body > .top .logo{display:none!important}
+html.pulse body > header .tabs a, html.pulse body > .top .nav a, html.pulse body > .top .nav button{
+  color:var(--slate)!important;background:none!important;border-radius:0!important;padding:17px 2px 15px!important;margin:0 18px 0 0!important;font-weight:500!important;font-size:14.5px!important;border-bottom:2px solid transparent!important;box-shadow:none!important
+}
+html.pulse body > header .tabs a::after{display:none!important}
+html.pulse body > header .tabs a:hover, html.pulse body > .top .nav a:hover{color:var(--ink-x)!important}
+html.pulse body > header .tabs a.on, html.pulse body > header .tabs a[aria-current], html.pulse body > .top .nav a.on, html.pulse body > .top .nav .on{color:var(--ink-x)!important;border-bottom-color:var(--ink-x)!important}
+html.pulse body > header button, html.pulse body > header.top button, html.pulse body > .top button:not(.nav *){
+  background:var(--paper)!important;color:var(--ink-x)!important;border:1px solid var(--rule)!important;border-radius:8px!important;box-shadow:none!important;font-weight:600!important;font-size:13px!important
+}
+html.pulse body > header .upd, html.pulse body > header .updated, html.pulse body > header .sub, html.pulse body > header .stamp, html.pulse body > header .clock{color:var(--slate)!important}
+html.pulse body > header .newmail{display:none!important}
+html.pulse body > header .user, html.pulse body > .top .user{display:none!important}
+html.pulse body > header #signOutBtn{order:9}
+
+/* ---- main column ---- */
+html.pulse main, html.pulse .wrap{max-width:1180px}
+html.pulse main{padding-left:40px!important;padding-right:40px!important}
+
+/* ---- cards and surfaces: hairlines, no shadows, no gradients ---- */
+html.pulse .card, html.pulse .panel, html.pulse .hc, html.pulse .sc, html.pulse .pri, html.pulse .imp, html.pulse .tile, html.pulse .kpi, html.pulse .chartcard, html.pulse .tablewrap, html.pulse table{
+  box-shadow:none!important;border-color:var(--rule)!important;border-radius:10px!important;animation:none!important
+}
+html.pulse .sc.s-over, html.pulse .sc.s-late, html.pulse .sc.s-absent, html.pulse .sc.s-declined, html.pulse .sc.s-leave{background:var(--paper)!important}
+html.pulse .pri:hover, html.pulse .hm:hover, html.pulse .sc:hover, html.pulse .ht:hover{transform:none!important;box-shadow:none!important}
+
+/* ---- light page heads replace dark banners ---- */
+html.pulse .hero, html.pulse .pri-hero, html.pulse .imp-hero, html.pulse .hh{
+  background:none!important;color:var(--ink-x)!important;border-radius:0!important;padding:8px 0 22px!important;margin-bottom:22px!important;border-bottom:1px solid var(--rule)!important;box-shadow:none!important;animation:none!important
+}
+html.pulse .hero::before, html.pulse .hero::after, html.pulse .hero:before, html.pulse .hero:after{display:none!important}
+html.pulse .hero h1, html.pulse .hero h2, html.pulse .pri-hero h2, html.pulse .imp-hero h2, html.pulse .hh h1{color:var(--ink-x)!important;font-weight:600!important;letter-spacing:-.025em!important}
+html.pulse .hero p, html.pulse .pri-hero p, html.pulse .imp-hero p, html.pulse .hh p{color:var(--slate)!important}
+html.pulse .hero .eyebrow, html.pulse .pri-hero .eyebrow, html.pulse .imp-hero .eyebrow, html.pulse .hh .eyebrow, html.pulse .hero .tag, html.pulse .hero .live{
+  background:none!important;border:0!important;padding:0!important;color:var(--slate)!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:500!important
+}
+html.pulse .hero .k, html.pulse .hero .kpi, html.pulse .pri-stats div, html.pulse .hk div, html.pulse .hero .tiles > *, html.pulse .hero .stat{
+  background:var(--paper)!important;border:1px solid var(--rule)!important;color:var(--ink-x)!important;box-shadow:none!important;border-radius:10px!important
+}
+html.pulse .pri-stats b, html.pulse .hk b, html.pulse .hero .kpi b, html.pulse .hero .k b{color:var(--ink-x)!important}
+html.pulse .pri-stats span, html.pulse .hk span, html.pulse .hero .kpi span{color:var(--slate)!important}
+html.pulse .learn{background:var(--paper)!important;border:1px solid var(--rule)!important}
+html.pulse .learn h4{color:var(--ink-x)!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important}
+html.pulse .learn p{color:#3A4252!important} html.pulse .learn p span, html.pulse .learn .muted2{color:var(--slate)!important}
+html.pulse .hs .trk{stroke:#E6E9EE!important} html.pulse .hs .val{stroke:var(--violet)!important}
+html.pulse .hs b{color:var(--ink-x)!important} html.pulse .hs span{color:var(--slate)!important}
+
+/* ---- pills: dot + text instead of filled chips ---- */
+html.pulse .pill, html.pulse .stp, html.pulse .ptag{background:none!important;padding:0!important;font-weight:500!important;color:var(--ink-x)!important;display:inline-flex!important;align-items:center;gap:6px}
+html.pulse .pill::before, html.pulse .stp::before, html.pulse .ptag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+html.pulse .stp.good::before, html.pulse .pill.working::before, html.pulse .pill.done::before{background:var(--ok)}
+html.pulse .stp.warn::before, html.pulse .pill.break::before, html.pulse .pill.pending::before, html.pulse .ptag.p2::before{background:var(--warn)}
+html.pulse .stp.bad::before, html.pulse .pill.over::before, html.pulse .pill.late::before, html.pulse .pill.absent::before, html.pulse .pill.declined::before, html.pulse .ptag.p1::before{background:var(--bad)}
+html.pulse .pill.leave::before, html.pulse .pill.notin::before, html.pulse .stp.nodata::before, html.pulse .ptag.p3::before{background:#B9BFCB}
+
+/* ---- buttons ---- */
+html.pulse .btn.go, html.pulse button.primary, html.pulse .primary{background:var(--violet)!important;border-color:var(--violet)!important;color:#fff!important;box-shadow:none!important}
+html.pulse .btn.ok, html.pulse .btn.mail, html.pulse .btn.ghost, html.pulse .lvbtn{background:var(--paper)!important;color:var(--ink-x)!important;border:1px solid var(--rule)!important;box-shadow:none!important}
+html.pulse .btn.ok:hover, html.pulse .btn.mail:hover, html.pulse .btn.ghost:hover{border-color:#C9CFD8!important}
+html.pulse .chip{box-shadow:none!important}
+html.pulse .chip.on, html.pulse .seg button.on, html.pulse .seg .on{background:var(--ink-x)!important;color:#fff!important;border-color:var(--ink-x)!important}
+
+/* ---- motion: only for state changes ---- */
+html.pulse *{animation-duration:0s!important;animation-delay:0s!important}
+html.pulse .toast, html.pulse .mail-bg, html.pulse .modal-bg{animation:none!important}
+@media (prefers-reduced-motion:reduce){html.pulse *{transition:none!important}}
+
+/* ---- mobile ---- */
+@media (max-width:860px){
+  html.pulse body{padding-left:0;padding-top:56px}
+  #pulseside{width:auto;right:0;bottom:auto;height:56px;flex-direction:row;align-items:center;padding:0 10px;border-right:0;border-bottom:1px solid var(--rule)}
+  #pulseside .ps-brand{padding:0 8px 0 4px}#pulseside .ps-brand span,#pulseside .ps-grp,#pulseside .ps-me{display:none}
+  #pulseside nav{flex-direction:row;overflow-x:auto}#pulseside nav a{padding:8px}#pulseside nav a span{display:none}
+  html.pulse body > header, html.pulse body > .top{top:56px!important;padding:0 16px!important}
+  html.pulse main{padding-left:16px!important;padding-right:16px!important}
+}

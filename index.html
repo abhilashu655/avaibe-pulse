@@ -201,36 +201,63 @@ td.wrap{white-space:normal;max-width:380px}
   .ht .mbtn{font-size:11.5px;padding:4px 9px;border-radius:8px;white-space:nowrap}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
   @media (max-width:700px){.mail-quick{grid-template-columns:1fr}}
+  /* ---- calm ledger: team module ---- */
+  html.pulse .kpis{gap:0!important;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+  html.pulse .kpis .kpi{border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important;background:none!important}
+  html.pulse .kpis .kpi:first-child{border-left:0!important}
+  html.pulse .kpi .n{font-weight:600!important;font-size:26px!important}
+  html.pulse .kpi .l{color:var(--muted)!important;font-size:13px!important}
+  html.pulse .kpi .d{color:var(--muted)!important;font-weight:500!important}
+  html.pulse .insights{display:block!important;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+  html.pulse .insights .ins{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:14px 18px!important;display:grid!important;grid-template-columns:14px 1fr;gap:14px;align-items:start}
+  html.pulse .insights .ins:first-child{border-top:0!important}
+  html.pulse .insights .ins .ic{width:8px!important;height:8px!important;border-radius:50%!important;font-size:0!important;margin-top:7px;background:#B9BFCB!important;color:transparent!important;justify-self:center}
+  html.pulse .insights .ins.warn .ic, html.pulse .insights .ins.amber .ic{background:#C17A12!important}
+  html.pulse .insights .ins.bad .ic, html.pulse .insights .ins.red .ic{background:#C93A32!important}
+  html.pulse .insights .ins.good .ic, html.pulse .insights .ins.green .ic{background:#1E8A5C!important}
+  html.pulse .insights .ins.info .ic, html.pulse .insights .ins.purple .ic, html.pulse .insights .ins.p .ic{background:#6B2BD9!important}
+  html.pulse .insights .ins b{color:var(--ink)!important;font-weight:600}
+  html.pulse .insights .ins span:not(.ic){color:var(--muted)!important}
+  html.pulse .pri-r .btn{max-width:100%!important;min-width:0!important;overflow:hidden}
+  html.pulse .pri-r .btn.mail{width:100%!important;flex:none!important;padding:8px 12px!important;height:auto!important}
+  html.pulse .pri{border-left-width:1px!important}
+  html.pulse .pri .pic, html.pulse .pri > .ic{background:none!important;border:1px solid var(--line)!important}
+  html.pulse .pri-stats{gap:0!important;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+  html.pulse .pri-stats > div{border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important}
+  html.pulse .pri-stats > div:first-child{border-left:0!important}
+  html.pulse .pri-hero p b{color:var(--ink)!important}
 
-  /* ---------- pulse home ---------- */
-  .hh{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;padding:26px 28px;border-radius:24px;color:#fff;background:radial-gradient(900px 340px at 0% 0%,rgba(128,0,255,.5),transparent 60%),linear-gradient(135deg,#170f22,#26123f);margin-bottom:18px;animation:rise .4s ease both}
-  .hh .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cdb6ff}
-  .hh h1{margin:8px 0 6px;font-size:30px;letter-spacing:-.025em} .hh p{margin:0;color:#d7cfe6;font-size:14.5px}
-  .hk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  .hk div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px}
-  .hk b{display:block;font-size:26px;font-weight:800;line-height:1.1} .hk b small{font-size:14px;opacity:.7} .hk span{font-size:11.5px;color:#c9c0da}
-  .hk .g{color:#6fe3a5} .hk .a{color:#ffc659} .hk .r{color:#ff8a80} .hk .v{color:#c9b5ff}
-  .hg{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
-  .hc{background:#fff;border:1px solid var(--line,#ebe7f2);border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(20,10,40,.04);animation:rise .45s ease both}
-  .hc h2{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap} .hc h2 small{font-weight:500;color:#7a7388;font-size:12.5px}
-  .hc .more{margin-left:auto;font-size:12.5px;color:#6a00d4;font-weight:650;text-decoration:none}
-  .htl{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-  .ht{display:grid;grid-template-columns:8px minmax(0,1fr) max-content;gap:12px;align-items:center;padding:11px 12px;border:1px solid #f0ecf6;border-radius:12px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s;animation:rise .35s ease both}
-  .ht:hover{transform:translateX(3px);border-color:#dccff5;box-shadow:0 4px 14px rgba(20,10,40,.06)}
-  .ht i{width:8px;height:36px;border-radius:4px} .ht i.p1{background:#e5484d} .ht i.p2{background:#f5a524} .ht i.p3{background:#a26bff}
-  .ht b{font-size:14px;display:block} .ht span{font-size:12.3px;color:#7a7388}
-  .hr-r{display:flex;align-items:center;gap:8px;width:max-content} .hr-r .mbtn{width:auto;flex:none}
-  .ht em{font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#f2eff7;color:#5b5469;white-space:nowrap}
-  .hms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-  .hm{display:block;border:1px solid #f0ecf6;border-radius:14px;padding:14px 14px 14px 18px;position:relative;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
-  .hm:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,10,40,.07)}
-  .hm::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
-  .hm h3{margin:0 0 6px;font-size:13px;color:#7a7388;font-weight:650} .hm .n{font-size:24px;font-weight:800} .hm .n small{font-size:14px;color:#8f88a0} .hm p{margin:4px 0 0;font-size:12.3px;color:#5b5469}
-  @media (max-width:900px){.hh,.hg{grid-template-columns:1fr}.hk{grid-template-columns:repeat(2,1fr)}}
+  /* ---------- pulse home (calm ledger) ---------- */
+  html.pm-home body > header{display:none!important}
+  html.pm-home main{padding-top:44px!important}
+  .th{margin:0 0 34px}
+  .th-date{color:var(--slate,#677084);font-size:14px}
+  .th h1{font-size:40px;line-height:1.12;letter-spacing:-.025em;font-weight:600;margin:6px 0 10px;max-width:24ch}
+  .th p{color:var(--slate,#677084);font-size:16px;margin:0;max-width:70ch} .th p b{color:var(--ink);font-weight:600}
+  .th-row{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px}
+  .th-row h2{font-size:15px;font-weight:600;margin:0} .th-row a{font-size:13.5px;color:var(--p);text-decoration:none;font-weight:500}
+  .tlist{background:var(--card);border:1px solid var(--line);border-radius:10px}
+  .tl{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+  .tlist > .tl:first-child{border-top:0}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;justify-self:center;flex:none}
+  .dot.p1{background:#C93A32}.dot.p2{background:#C17A12}.dot.p3{background:#B9BFCB}.dot.ok{background:#1E8A5C}
+  .tl-m{text-decoration:none;color:inherit;min-width:0} .tl-m b{display:block;font-weight:600;font-size:15px} .tl-m:hover b{text-decoration:underline;text-underline-offset:3px}
+  .tl-m small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+  .tl-a{display:flex;gap:6px;width:max-content} .tl-a .btn{padding:6px 12px;font-size:13px;width:auto!important;flex:none;white-space:nowrap}
+  .tl-empty{padding:22px 18px;color:var(--muted)}
+  .tl-more{border-top:1px solid var(--line)} .tl-more summary{display:flex;justify-content:space-between;padding:13px 18px;color:var(--muted);font-size:14px;cursor:pointer;list-style:none}
+  .tl-more summary::-webkit-details-marker{display:none} .tl-more summary:hover{color:var(--ink)} .tl-more[open] .sh{visibility:hidden}
+  .tl-more .tl{border-top:1px solid var(--line)}
+  .hfigs{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:10px;background:var(--card)}
+  .hf{padding:16px 18px;border-left:1px solid var(--line);text-decoration:none;color:inherit} .hf:first-child{border-left:0} .hf:hover{background:#FAFBFC}
+  .hf span{display:block;font-size:13px;color:var(--muted)} .hf b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;margin:2px 0}
+  .hf em{font-style:normal;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px} .hf em .dot{justify-self:auto}
+  .th-foot{color:var(--faint,#9AA1B0);font-size:13px;margin:18px 0 0}
+  @media (max-width:900px){.th h1{font-size:30px}.hfigs{grid-template-columns:repeat(2,1fr)}.hf{border-top:1px solid var(--line)}.tl{grid-template-columns:14px 1fr}.tl-a{grid-column:2}}
 </style>
 </head>
 <body>
-<svg style="display:none"><symbol id="logo" viewBox="0 0 1092 1092"><g fill="#8000ff"><rect x="142" y="17" width="905" height="128"/><rect x="17" y="142" width="129" height="933"/><polygon points="715,198 1057,198 1057,327 785,327 258,1072 155,997"/><rect x="929" y="198" width="128" height="742"/><rect x="713" y="632" width="134" height="133"/><rect x="590" y="942" width="343" height="133"/></g></symbol></svg>
+<svg style="display:none"><symbol id="logo" viewBox="0 0 1092 1092"><g fill="#6B2BD9"><rect x="142" y="17" width="905" height="128"/><rect x="17" y="142" width="129" height="933"/><polygon points="715,198 1057,198 1057,327 785,327 258,1072 155,997"/><rect x="929" y="198" width="128" height="742"/><rect x="713" y="632" width="134" height="133"/><rect x="590" y="942" width="343" height="133"/></g></symbol></svg>
 <header>
   <div class="brandrow">
     <a class="brand" href="#priorities"><svg><use href="#logo"/></svg>avaibe<small>Team Insights</small></a>
@@ -461,7 +488,7 @@ function overviewView() {
   <div class="note"><span>ℹ</span><span>These numbers show activity and flow (tickets moving, code shipped, time on the clock), not the value or quality of the work. A senior developer fixing one hard bug can look "quieter" than someone closing many small tasks. Use them to spot blockers and imbalance, and discuss them with people, not instead of talking to them.</span></div>`;
 }
 function leaderboard(key) {
-  const rows = P.map((p) => ({ p, m: metricsFor(p, range()) })).filter((x) => x.m[key] > 0).sort((a, b) => b.m[key] - a.m[key]).slice(0, 8);
+  const pal = ["#6B2BD9", "#9AA1B0", "#B79BEA", "#3E4A5E", "#D5C6F3", "#C7CCD5", "#8E6BE0"];
   const max = Math.max(1, ...rows.map((r) => r.m[key]));
   return rows.length ? `<table><tbody>${rows.map((r) => `<tr><td><div class="who" data-person="${r.p.i}">${av(r.p)}<b>${esc(r.p.name)}</b></div></td><td class="num" style="width:55%"><span class="mini" style="width:70%"><i style="width:${r.m[key] / max * 100}%"></i></span>${r.m[key]}</td></tr>`).join("")}</tbody></table>` : '<div class="muted small">No tickets done in this period.</div>';
 }
@@ -478,15 +505,15 @@ function drawOverviewCharts() {
   Chart.defaults.font.family = getComputedStyle(document.body).fontFamily; Chart.defaults.color = "#726c80";
   Chart.defaults.plugins.legend.labels.usePointStyle = true; Chart.defaults.plugins.legend.labels.boxWidth = 8;
   const bs = buckets(), iss = issuesF(), projs = [...new Set(iss.map((i) => i.project))];
-  const pal = ["#8000ff", "#34c77b", "#ffb020", "#5b8cff", "#ff5a4e", "#0ea5b7", "#b46bff"];
+  const pal = ["#6B2BD9", "#34c77b", "#B79BEA", "#9AA1B0", "#ff5a4e", "#0ea5b7", "#b46bff"];
   const ds = projs.map((pk, j) => ({ type: "bar", label: pk, stack: "t", backgroundColor: pal[j % pal.length], borderRadius: 4, data: bs.map(([s, e]) => iss.filter((i) => i.project === pk && (() => { const t = doneAt(i); return t && t >= s && t < e; })()).length) }));
-  ds.push({ type: "line", label: "Commits", yAxisID: "y2", borderColor: "#15121c", backgroundColor: "#15121c", tension: .35, pointRadius: 2, borderWidth: 2, data: bs.map(([s, e]) => (S.data.github?.commits || []).filter((c) => { const t = Date.parse(c.date); return t >= s && t < e; }).length) });
-  S.charts.push(new Chart($("chThru"), { data: { labels: bs.map(blabel), datasets: ds }, options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { x: { stacked: true, grid: { display: false }, ticks: { maxTicksLimit: 10 } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: "tickets" }, grid: { color: "#f2f0f6" } }, y2: { position: "right", beginAtZero: true, grid: { display: false }, ticks: { precision: 0 }, title: { display: true, text: "commits" } } } } }));
+  ds.push({ type: "line", label: "Commits", yAxisID: "y2", borderColor: "#18202E", backgroundColor: "#18202E", tension: .35, pointRadius: 2, borderWidth: 2, data: bs.map(([s, e]) => (S.data.github?.commits || []).filter((c) => { const t = Date.parse(c.date); return t >= s && t < e; }).length) });
+  S.charts.push(new Chart($("chThru"), { data: { labels: bs.map(blabel), datasets: ds }, options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { x: { stacked: true, grid: { display: false }, ticks: { maxTicksLimit: 10 } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: "tickets" }, grid: { color: "#EEF1F4" } }, y2: { position: "right", beginAtZero: true, grid: { display: false }, ticks: { precision: 0 }, title: { display: true, text: "commits" } } } } }));
   const open = iss.filter((i) => i.cat !== "done"); const st = {}; for (const i of open) st[i.status] = (st[i.status] || 0) + 1;
   const ord = Object.entries(st).sort((a, b) => b[1] - a[1]);
-  S.charts.push(new Chart($("chWip"), { type: "bar", data: { labels: ord.map((x) => x[0]), datasets: [{ label: "Open tickets", data: ord.map((x) => x[1]), backgroundColor: ord.map(([s]) => (open.find((i) => i.status === s) || {}).cat === "new" ? "#cfc9d9" : "#ffb020"), borderRadius: 5 }] }, options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#f2f0f6" } }, y: { grid: { display: false } } } } }));
+  S.charts.push(new Chart($("chWip"), { type: "bar", data: { labels: ord.map((x) => x[0]), datasets: [{ label: "Open tickets", data: ord.map((x) => x[1]), backgroundColor: ord.map(([s]) => (open.find((i) => i.status === s) || {}).cat === "new" ? "#E2E6EB" : "#B79BEA"), borderRadius: 5 }] }, options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#EEF1F4" } }, y: { grid: { display: false } } } } }));
   const rows = P.map((p) => ({ p, m: metricsFor(p, range()) })).filter((x) => x.m.clockH || x.m.hours).sort((a, b) => b.m.clockH - a.m.clockH).slice(0, 10);
-  S.charts.push(new Chart($("chHours"), { type: "bar", data: { labels: rows.map((r) => r.p.name.split(" ")[0]), datasets: [{ label: "On clock", data: rows.map((r) => Math.round(r.m.clockH)), backgroundColor: "#5b8cff", borderRadius: 4 }, { label: "Logged in Jira", data: rows.map((r) => Math.round(r.m.hours)), backgroundColor: "#8000ff", borderRadius: 4 }] }, options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: "#f2f0f6" }, title: { display: true, text: "hours" } } } } }));
+  S.charts.push(new Chart($("chHours"), { type: "bar", data: { labels: rows.map((r) => r.p.name.split(" ")[0]), datasets: [{ label: "On clock", data: rows.map((r) => Math.round(r.m.clockH)), backgroundColor: "#9AA1B0", borderRadius: 4 }, { label: "Logged in Jira", data: rows.map((r) => Math.round(r.m.hours)), backgroundColor: "#6B2BD9", borderRadius: 4 }] }, options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: "#EEF1F4" }, title: { display: true, text: "hours" } } } } }));
 }
 
 function peopleView() {
@@ -571,10 +598,10 @@ function openPerson(i) {
   $("scrim").onclick = close; $("dclose").onclick = close;
   let pc;
   if (window.Chart) pc = new Chart($("chP"), { data: { labels: bs.map(blabel), datasets: [
-    { type: "bar", label: "Tickets done", backgroundColor: "#8000ff", borderRadius: 3, data: bs.map(([s, e]) => m.doneList.filter((x) => { const t = doneAt(x); return t >= s && t < e; }).length) },
-    { type: "bar", label: "Commits", backgroundColor: "#15121c", borderRadius: 3, data: bs.map(([s, e]) => m.commitList.filter((c) => { const t = Date.parse(c.date); return t >= s && t < e; }).length) },
-    { type: "line", label: "Hours on clock", yAxisID: "y2", borderColor: "#5b8cff", backgroundColor: "#5b8cff", tension: .3, pointRadius: 2, data: bs.map(([s, e]) => Math.round((S.data.shifts || []).filter((x) => p.emails.has(x.email) && (() => { const t = Date.parse(x.day + "T12:00:00+04:00"); return t >= s && t < e; })()).reduce((t, x) => t + x.workedMs, 0) / 3600e3 * 10) / 10) }] },
-    options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#f2f0f6" } }, y2: { position: "right", beginAtZero: true, grid: { display: false } } } } });
+    { type: "bar", label: "Tickets done", backgroundColor: "#6B2BD9", borderRadius: 3, data: bs.map(([s, e]) => m.doneList.filter((x) => { const t = doneAt(x); return t >= s && t < e; }).length) },
+    { type: "bar", label: "Commits", backgroundColor: "#18202E", borderRadius: 3, data: bs.map(([s, e]) => m.commitList.filter((c) => { const t = Date.parse(c.date); return t >= s && t < e; }).length) },
+    { type: "line", label: "Hours on clock", yAxisID: "y2", borderColor: "#9AA1B0", backgroundColor: "#9AA1B0", tension: .3, pointRadius: 2, data: bs.map(([s, e]) => Math.round((S.data.shifts || []).filter((x) => p.emails.has(x.email) && (() => { const t = Date.parse(x.day + "T12:00:00+04:00"); return t >= s && t < e; })()).reduce((t, x) => t + x.workedMs, 0) / 3600e3 * 10) / 10) }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#EEF1F4" } }, y2: { position: "right", beginAtZero: true, grid: { display: false } } } } });
 }
 
 /* ===== SETTINGS: identity mapping ===== */
@@ -1277,28 +1304,39 @@ function homeView() {
   const hs = typeof healthScore === "function" && IMP.loaded ? healthScore() : null;
   const crit = IMP.loaded ? AREAS.filter((a) => status(a, areaNow(a)) === "bad").length : null;
   const ac = HX.aca?.courses?.[0];
+  window.PULSE_BADGES = { home: items.filter((x) => x.p === 1).length || "", leave: (L ? L.req.filter((r) => r.state === "pending").length : 0) || "", security: HX.sec?.high || "" }; setTimeout(() => window.pulseRedraw && window.pulseRedraw(), 0);
   const srcOk = !Object.keys(S.data.errors || {}).length, ago = Math.round((Date.now() - Date.parse(S.data.generatedAt)) / 60000);
   const sentence = [t1 ? `${t1} thing${t1 > 1 ? "s" : ""} need${t1 > 1 ? "" : "s"} you today.` : "Nothing urgent today.", hs != null ? `Team health is ${hs}/100.` : "", onShift != null ? `${onShift} ${onShift === 1 ? "person is" : "people are"} on shift right now.` : ""].filter(Boolean).join(" ");
   const row = (x) => `<a class="ht" href="${esc(homeLink(x.link))}" ${/^https?:/.test(x.link || "") && !x.link.includes("avaibe.com") ? 'target="_blank" rel="noopener"' : ""}><i class="p${x.p}"></i><div><b>${esc(x.title)}</b><span>${esc(x.cat)} · ${esc((x.steps || [])[0] || "")}</span></div><span class="hr-r"><em>${esc(x.cat)}</em>${mailBtn(x, "btn mail mbtn")}</span></a>`;
   const mod = (c, ic, name, big, sub, href) => `<a class="hm" style="--c:${c}" href="${href}"><h3>${ic} ${name}</h3><div class="n">${big}</div><p>${sub}</p></a>`;
+  const words = ["Nothing", "One thing", "Two things", "Three things", "Four things", "Five things", "Six things", "Seven things", "Eight things", "Nine things", "Ten things"];
+  const head = t1 ? `${words[t1] || t1 + " things"} need${t1 === 1 ? "s" : ""} you today.` : items.length ? "Nothing urgent today." : "You're all clear.";
+  const facts = [hs != null ? `team health is <b>${hs} of 100</b>` : "", onShift != null && rostered ? `<b>${onShift} of ${rostered}</b> rostered people are on shift` : onShift != null ? `<b>${onShift}</b> on shift` : "", ac && ac.total && ac.done < ac.total ? `<b>${ac.done} of ${ac.total}</b> have finished the security course` : ""].filter(Boolean);
+  const sub = facts.length ? facts.join(", ").replace(/^./, (c) => c.toUpperCase()).replace(/, ([^,]*)$/, ", and $1") + "." : "";
+  const today = items.filter((x) => x.p === 1), later = items.filter((x) => x.p > 1);
+  const li = (x) => `<div class="tl"><i class="dot p${x.p}"></i><a class="tl-m" href="${esc(homeLink(x.link))}" ${/^https?:/.test(x.link || "") && !x.link.includes("avaibe.com") ? 'target="_blank" rel="noopener"' : ""}><b>${esc(x.title)}</b><small>${esc(x.why.length > 120 ? x.why.slice(0, 118).replace(/\s\S*$/, "") + "…" : x.why)}</small></a><span class="tl-a">${mailBtn(x, "btn mail")}<button class="btn ok" data-done="${esc(x.id)}" data-rec="${x.recurring ? 1 : 0}">Done</button></span></div>`;
+  const fig = (label, big, note, tone, href) => `<a class="hf" href="${href}"><span>${label}</span><b>${big}</b><em><i class="dot ${tone}"></i>${note}</em></a>`;
+  const absences = items.filter((x) => x.id.startsWith("absent-")).length;
   return `
-  <section class="hh">
-    <div><span class="eyebrow">${now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Dubai" })} · ${now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" })} UAE</span>
-      <h1>${greet}${first ? ", " + esc(first) : ""}</h1><p>${esc(sentence)}</p><button class="newmail" data-newmail style="margin-top:14px">✉ Write an email</button></div>
-    <div class="hk"><div><b class="g">${onShift ?? "…"}${rostered ? `<small>/${rostered}</small>` : ""}</b><span>On shift now</span></div><div><b class="r">${t1}</b><span>Today's to-dos</span></div><div><b class="a">${hs ?? "…"}</b><span>Team health</span></div><div><b class="v">${ac ? `${ac.done}<small>/${ac.total}</small>` : HX.acaErr ? "—" : "…"}</b><span>Course done</span></div></div>
+  <section class="th">
+    <div class="th-date">${now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Dubai" })}</div>
+    <h1>${head}</h1>
+    ${sub ? `<p>${sub}</p>` : ""}
   </section>
-  <div class="hg">
-    <div class="hc"><h2>Today <small>across every module, most important first</small><a class="more" href="${MOD("team", "#priorities")}">Open full list (${items.length}) →</a></h2>
-      <div class="htl">${items.slice(0, 7).map(row).join("") || '<div class="muted" style="padding:20px">✓ Nothing needs you right now.</div>'}</div></div>
-    <div class="hc"><h2>Modules <small>live status</small></h2><div class="hms">
-      ${mod("#34c77b", "⏱", "Attendance", onShift == null ? "…" : `${onShift}${rostered ? `<small>/${rostered}</small>` : ""}`, onShift == null ? (PR.liveErr ? "Couldn't load" : "Loading…") : `On shift now · ${onBreak} on break`, MOD("attendance"))}
-      ${mod("#a26bff", "✈", "Leave", pend ?? "…", pend == null ? "Loading…" : `Pending request${pend === 1 ? "" : "s"} · ${items.filter((x) => x.id.startsWith("absent-")).length} absence${items.filter((x) => x.id.startsWith("absent-")).length === 1 ? "" : "s"} without leave`, MOD("attendance", "#leave"))}
-      ${mod("#f5a524", "📈", "Team", hs == null ? "…" : `${hs}<small>/100</small>`, crit == null ? "" : `${crit} area${crit === 1 ? "" : "s"} critical · see Improve`, MOD("team", "#improve"))}
-      ${mod("#e5484d", "🛡", "Security", HX.sec ? HX.sec.open.length : HX.secErr ? "—" : "…", HX.sec ? `Open alert${HX.sec.open.length === 1 ? "" : "s"} (30 days) · ${HX.sec.high} high` : HX.secErr ? (HX.secErr === "no access" ? "Admins only" : "Couldn't load") : "Loading…", MOD("security"))}
-      ${mod("#5b8cff", "🎓", "Academy", ac ? `${ac.done}<small>/${ac.total}</small>` : HX.acaErr ? "—" : "…", ac ? `${esc(ac.title)}${ac.due ? " · due " + new Date(ac.due + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : ""}` : HX.acaErr ? "Couldn't load" : "Loading…", MOD("academy"))}
-      ${mod(srcOk ? "#34c77b" : "#e5484d", "⚙", "System", srcOk ? "All OK" : "Check", `Jira · GitHub · Shifts · M365 · updated ${ago < 60 ? ago + " min" : Math.round(ago / 60) + " h"} ago`, MOD("team", "#overview"))}
-    </div></div>
-  </div>`;
+  <div class="th-row"><h2>Today</h2><a href="${MOD("team", "#priorities")}">Full list</a></div>
+  <div class="tlist">
+    ${today.length ? today.map(li).join("") : `<div class="tl-empty">Nothing needs you today. ${later.length ? "This week's items are below." : ""}</div>`}
+    ${later.length ? `<details class="tl-more"><summary><span>This week and later: ${later.length} more${later[0] ? ", starting with " + esc(later[0].title.charAt(0).toLowerCase() + later[0].title.slice(1)) : ""}</span><span class="sh">Show</span></summary>${later.slice(0, 12).map(li).join("")}</details>` : ""}
+  </div>
+  <div class="th-row" style="margin-top:40px"><h2>Right now</h2></div>
+  <div class="hfigs">
+    ${fig("Attendance", onShift == null ? "…" : `${onShift}${rostered ? " / " + rostered : ""}`, onShift == null ? (PR.liveErr ? "couldn't load" : "loading") : `on shift${onBreak ? `, ${onBreak} on break` : ""}`, onShift == null ? "p3" : "ok", MOD("attendance"))}
+    ${fig("Leave", pend ?? "…", pend == null ? "loading" : `awaiting decision${absences ? `, ${absences} absent` : ""}`, pend ? "p2" : "ok", MOD("attendance", "#leave"))}
+    ${fig("Team health", hs ?? "…", crit == null ? "" : `${crit} area${crit === 1 ? "" : "s"} critical`, crit ? "p2" : "ok", MOD("team", "#improve"))}
+    ${fig("Security", HX.sec ? HX.sec.open.length : "—", HX.sec ? `open alert${HX.sec.open.length === 1 ? "" : "s"}${HX.sec.high ? `, ${HX.sec.high} high` : ""}` : HX.secErr === "no access" ? "admins only" : "loading", HX.sec && HX.sec.high ? "p1" : HX.sec && HX.sec.open.length ? "p2" : "ok", MOD("security"))}
+    ${fig("Academy", ac ? `${ac.done} / ${ac.total}` : "—", ac ? "finished the course" : HX.acaErr ? "couldn't load" : "loading", ac && ac.done < ac.total ? (daysUntil(ac.due) <= 10 ? "p1" : "p2") : "ok", MOD("academy"))}
+  </div>
+  <p class="th-foot">Work data updated ${ago < 60 ? ago + " min" : Math.round(ago / 60) + " h"} ago${srcOk ? "" : " (one source has an error, see Team)"}.</p>`;
 }
 function homeLink(l) { if (!l) return MOD("team", "#priorities"); if (l.startsWith("#")) return MOD("team", l); const m = l.match(/^https:\/\/(attendance|security|academy|team)\.avaibe\.com\/(.*)$/); return m ? MOD(m[1], m[2]) : l; }
 
