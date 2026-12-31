@@ -162,7 +162,7 @@ html.pulse.pm-security body{--n-bg:#131823;--n-sur:#1A202D;--n-sur2:#1F2635;--n-
   --bg:var(--n-bg);--bg2:var(--n-sur);--panel:var(--n-sur);--panel2:var(--n-sur);--line:var(--n-rule);--line2:var(--n-rule2);--ink:var(--n-ink);--muted:var(--n-slate);--dim:var(--n-faint);
   --p:var(--n-vi);--p2:var(--n-vi);--cyan:var(--n-vi);--green:#46B985;--amber:#E2A541;--red:#E8615A;--mono:"Instrument Sans",system-ui,sans-serif;
   font-family:"Instrument Sans",system-ui,sans-serif!important;background:var(--n-bg)!important;color:var(--n-ink);font-feature-settings:"tnum" 1}
-html.pulse.pm-security body:before, html.pulse.pm-security body:after, html.pulse.pm-security .panel:before, html.pulse.pm-security .tile:after, html.pulse.pm-security .radar, html.pulse.pm-security .scan:before{display:none!important}
+html.pulse.pm-security body:before, html.pulse.pm-security body:after, html.pulse.pm-security .panel:before, html.pulse.pm-security .tile:after{display:none!important}
 html.pulse.pm-security a{color:var(--n-vi)} html.pulse.pm-security a:hover{color:#B998F5}
 html.pulse.pm-security button, html.pulse.pm-security select{background:var(--n-sur);color:var(--n-ink);border:1px solid var(--n-rule);border-radius:8px}
 html.pulse.pm-security button:hover, html.pulse.pm-security select:hover{background:var(--n-sur2);border-color:#3A4356}
@@ -173,7 +173,7 @@ html.pulse.pm-security body > header.top, html.pulse.pm-security body > .top{bac
 html.pulse.pm-security body > .top button:not(#_){background:var(--n-sur)!important;color:var(--n-ink)!important;border-color:var(--n-rule)!important}
 html.pulse.pm-security .top .brand, html.pulse.pm-security .top .av, html.pulse.pm-security .top .user{display:none!important}
 html.pulse.pm-security .live{background:none!important;border:0!important;color:var(--n-slate)!important;letter-spacing:0!important;font-size:13px!important;padding:0!important;text-transform:none}
-html.pulse.pm-security .live i{background:#46B985!important;box-shadow:none!important;animation:none!important}
+html.pulse.pm-security .live i{background:#46B985!important;box-shadow:0 0 0 0 rgba(70,185,133,.5)!important;animation:pl-live 2s ease-out infinite!important}
 html.pulse.pm-security .clock, html.pulse.pm-security .stamp{color:var(--n-slate)!important;font-size:13px!important}
 /* section nav = tabs, one section on screen at a time */
 html.pulse.pm-security .shell{display:block!important}
@@ -212,7 +212,7 @@ html.pulse.pm-security .tlevel .big{text-shadow:none!important;letter-spacing:-.
 html.pulse.pm-security .tbar, html.pulse.pm-security #tbars i{background:var(--n-rule2)!important;box-shadow:none!important}
 html.pulse.pm-security #tbars i.on{background:var(--c)!important}
 /* feed, tables, pills */
-html.pulse.pm-security .fi{background:transparent!important;border:0!important;border-top:1px solid var(--n-rule2)!important;border-radius:0!important;animation:none!important;padding:12px 4px!important}
+html.pulse.pm-security .fi{background:transparent!important;border:0!important;border-top:1px solid var(--n-rule2)!important;border-radius:0!important;padding:12px 4px!important;animation:pl-in .45s cubic-bezier(.2,.8,.2,1) both!important;animation-delay:calc(var(--i,0) * 60ms)!important}
 html.pulse.pm-security .fi:first-child{border-top:0!important}
 html.pulse.pm-security table th{color:var(--n-slate)!important;font-family:inherit!important;letter-spacing:0!important;text-transform:none!important;background:none!important;font-weight:500!important}
 html.pulse.pm-security th, html.pulse.pm-security td{border-color:var(--n-rule2)!important}
@@ -222,15 +222,36 @@ html.pulse.pm-security .pill{border:0!important;background:none!important;paddin
 html.pulse.pm-security .bar .track{background:var(--n-rule2)!important} html.pulse.pm-security .bar .fill{background:var(--n-vi)!important;box-shadow:none!important}
 html.pulse.pm-security .err{background:var(--n-sur)!important;border:1px solid var(--n-rule)!important;border-left:3px solid #E8615A!important;color:var(--n-ink)!important}
 html.pulse.pm-security .info, html.pulse.pm-security .note{background:var(--n-sur)!important;border-color:var(--n-rule)!important;color:var(--n-slate)!important}
-html.pulse.pm-security .obanner, html.pulse.pm-security .obanner.warn{background:var(--n-sur)!important;border:1px solid var(--n-rule)!important;border-left:3px solid #E8615A!important;color:var(--n-ink)!important;animation:none!important;box-shadow:none!important}
+html.pulse.pm-security .obanner, html.pulse.pm-security .obanner.warn{background:var(--n-sur)!important;border:1px solid var(--n-rule)!important;border-left:3px solid #E8615A!important;color:var(--n-ink)!important;box-shadow:none;animation:pl-alert 2.4s ease-in-out infinite!important}
+html.pulse.pm-security .obanner.warn{animation:none!important}
 html.pulse.pm-security .obanner.warn{border-left-color:#E2A541!important}
 html.pulse.pm-security .obanner b{color:var(--n-ink)!important} html.pulse.pm-security .obanner a{color:var(--n-vi)!important}
 html.pulse.pm-security .seg button.on{background:var(--n-ink)!important;color:var(--n-bg)!important;border-color:var(--n-ink)!important}
 html.pulse.pm-security .links a{background:var(--n-sur)!important;border-color:var(--n-rule)!important;color:var(--n-ink)!important}
 html.pulse.pm-security #signin .si{background:var(--n-sur);border:1px solid var(--n-rule);border-radius:12px}
 html.pulse.pm-security .scan{border-color:var(--n-rule)!important} html.pulse.pm-security .scan svg{filter:none!important}
-html.pulse.pm-security *{animation:none!important}
 html.pulse.pm-security ::-webkit-scrollbar{width:10px;height:10px} html.pulse.pm-security ::-webkit-scrollbar-thumb{background:#2E3646;border-radius:10px}
+/* ---- motion: only where it signals importance ---- */
+@keyframes pl-live{0%{box-shadow:0 0 0 0 rgba(70,185,133,.55)}70%,100%{box-shadow:0 0 0 7px rgba(70,185,133,0)}}
+@keyframes pl-in{from{opacity:0;transform:translateY(6px)}}
+@keyframes pl-alert{0%,100%{box-shadow:0 0 0 0 rgba(232,97,90,0)}50%{box-shadow:0 0 0 4px rgba(232,97,90,.10),0 0 26px rgba(232,97,90,.16)}}
+@keyframes pl-sweep{to{transform:rotate(360deg)}}
+@keyframes pl-breathe{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}}
+@keyframes pl-fill{from{transform:scaleX(0)}}
+@keyframes pl-tab{from{opacity:0;transform:translateY(4px)}}
+html.pulse.pm-security main section.sec.cur{animation:pl-tab .3s ease-out both}
+html.pulse.pm-security #gaugeVal{filter:drop-shadow(0 0 6px rgba(160,123,240,.55))!important}
+html.pulse.pm-security .radar{display:block!important;border-color:color-mix(in srgb,var(--c) 35%,transparent)!important;background:repeating-radial-gradient(circle,transparent 0 9px,color-mix(in srgb,var(--c) 14%,transparent) 9px 10px)!important;overflow:hidden}
+html.pulse.pm-security .radar:after{background:conic-gradient(from 0deg,color-mix(in srgb,var(--c) 50%,transparent),transparent 28%)!important;animation:pl-sweep 3s linear infinite!important}
+html.pulse.pm-security .tlevel.bad .big, html.pulse.pm-security .tlevel.warn .big{animation:pl-breathe 2.6s ease-in-out infinite!important}
+html.pulse.pm-security #tbars i{transform-origin:left;transition:background .4s}
+html.pulse.pm-security #tbars i.on{animation:pl-fill .6s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 10px color-mix(in srgb,var(--c) 45%,transparent)!important}
+html.pulse.pm-security #tbars i.on:nth-child(2){animation-delay:.15s}html.pulse.pm-security #tbars i.on:nth-child(3){animation-delay:.3s}
+html.pulse.pm-security .tile.bad .n{text-shadow:0 0 14px rgba(232,97,90,.35)!important}
+html.pulse.pm-security .scan:before{display:block!important;background:conic-gradient(from 0deg,rgba(160,123,240,.75),transparent 30%)!important;animation:pl-sweep 2.6s linear infinite!important}
+html.pulse.pm-security .tile{transition:background .2s}
+html.pulse.pm-security .tile:hover{background:var(--n-sur2)!important}
+@media (prefers-reduced-motion:reduce){html.pulse.pm-security *{animation:none!important;transition:none!important}}
 @media (max-width:860px){html.pulse.pm-security .side{top:112px!important;padding:0 16px!important} html.pulse.pm-security main{padding:20px 16px!important}}
 </style>
 </head>
@@ -1065,6 +1086,25 @@ $("refreshBtn").onclick = load;
 $("signOutBtn").onclick = () => inIframe ? pca.logoutPopup() : pca.logoutRedirect();
 
 setInterval(() => { const el = $("clock"); if (el) el.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " GST"; }, 1000);
+
+/* figures count up when their value first appears or changes */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const busy = new WeakSet();
+  const run = (el) => {
+    if (busy.has(el)) return;
+    const m = el.textContent.trim().match(/^(\d[\d,]*)(.*)$/s); if (!m) return;
+    const to = +m[1].replace(/,/g, ""), rest = m[2]; if (!to || to > 100000) return;
+    const prev = +(el.dataset.prev || 0); el.dataset.prev = to; if (prev === to) return;
+    busy.add(el); const t0 = performance.now(), d = 900, comma = m[1].includes(",");
+    const tick = (t) => { const k = Math.min(1, (t - t0) / d), v = Math.round(prev + (to - prev) * (1 - Math.pow(1 - k, 3)));
+      el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.nodeValue = (comma ? v.toLocaleString() : v) + (el.childNodes.length > 1 ? "" : rest) : 0;
+      if (k < 1) requestAnimationFrame(tick); else { busy.delete(el); } };
+    requestAnimationFrame(tick);
+  };
+  const scan = () => document.querySelectorAll(".tile .n, .gin .n").forEach(run);
+  new MutationObserver(() => requestAnimationFrame(scan)).observe(document.getElementById("app"), { childList: true, subtree: true, characterData: true });
+})();
 /* one section at a time: the section nav works as tabs */
 const SECS = [...document.querySelectorAll("main section.sec[id]")].map((x) => x.id);
 function showSec(id, push) {
