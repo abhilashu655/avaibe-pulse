@@ -36,6 +36,7 @@
     const badges = window.PULSE_BADGES || {};
     document.getElementById("pulsenav").innerHTML = out.map((i) => i.g ? `<div class="ps-grp">${i.g}</div>`
       : `<a href="${i.href}" class="${i.k === cur() ? "on" : ""}" ${i.k === cur() ? 'aria-current="page"' : ""}>${svg(i.ic)}<span>${i.t}</span>${badges[i.k] ? `<b>${badges[i.k]}</b>` : ""}</a>`).join("");
+    const wsl = document.querySelector('#pulsenav a[href="/"] span'); if (wsl && role === "full") wsl.textContent = "Workspace";
     const name = (typeof pca !== "undefined" && pca.getActiveAccount?.()?.name) || u.split("@")[0] || "";
     document.getElementById("pulseuser").textContent = name;
     document.getElementById("pulseav").textContent = (name || "·").split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase() || "·";

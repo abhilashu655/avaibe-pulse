@@ -253,6 +253,51 @@ td.wrap{white-space:normal;max-width:380px}
   .nt-act .btn{width:auto!important;padding:8px 14px}
   @media (max-width:560px){.nt-reasons{grid-template-columns:1fr}}
 
+
+  /* ---------- workspace (chat) ---------- */
+  html.pm-home main:has(.ws){padding-top:0!important;max-width:none!important}
+  .ws{max-width:780px;margin:0 auto}
+  .ws-empty{min-height:calc(100vh - 40px);display:flex;flex-direction:column;justify-content:center;padding:40px 0 60px}
+  .ws-hello{text-align:center;margin-bottom:26px}
+  .ws-mark{display:inline-block;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--p);position:relative;vertical-align:middle}
+  .ws-mark::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--p)}
+  .ws-mark.sm{width:22px;height:22px;border-width:2px;flex:none;margin-top:2px} .ws-mark.sm::after{inset:5px}
+  .ws-hello h1{font-size:36px;letter-spacing:-.025em;font-weight:600;margin:14px 0 6px}
+  .ws-hello p{color:var(--muted);font-size:16px;margin:0}
+  .ws-box{display:flex;align-items:flex-end;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 18px;box-shadow:0 1px 2px rgba(24,32,46,.04),0 8px 24px -12px rgba(24,32,46,.12)}
+  .ws-box:focus-within{border-color:#C9B8F0;box-shadow:0 0 0 3px rgba(107,43,217,.10)}
+  .ws-box textarea{flex:1;border:0;outline:0;resize:none;font:inherit;font-size:16px;line-height:1.5;padding:6px 0;background:none;color:var(--ink);max-height:180px}
+  .ws-send{width:36px;height:36px;border-radius:10px;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+  .ws-send svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .ws-send:hover{background:var(--p)}
+  .ws-sugs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .ws-sugs.sm{justify-content:flex-start;margin-top:10px}
+  .ws-sug{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;color:var(--ink2);cursor:pointer}
+  .ws-sug:hover{border-color:#C9CFD8;color:var(--ink)}
+  .ws-foot{text-align:center;color:var(--faint,#9AA1B0);font-size:12.5px;margin:22px 0 0}
+  .ws-chat{padding:0;min-height:calc(100vh - 40px);display:flex;flex-direction:column} .ws-chat .ws-thread{flex:1}
+  .ws-top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 0;background:linear-gradient(var(--bg) 70%,transparent);font-weight:600}
+  .ws-top .btn{width:auto!important;padding:6px 12px;font-size:13px}
+  .ws-thread{display:flex;flex-direction:column;gap:22px;padding-top:6px}
+  .ws-me{align-self:flex-end;max-width:75%;background:#E9ECF1;border-radius:16px 16px 4px 16px;padding:10px 15px;font-size:15px;white-space:pre-wrap}
+  .ws-ai{display:flex;gap:12px;align-items:flex-start}
+  .ws-body{flex:1;min-width:0;font-size:15px;line-height:1.6} .ws-body > p{margin:0 0 8px}
+  .ws-items,.ws-list{background:#fff;border:1px solid var(--line);border-radius:12px;margin:6px 0 4px}
+  .ws-item{display:grid;grid-template-columns:18px 10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+  .ws-item:first-child,.ws-row:first-child{border-top:0}
+  .ws-n{font-size:12px;color:var(--faint,#9AA1B0);font-weight:600;text-align:center}
+  .ws-it{color:inherit;text-decoration:none;min-width:0} .ws-it b{display:block;font-weight:600;font-size:14.5px;line-height:1.35} .ws-it:hover b{text-decoration:underline;text-underline-offset:3px}
+  .ws-it small,.ws-row small{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:2px}
+  .ws-act{display:flex;gap:6px} .ws-act .btn{width:auto!important;padding:5px 10px;font-size:12.5px;white-space:nowrap}
+  .ws-row{display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;align-items:start;padding:11px 14px;border-top:1px solid var(--line)} .ws-row .dot{margin-top:7px}
+  .ws-row b{font-weight:600;font-size:14.5px}
+  .ws-late{color:#C93A32}
+  .ws-link{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--p);text-decoration:none;font-weight:500} .ws-link:hover{text-decoration:underline}
+  .ws-sub{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+  .ws-help{margin:4px 0 0;padding-left:18px} .ws-help li{margin:4px 0} .ws-help b{font-weight:600}
+  .ws-dock{position:sticky;bottom:0;z-index:5;padding:16px 0 18px;margin-top:24px;background:linear-gradient(transparent,var(--bg) 28%)}
+  .ws-box textarea:focus,.ws-box textarea:focus-visible{outline:none!important;box-shadow:none!important}
+  @media (max-width:860px){.ws-item{grid-template-columns:18px 10px 1fr}.ws-act{grid-column:3;flex-wrap:wrap}.ws-hello h1{font-size:28px}.ws-me{max-width:90%}}
   /* ---------- pulse home (calm ledger) ---------- */
   html.pm-home body > header{display:none!important}
   html.pm-home main{padding-top:44px!important}
@@ -451,7 +496,7 @@ function render() {
     <label class="small muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sub" ${S.subtasks ? "checked" : ""}> Count subtasks</label>
     <div class="sources">${srcState("jira", "Jira")}${srcState("github", "GitHub")}${srcState("shifts", "Shifts")}${srcState("m365", "Microsoft 365")}</div></div>
     ${Object.entries(d.errors || {}).filter(([k]) => !d[k] || !d.stale?.[k]).map(([k, e]) => `<div class="warnbox"><b>${esc(k)}:</b> ${esc(e)}</div>`).join("")}`;
-  const body = v === "home" ? homeView() : v === "priorities" ? prioritiesView() : v === "improve" ? improveView() : v === "people" ? peopleView() : v === "projects" ? projectsView() : v === "code" ? codeView() : v === "settings" ? settingsView() : overviewView();
+  const body = v === "home" ? (wsIsUser() ? workspaceView() : homeView()) : v === "priorities" ? prioritiesView() : v === "improve" ? improveView() : v === "people" ? peopleView() : v === "projects" ? projectsView() : v === "code" ? codeView() : v === "settings" ? settingsView() : overviewView();
   $("app").innerHTML = bar + `<div class="enter">${body}</div>`;
   document.querySelectorAll("#per button").forEach((b) => b.onclick = () => { S.period = +b.dataset.p; try { localStorage.setItem("ti.period", S.period); } catch {} render(); });
   const pj = $("proj"); if (pj) pj.onchange = () => { S.project = pj.value; render(); };
@@ -462,6 +507,7 @@ function render() {
   if (v === "settings") bindSettings();
   if (v === "priorities") bindPriorities();
   if (v === "improve") bindImprove();
+  if (v === "home" && wsIsUser()) bindWorkspace();
 }
 
 function buckets() { const n = S.period <= 7 ? 7 : S.period <= 30 ? 30 : 13, size = S.period <= 30 ? DAY : 7 * DAY, end = Date.now(); const b = []; for (let i = n - 1; i >= 0; i--) b.push([end - (i + 1) * size, end - i * size]); return b; }
@@ -1468,6 +1514,218 @@ function homeView() {
   <p class="th-foot">Work data updated ${ago < 60 ? ago + " min" : Math.round(ago / 60) + " h"} ago${srcOk ? "" : " (one source has an error, see Team)"}.</p>`;
 }
 function homeLink(l) { if (!l) return MOD("team", "#priorities"); if (l.startsWith("#")) return MOD("team", l); const m = l.match(/^https:\/\/(attendance|security|academy|team)\.avaibe\.com\/(.*)$/); return m ? MOD(m[1], m[2]) : l; }
+
+/* ===== AVAIBE PULSE: WORKSPACE (chat-style home for abhilash + director) =====
+   Guided commands now; an AI model can replace wsUnderstand() later. */
+const WS_USERS = ["abhilash@avaibe.com", "director@avaibe.com"];
+const WS_FEEDBACK_TO = "abhilash@avaibe.com";
+const WS = { msgs: [], last: [], busy: false };
+const wsIsUser = () => WS_USERS.includes(((pca.getActiveAccount() || {}).username || "").toLowerCase());
+try { const s = JSON.parse(sessionStorage.getItem("ws.msgs") || "[]"); if (Array.isArray(s)) WS.msgs = s.slice(-40); } catch {}
+const wsKeep = () => { try { sessionStorage.setItem("ws.msgs", JSON.stringify(WS.msgs.slice(-40))); } catch {} };
+
+/* ---------- data helpers ---------- */
+const wsOpen = () => priorityItems().map((it) => ({ ...it, st: priState(it) })).filter((x) => x.st === "open").sort((a, b) => a.p - b.p);
+const wsName = (id) => (S.data.people || []).find((u) => u.id === id)?.name || "Someone";
+const wsStaffIds = () => { const skip = new Set([...CONFIG.managers, ...(S.map.exclude || [])]); return new Set((S.data.people || []).filter((u) => !skip.has(u.email)).map((u) => u.id)); };
+const wsDay = (d) => new Date(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Dubai" });
+const wsTime = (d) => new Date(d).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+/* ---------- answers (each returns {text, items?, html?}) ---------- */
+const WSA = {
+  help() {
+    return { text: "Here's what I can do for now. Type it, or tap a suggestion.", html: `<ul class="ws-help">
+      <li><b>What needs me today?</b> Your list, with Email, Not today and Done</li>
+      <li><b>Show this week</b> Everything open, grouped by priority</li>
+      <li><b>What am I waiting on?</b> Emails you sent and items you're waiting on</li>
+      <li><b>Who's working?</b> · <b>Who's on leave?</b> · <b>Who's late?</b> Live from Teams Shifts</li>
+      <li><b>How is the team doing?</b> Health score and the weakest areas</li>
+      <li><b>Security</b> · <b>Course progress</b> · <b>Why do things slip?</b></li>
+      <li><b>Email Gayathri about …</b> Opens a draft; you press Send</li>
+      <li><b>Done 2</b> · <b>Not today 1</b> Act on a numbered item from my last answer</li>
+      <li><b>Feedback: …</b> Sends your idea or correction to ${esc(WS_FEEDBACK_TO)}</li></ul>` };
+  },
+  today() {
+    const all = wsOpen(), t = all.filter((x) => x.p === 1);
+    if (!all.length) return { text: "Nothing needs you right now. Everything is done or snoozed." };
+    if (!t.length) return { text: `Nothing urgent today. ${plural(all.length, "item")} can wait for later this week:`, items: all.slice(0, 5) };
+    return { text: `${t.length === 1 ? "One thing needs" : plural(t.length, "thing") + " need"} you today:`, items: t };
+  },
+  week() {
+    const all = wsOpen(); if (!all.length) return { text: "Your list is clear." };
+    return { text: `${plural(all.length, "open item")}, most urgent first:`, items: all.slice(0, 12), more: all.length > 12 ? all.length - 12 : 0 };
+  },
+  waiting() {
+    const st = PR.state.items || {}, names = Object.fromEntries(priorityItems().map((i) => [i.id, i.title]));
+    const rows = Object.entries(st).filter(([, v]) => v.state === "assigned" || (v.state === "snoozed" && v.reason === "waiting"))
+      .map(([id, v]) => ({ id, title: names[id] || id, to: (v.to || []).join(", "), note: v.note, at: v.at, until: v.until, kind: v.state }))
+      .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    if (!rows.length) return { text: "You're not waiting on anyone right now." };
+    return { text: `You're waiting on ${plural(rows.length, "thing")}:`, html: `<div class="ws-list">${rows.map((r) => {
+      const days = Math.floor((Date.now() - Date.parse(r.at)) / DAY), late = r.until && Date.parse(r.until) < Date.now();
+      return `<div class="ws-row"><i class="dot ${late ? "p1" : "p2"}"></i><div><b>${esc(r.title)}</b><small>${r.kind === "assigned" ? `Emailed ${esc(r.to || "someone")}` : `Waiting${r.note ? ": " + esc(r.note) : ""}`} · ${days ? plural(days, "day") + " ago" : "today"}${late ? " · <span class='ws-late'>reply overdue</span>" : ""}</small></div></div>`; }).join("")}</div>` };
+  },
+  working() {
+    const L = PR.live; if (!L) return { text: PR.liveErr ? `I can't reach Teams Shifts right now: ${PR.liveErr}` : "Attendance is still loading. Ask me again in a few seconds." };
+    const ids = wsStaffIds(), dayS = Date.now() - 16 * 3600e3;
+    const cards = L.cards.filter((c) => ids.has(c.userId) && Date.parse(c.clockInEvent?.dateTime) > dayS);
+    const on = cards.filter((c) => c.state !== "clockedOut"), brk = on.filter((c) => c.state === "onBreak"), out = cards.filter((c) => c.state === "clockedOut");
+    if (!cards.length) return { text: "Nobody has clocked in yet today." };
+    const line = (c, extra) => `<div class="ws-row"><i class="dot ${c.state === "onBreak" ? "p2" : c.state === "clockedOut" ? "p3" : "ok"}"></i><div><b>${esc(wsName(c.userId))}</b><small>${extra}</small></div></div>`;
+    return { text: `${plural(on.length, "person")} on shift${brk.length ? `, ${brk.length} on break` : ""}${out.length ? `, ${out.length} clocked out` : ""}.`,
+      html: `<div class="ws-list">${on.map((c) => line(c, (c.state === "onBreak" ? "On break · " : "Working · ") + "in at " + wsTime(c.clockInEvent.dateTime))).join("")}${out.map((c) => line(c, "Clocked out")).join("")}</div><a class="ws-link" href="${MOD("attendance", "#live")}">Open attendance</a>` };
+  },
+  late() {
+    const L = PR.live; if (!L) return WSA.working();
+    const ids = wsStaffIds(), now = Date.now(), dayS = now - 16 * 3600e3;
+    const inIds = new Set(L.cards.filter((c) => Date.parse(c.clockInEvent?.dateTime) > dayS).map((c) => c.userId));
+    const lateOnes = L.shifts.filter((s) => ids.has(s.userId)).filter((s) => { const st = Date.parse(s.sharedShift?.startDateTime); return st < now - 15 * 60e3 && st > now - 14 * 3600e3 && !inIds.has(s.userId); });
+    if (!lateOnes.length) return { text: "Nobody is late. Everyone with a shift that has started has clocked in." };
+    return { text: `${plural(lateOnes.length, "person")} with a started shift ${lateOnes.length === 1 ? "hasn't" : "haven't"} clocked in:`, html: `<div class="ws-list">${lateOnes.map((s) => `<div class="ws-row"><i class="dot p1"></i><div><b>${esc(wsName(s.userId))}</b><small>Shift started ${wsTime(s.sharedShift.startDateTime)}</small></div></div>`).join("")}</div>` };
+  },
+  leave() {
+    const L = PR.live; if (!L) return WSA.working();
+    const now = Date.now(), soon = now + 7 * DAY;
+    const off = (L.off || []).filter((o) => Date.parse(o.sharedTimeOff?.endDateTime) > now && Date.parse(o.sharedTimeOff?.startDateTime) < soon);
+    const pend = L.req.filter((r) => r.state === "pending");
+    if (!off.length && !pend.length) return { text: "Nobody is on leave in the next 7 days, and no requests are waiting." };
+    const row = (n, t, cls) => `<div class="ws-row"><i class="dot ${cls}"></i><div><b>${esc(n)}</b><small>${t}</small></div></div>`;
+    return { text: `${off.length ? plural(off.length, "leave") + " in the next 7 days" : "No leave in the next 7 days"}${pend.length ? `, ${plural(pend.length, "request")} waiting for a decision` : ""}.`,
+      html: `<div class="ws-list">${pend.map((r) => row(wsName(r.senderUserId), `Waiting for decision · ${wsDay(r.startDateTime)} – ${wsDay(r.endDateTime)}`, "p2")).join("")}${off.map((o) => row(wsName(o.userId), `${wsDay(o.sharedTimeOff.startDateTime)} – ${wsDay(o.sharedTimeOff.endDateTime)}`, "p3")).join("")}</div><a class="ws-link" href="${MOD("attendance", "#leave")}">Open leave</a>` };
+  },
+  health() {
+    if (!IMP.loaded) return { text: "The health data is still loading. Ask me again in a moment." };
+    const hs = healthScore(), rows = AREAS.map((a) => ({ a, v: areaNow(a), s: status(a, areaNow(a)) })).filter((x) => x.v != null);
+    const bad = rows.filter((x) => x.s === "bad"), warn = rows.filter((x) => x.s === "warn");
+    return { text: `Team health is ${hs} of 100. ${bad.length ? plural(bad.length, "area") + " critical" : "Nothing critical"}${warn.length ? `, ${warn.length} to watch` : ""}.`,
+      html: `<div class="ws-list">${bad.concat(warn).slice(0, 6).map((x) => `<div class="ws-row"><i class="dot ${x.s === "bad" ? "p1" : "p2"}"></i><div><b>${esc(x.a.name)}: ${x.v}${esc(x.a.unit || "")}</b><small>Target ${x.a.target}${esc(x.a.unit || "")} · ${esc(x.a.what)}</small></div></div>`).join("")}</div><a class="ws-link" href="${MOD("team", "#improve")}">Open Improve</a>` };
+  },
+  security() {
+    if (HX.secErr) return { text: HX.secErr === "no access" ? "You don't have access to security alerts." : `I couldn't load security alerts: ${HX.secErr}` };
+    if (!HX.sec) return { text: "Security alerts are still loading." };
+    const o = HX.sec.open;
+    if (!o.length) return { text: "No open security alerts in the last 30 days.", html: `<a class="ws-link" href="${MOD("security")}">Open Security</a>` };
+    return { text: `${plural(o.length, "open alert")}${HX.sec.high ? `, ${HX.sec.high} high` : ""}:`, html: `<div class="ws-list">${o.slice(0, 6).map((a) => `<div class="ws-row"><i class="dot ${/high/i.test(a.severity) ? "p1" : /medium/i.test(a.severity) ? "p2" : "p3"}"></i><div><b>${esc(a.title)}</b><small>${esc(a.severity)} · ${wsDay(a.createdDateTime)}</small></div></div>`).join("")}</div><a class="ws-link" href="${MOD("security", "#threats")}">Open Security</a>` };
+  },
+  course() {
+    const c = HX.aca?.courses?.[0]; if (!c) return { text: HX.acaErr ? `I couldn't load the Academy: ${HX.acaErr}` : "Academy data is still loading." };
+    const days = c.due ? daysUntil(c.due) : null;
+    return { text: `${c.done} of ${c.total} have finished “${c.title}”${days != null ? ` · due ${days < 0 ? Math.abs(days) + " days ago" : days === 0 ? "today" : "in " + plural(days, "day")}` : ""}.`,
+      html: c.left?.length ? `<p class="ws-sub">Not finished: ${c.left.slice(0, 12).map((u) => esc(u.name || u)).join(", ")}${c.left.length > 12 ? "…" : ""}</p><a class="ws-link" href="${MOD("academy", "#/progress")}">Open progress</a>` : "" };
+  },
+  slip() {
+    const rec = skips(30); if (!rec.length) return { text: "You haven't put anything off with “Not today” in the last 30 days, so there's no pattern yet." };
+    const by = {}; rec.forEach((x) => by[x.reason] = (by[x.reason] || 0) + 1);
+    const top = Object.entries(by).sort((a, b) => b[1] - a[1]);
+    return { text: `In the last 30 days you put off ${plural(rec.length, "item")}. The main reason: ${ntLabel(top[0][0]).toLowerCase()} (${top[0][1]}).`, html: `<div class="ws-list">${top.map(([k, n]) => `<div class="ws-row"><i class="dot p3"></i><div><b>${esc(ntLabel(k))}</b><small>${plural(n, "time")}</small></div></div>`).join("")}</div><a class="ws-link" href="${MOD("team", "#priorities")}">See advice in My priorities</a>` };
+  },
+};
+
+/* ---------- understanding (swap for an AI model later) ---------- */
+function wsContact(word) {
+  const w = (word || "").toLowerCase().trim(); if (!w) return null;
+  const c = CONTACTS.find((x) => x.name.toLowerCase().split(" ")[0] === w || x.email.split("@")[0] === w || x.name.toLowerCase().includes(w) || (x.role || "").toLowerCase() === w);
+  if (c) return { name: c.name, email: c.email };
+  const u = (S.data.people || []).find((p) => p.name.toLowerCase().split(" ")[0] === w || p.email.split("@")[0].toLowerCase() === w || p.name.toLowerCase().includes(w));
+  return u ? { name: u.name, email: u.email } : null;
+}
+function wsUnderstand(text) {
+  const t = text.trim(), l = t.toLowerCase();
+  let m;
+  if ((m = l.match(/^(feedback|improve|suggestion|idea|bug)\s*[:\-]?\s*(.+)/s)) || (m = l.match(/^(this (?:is|looks) wrong|please add|can you add|change)\b(.*)/s))) return { do: "feedback", text: t.replace(/^(feedback|improve|suggestion|idea|bug)\s*[:\-]?\s*/i, "") };
+  if ((m = l.match(/^(?:mark\s+)?(?:done|complete|finished?)\s*#?(\d+)$/)) || (m = l.match(/^#?(\d+)\s+(?:is\s+)?done$/))) return { do: "done", n: +m[1] };
+  if ((m = l.match(/^(?:not today|later|skip|snooze)\s*#?(\d+)$/))) return { do: "notoday", n: +m[1] };
+  if ((m = t.match(/^(?:email|mail|write to|message)\s+([a-z]+)(?:\s+(?:about|re|regarding|on)\s+(.+))?$/is))) return { do: "email", who: m[1], about: (m[2] || "").trim() };
+  const has = (...w) => w.some((x) => l.includes(x));
+  if (has("help", "what can you", "commands")) return { do: "help" };
+  if (has("waiting", "follow up", "follow-up", "pending reply")) return { do: "waiting" };
+  if (has("late", "not clocked", "hasn't clocked", "haven't clocked", "absent")) return { do: "late" };
+  if (has("leave", "holiday", "off today", "time off", "vacation")) return { do: "leave" };
+  if (has("working", "on shift", "who is in", "who's in", "attendance", "clocked in", "break")) return { do: "working" };
+  if (has("health", "how is the team", "how's the team", "team doing", "improve")) return { do: "health" };
+  if (has("security", "alert", "phish", "threat")) return { do: "security" };
+  if (has("course", "academy", "training")) return { do: "course" };
+  if (has("slip", "put off", "why do things", "not today")) return { do: "slip" };
+  if (has("week", "everything", "all items", "full list", "list")) return { do: "week" };
+  if (has("today", "need me", "needs me", "my day", "priorit", "what should i")) return { do: "today" };
+  return { do: "unknown" };
+}
+
+/* ---------- rendering ---------- */
+function wsItemsHtml(items, more) {
+  WS.last = items.map((x) => x.id);
+  return `<div class="ws-items">${items.map((x, i) => `<div class="ws-item"><span class="ws-n">${i + 1}</span><i class="dot p${x.p}"></i>
+    <a class="ws-it" href="${esc(homeLink(x.link))}" ${/^https?:/.test(x.link || "") && !x.link.includes("avaibe.com") ? 'target="_blank" rel="noopener"' : ""}><b>${esc(x.title)}</b><small>${esc(x.why.length > 130 ? x.why.slice(0, 128).replace(/\s\S*$/, "") + "…" : x.why)}</small></a>
+    <span class="ws-act">${mailBtn(x, "btn mail")}<button class="btn ghost" data-notoday="${esc(x.id)}">Not today</button><button class="btn ok" data-done="${esc(x.id)}" data-rec="${x.recurring ? 1 : 0}">Done</button></span></div>`).join("")}</div>${more ? `<p class="ws-sub">and ${more} more. <a href="${MOD("team", "#priorities")}">Open the full list</a></p>` : ""}`;
+}
+function wsAnswer(r) { return `<p>${esc(r.text)}</p>${r.items ? wsItemsHtml(r.items, r.more) : ""}${r.html || ""}`; }
+function wsSay(role, html, raw) { WS.msgs.push({ role, html, raw: raw || "", at: Date.now() }); wsKeep(); }
+function wsHandle(text) {
+  const t = (text || "").trim(); if (!t) return;
+  wsSay("me", esc(t), t);
+  const u = wsUnderstand(t);
+  if (u.do === "feedback") {
+    const body = `${u.text}\n\n—\nSent from the Pulse Workspace by ${meName()} on ${new Date().toLocaleString("en-GB", { timeZone: "Asia/Dubai" })}.`;
+    openCompose({ to: [WS_FEEDBACK_TO], cc: [], subject: "Pulse feedback: " + (u.text.length > 60 ? u.text.slice(0, 58) + "…" : u.text), body, track: false, src: null });
+    wsSay("ai", `<p>I've opened a feedback email to ${esc(WS_FEEDBACK_TO)}. Press <b>Send</b> to file it.</p>`);
+  } else if (u.do === "done" || u.do === "notoday") {
+    const id = WS.last[u.n - 1];
+    if (!id) wsSay("ai", `<p>I don't have an item ${u.n} from my last answer. Ask “what needs me today?” first.</p>`);
+    else if (u.do === "done") { const it = priorityItems().find((x) => x.id === id); setPri(id, "done", it?.recurring ? new Date(Date.now() + 7 * DAY).toISOString() : null); wsSay("ai", `<p>Marked done: <b>${esc(it?.title || id)}</b>.</p>`); }
+    else { openNotToday(id); wsSay("ai", `<p>Pick a reason in the window that just opened.</p>`); }
+  } else if (u.do === "email") {
+    const c = wsContact(u.who);
+    if (!c) wsSay("ai", `<p>I couldn't find “${esc(u.who)}”. Try Anoop, Gayathri, Sujit, or a staff first name.</p>`);
+    else {
+      const about = u.about ? u.about.charAt(0).toUpperCase() + u.about.slice(1) : "";
+      openCompose({ to: [c.email], cc: [], subject: about, body: `Hi ${c.name.split(" ")[0]},\n\n${about ? about + ".\n\n" : ""}Thanks,\n${(pca.getActiveAccount()?.name || "").split(" ")[0]}`, track: false, src: null });
+      wsSay("ai", `<p>Draft to <b>${esc(c.name)}</b> is open. Edit it and press <b>Send</b>.</p>`);
+    }
+  } else if (u.do === "unknown") {
+    wsSay("ai", `<p>I can't understand that one yet; free-form questions come when the AI is connected. Here's what I can do now, or send it as feedback.</p>
+      <div class="ws-sugs">${["What needs me today?", "Who's working?", "What am I waiting on?", "Help"].map((s) => `<button class="ws-sug" data-ws="${esc(s)}">${esc(s)}</button>`).join("")}<button class="ws-sug" data-wsfb="${esc(t)}">Send as feedback</button></div>`);
+  } else wsSay("ai", wsAnswer(WSA[u.do]()));
+  render();
+}
+
+/* ---------- view ---------- */
+const WS_SUGS = ["What needs me today?", "Who's working?", "Who's on leave?", "What am I waiting on?", "How is the team doing?", "Security"];
+function workspaceView() {
+  const hr = +new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Dubai" }).format(new Date());
+  const greet = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+  const first = (pca.getActiveAccount()?.name || "").split(" ")[0];
+  const open = wsOpen(), t1 = open.filter((x) => x.p === 1).length;
+  window.PULSE_BADGES = { home: t1 || "", leave: (PR.live ? PR.live.req.filter((r) => r.state === "pending").length : 0) || "", security: HX.sec?.high || "" }; setTimeout(() => window.pulseRedraw && window.pulseRedraw(), 0);
+  const composer = `<form class="ws-box" id="wsForm" autocomplete="off"><textarea id="wsIn" rows="1" placeholder="Ask about your team, or type “help”" aria-label="Message"></textarea>
+    <button class="ws-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>`;
+  if (!WS.msgs.length) return `<div class="ws ws-empty">
+    <div class="ws-hello"><span class="ws-mark"></span><h1>${greet}${first ? ", " + esc(first) : ""}</h1>
+      <p>${t1 ? `${t1 === 1 ? "One thing needs" : plural(t1, "thing") + " need"} you today.` : "Nothing urgent today."} What would you like to look at?</p></div>
+    ${composer}
+    <div class="ws-sugs">${WS_SUGS.map((s) => `<button class="ws-sug" data-ws="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+    <p class="ws-foot">Guided mode: I understand the questions under “help”. Type <b>feedback:</b> followed by an idea to send it to ${esc(WS_FEEDBACK_TO)}.</p></div>`;
+  return `<div class="ws ws-chat">
+    <div class="ws-top"><span>Workspace</span><button class="btn ghost" data-wsclear>New conversation</button></div>
+    <div class="ws-thread" id="wsThread">${WS.msgs.map((m) => m.role === "me" ? `<div class="ws-me">${m.html}</div>` : `<div class="ws-ai"><span class="ws-mark sm"></span><div class="ws-body">${m.html}</div></div>`).join("")}</div>
+    <div class="ws-dock">${composer}<div class="ws-sugs sm">${WS_SUGS.slice(0, 4).map((s) => `<button class="ws-sug" data-ws="${esc(s)}">${esc(s)}</button>`).join("")}</div></div></div>`;
+}
+function bindWorkspace() {
+  const f = document.getElementById("wsForm"), i = document.getElementById("wsIn");
+  if (!f) return;
+  const grow = () => { i.style.height = "auto"; i.style.height = Math.min(i.scrollHeight, 180) + "px"; };
+  i.addEventListener("input", grow);
+  i.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
+  f.onsubmit = (e) => { e.preventDefault(); const v = i.value; i.value = ""; wsHandle(v); };
+  const th = document.getElementById("wsThread"); if (th) { window.scrollTo(0, document.body.scrollHeight); }
+  if (!("ontouchstart" in window)) i.focus();
+}
+document.addEventListener("click", (e) => {
+  const s = e.target.closest("[data-ws]"), fb = e.target.closest("[data-wsfb]"), c = e.target.closest("[data-wsclear]");
+  if (s) { e.preventDefault(); wsHandle(s.dataset.ws); }
+  else if (fb) { e.preventDefault(); wsHandle("feedback: " + fb.dataset.wsfb); }
+  else if (c) { e.preventDefault(); WS.msgs = []; WS.last = []; wsKeep(); render(); }
+});
 
 /* ===== START ===== */
 let started = false;
