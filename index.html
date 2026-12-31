@@ -226,6 +226,32 @@ td.wrap{white-space:normal;max-width:380px}
   html.pulse .pri-stats > div{border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important}
   html.pulse .pri-stats > div:first-child{border-left:0!important}
   html.pulse .pri-hero p b{color:var(--ink)!important}
+  /* ---- not today ---- */
+  .nt-btn{width:100%}
+  .nt-hints{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+  .nt-tag{font-size:12.5px;color:var(--muted);background:#F2F4F6;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+  .nt-tag.warn{color:#8A5A0B;background:#FBF1E1;border-color:#F0DDB8}
+  .nt-panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 18px}
+  .nt-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px} .nt-head h3{margin:0;font-size:15px}
+  .nt-strip{display:flex;flex-wrap:wrap;margin:12px 0 4px;border:1px solid var(--line);border-radius:8px}
+  .nt-strip div{flex:1;min-width:120px;padding:10px 14px;border-left:1px solid var(--line)} .nt-strip div:first-child{border-left:0}
+  .nt-strip b{display:block;font-size:22px;font-weight:600} .nt-strip span{font-size:12.5px;color:var(--muted)}
+  .nt-tips{margin:12px 0 0;padding-left:18px;font-size:14px;line-height:1.55} .nt-tips li{margin:3px 0}
+  .nt-rep{margin:10px 0 0} .nt-muted{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .nt-bg{position:fixed;inset:0;z-index:3000;background:rgba(24,32,46,.35);display:grid;place-items:center;padding:16px}
+  .nt-card{background:#fff;border-radius:12px;border:1px solid var(--line);width:min(560px,100%);padding:22px 22px 18px;box-shadow:0 20px 60px -20px rgba(24,32,46,.35)}
+  .nt-card h3{margin:0 0 2px;font-size:18px} .nt-card > p{margin:0 0 14px}
+  .nt-reasons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .nt-reasons button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+  .nt-reasons button:hover{border-color:#C9CFD8} .nt-reasons button.on{border-color:var(--p);background:var(--p-soft);box-shadow:inset 0 0 0 1px var(--p)}
+  .nt-reasons b{font-size:14px;font-weight:600} .nt-reasons span{font-size:12.5px;color:var(--muted)}
+  .nt-reasons button:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+  .nt-l{display:block;margin:14px 0 0;font-size:13.5px;font-weight:600}
+  .nt-l input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:400}
+  .nt-back{margin-top:6px;display:flex;flex-wrap:wrap}
+  .nt-act{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+  .nt-act .btn{width:auto!important;padding:8px 14px}
+  @media (max-width:560px){.nt-reasons{grid-template-columns:1fr}}
 
   /* ---------- pulse home (calm ledger) ---------- */
   html.pm-home body > header{display:none!important}
@@ -778,7 +804,7 @@ function priorityItems() {
     if (n > lead) continue;
     add({ id: "watch-" + w.id, p: n <= 3 ? 1 : n <= 7 ? 2 : 3, cat: "Deadline", ic: "📅", title: w.title, why: `${n < 0 ? "Overdue since" : n === 0 ? "Due today," : `Due in ${n} day${n > 1 ? "s" : ""},`} ${new Date(w.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}. ${w.why}`, steps: w.steps, link: w.link, linkText: w.linkText });
   }
-  return items.concat(typeof crossItems === "function" ? crossItems() : []).map((x) => ({ ...x, link: ONPULSE ? homeLink(x.link) : x.link }));
+  return learnAdjust(items.concat(typeof crossItems === "function" ? crossItems() : []).map((x) => ({ ...x, link: ONPULSE ? homeLink(x.link) : x.link })));
 }
 function priState(it) {
   const s = PR.state.items[it.id]; if (!s) return "open";
@@ -807,13 +833,14 @@ function prioritiesView() {
         ${(() => { const f = followUp(x); return f ? `<div class="fup">↩ Follow up: you emailed ${esc((f.to || []).join(", "))} on ${new Date(f.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} and it's still open</div>` : ""; })()}
         <h3>${esc(x.title)}</h3>
         <p>${esc(x.why)}</p>
+        ${ntHint(x)}
         ${x.steps?.length ? `<ol>${x.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}
       </div>
       <div class="pri-r">
         ${x.link ? `<a class="btn go" href="${esc(x.link)}" ${x.link.startsWith("#") ? "" : 'target="_blank" rel="noopener"'}>${esc(x.linkText || "Open")} ↗</a>` : ""}
         ${x.st === "open" ? `${mailBtn(x, "btn mail")}<button class="btn ok" data-done="${esc(x.id)}" data-rec="${x.recurring ? 1 : 0}">✓ Done</button>
-          <div class="snz"><button class="btn ghost" data-snz="${esc(x.id)}" data-d="1">Tomorrow</button><button class="btn ghost" data-snz="${esc(x.id)}" data-d="7">Next week</button></div>`
-        : `<span class="small muted">${x.st === "done" ? "Done" : x.st === "assigned" ? "✉ Emailed " + esc((PR.state.items[x.id]?.to || []).join(", ")) + " · back in 3 days if still open" : "Snoozed"}${PR.state.items[x.id]?.by ? " by " + esc(PR.state.items[x.id].by.split("@")[0]) : ""}</span><button class="btn ghost" data-undo="${esc(x.id)}">Undo</button>`}
+          <button class="btn ghost nt-btn" data-notoday="${esc(x.id)}">Not today…</button>`
+        : `<span class="small muted">${x.st === "done" ? "Done" : x.st === "assigned" ? "✉ Emailed " + esc((PR.state.items[x.id]?.to || []).join(", ")) + " · back in 3 days if still open" : PR.state.items[x.id]?.reason ? "Not today: " + esc(ntLabel(PR.state.items[x.id].reason)) + (PR.state.items[x.id].note ? " · “" + esc(PR.state.items[x.id].note) + "”" : "") + " · back " + esc(new Date(PR.state.items[x.id].until).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })) : "Snoozed"}${PR.state.items[x.id]?.by ? " by " + esc(PR.state.items[x.id].by.split("@")[0]) : ""}</span><button class="btn ghost" data-undo="${esc(x.id)}">Undo</button>`}
       </div>
     </article>`;
   const groups = [1, 2, 3].map((p) => ({ p, list: shown.filter((x) => x.p === p) })).filter((g) => g.list.length);
@@ -829,6 +856,7 @@ function prioritiesView() {
         <div class="ok"><b>${doneToday}</b><span>Done today</span></div>
       </div>
     </section>
+    ${ntInsights()}
     <div class="pri-bar"><div class="seg"><button data-pf="open" class="${PR.filter === "open" ? "on" : ""}">To do (${openIt.length})</button><button data-pf="done" class="${PR.filter === "done" ? "on" : ""}">Done & snoozed (${withS.length - openIt.length})</button></div>
       <span class="small muted">${PR.live ? "Attendance & leave: live" : PR.liveErr ? "Attendance & leave unavailable: " + esc(PR.liveErr) : "Loading attendance & leave…"} · Work data: ${Math.max(0, Math.round((Date.now() - Date.parse(S.data.generatedAt)) / 60000))} min old · Done/snooze is shared with the other managers</span></div>
     ${groups.length ? groups.map((g) => `<h2 class="sec pri-h p${g.p}">${P_LABEL[g.p]} <span class="muted small" style="font-weight:500">${P_SUB[g.p]}</span></h2><div class="pri-list">${g.list.map((x) => card(x, i++)).join("")}</div>`).join("")
@@ -837,8 +865,6 @@ function prioritiesView() {
 }
 function bindPriorities() {
   document.querySelectorAll("[data-pf]").forEach((b) => b.onclick = () => { PR.filter = b.dataset.pf; render(); });
-  document.querySelectorAll("[data-done]").forEach((b) => b.onclick = () => setPri(b.dataset.done, "done", b.dataset.rec === "1" ? new Date(Date.now() + 7 * DAY).toISOString() : null));
-  document.querySelectorAll("[data-snz]").forEach((b) => b.onclick = () => setPri(b.dataset.snz, "snoozed", new Date(Date.now() + (+b.dataset.d) * DAY).toISOString()));
   document.querySelectorAll("[data-undo]").forEach((b) => b.onclick = () => { delete PR.state.items[b.dataset.undo]; render(); savePriState().catch((e) => alert("Couldn't save: " + e.message)); });
 }
 
@@ -1221,6 +1247,109 @@ document.addEventListener("click", (e) => {
   const n = e.target.closest("[data-newmail]"); if (n) { e.preventDefault(); openCompose({ to: [], cc: [], subject: "", body: `Hi ,\n\n\n\nThanks,\n${(pca.getActiveAccount()?.name || "").split(" ")[0]}`, itemId: null }); }
 });
 
+
+/* ===== NOT TODAY: record why something slipped, and learn from it ===== */
+const NT = [
+  { k: "waiting", t: "Waiting on someone", hint: "Someone else has to act first", back: "3" },
+  { k: "time", t: "No time today", hint: "Other work came first", back: "1" },
+  { k: "owner", t: "Someone else should own it", hint: "Hand it over by email", back: "3" },
+  { k: "info", t: "Missing info or access", hint: "Can't start without it", back: "3" },
+  { k: "noise", t: "Not a real problem", hint: "The check is wrong for us", back: "14" },
+  { k: "away", t: "Holiday or away", hint: "Bring it back next working day", back: "work" },
+];
+const ntLabel = (k) => (NT.find((r) => r.k === k) || {}).t || k;
+const ruleOf = (id) => /^(watch|aca)-/.test(id) ? id.split("-").slice(0, 2).join("-") : id.split("-")[0];
+const HOLIDAYS = ["2027-01-01"]; // UAE public holidays to skip for "next working day"
+const offDay = (d) => { const u = new Date(d.getTime() + 4 * 3600e3); return [0, 6].includes(u.getUTCDay()) || HOLIDAYS.includes(u.toISOString().slice(0, 10)); };
+const rollWork = (d) => { while (offDay(d)) d = new Date(d.getTime() + DAY); return d; };
+function nextWorkingDay() { return rollWork(new Date(Date.parse(todayKey() + "T08:00:00+04:00") + DAY)); }
+function backDate(v) { // always lands on a working day (UAE weekend Sat–Sun, plus HOLIDAYS)
+  if (v === "work") return nextWorkingDay();
+  return rollWork(new Date(Date.parse(todayKey() + "T08:00:00+04:00") + (+v) * DAY));
+}
+const skips = (days = 60) => (PR.state.skips || []).filter((x) => Date.now() - Date.parse(x.at) < days * DAY);
+
+/* learning: applied to every list of priority items */
+function learnAdjust(items) {
+  const rec = skips(60), noise = {}, per = {};
+  rec.forEach((x) => { if (x.reason === "noise") noise[x.rule] = (noise[x.rule] || 0) + 1; (per[x.id] ||= []).push(x); });
+  const unmuted = PR.state.unmuted || {};
+  return items.filter((x) => !(noise[ruleOf(x.id)] >= 3 && !unmuted[ruleOf(x.id)])).map((x) => {
+    const r = ruleOf(x.id), mine = per[x.id] || [];
+    const y = { ...x, skips: mine.length, lastSkip: mine[mine.length - 1] || null };
+    if (noise[r] === 2 && !unmuted[r] && y.p < 3) { y.p += 1; y.lowered = true; }
+    return y;
+  });
+}
+function ntHint(x) {
+  const out = [];
+  if (x.lowered) out.push(`<span class="nt-tag">Ranked lower: you marked this kind of item “not a real problem” twice</span>`);
+  if (x.lastSkip && x.st === "open") out.push(`<span class="nt-tag">Last time: ${esc(ntLabel(x.lastSkip.reason))}${x.lastSkip.note ? " · “" + esc(x.lastSkip.note) + "”" : ""}</span>`);
+  if (x.skips >= 3) out.push(`<span class="nt-tag warn">Put off ${x.skips} times. Hand it over or drop it?</span>`);
+  return out.length ? `<div class="nt-hints">${out.join("")}</div>` : "";
+}
+function ntInsights() {
+  const rec = skips(30); if (!rec.length) return "";
+  const by = {}; rec.forEach((x) => by[x.reason] = (by[x.reason] || 0) + 1);
+  const top = Object.entries(by).sort((a, b) => b[1] - a[1]);
+  const n = rec.length, share = (k) => (by[k] || 0) / n;
+  const cats = {}; rec.forEach((x) => cats[x.cat] = (cats[x.cat] || 0) + 1);
+  const topCat = Object.entries(cats).sort((a, b) => b[1] - a[1])[0];
+  const tips = [];
+  if (share("time") >= 0.4) tips.push(`Most things slip for lack of time. Hand over the ${topCat ? esc(topCat[0]).toLowerCase() : ""} items with the Email button instead of carrying them yourself.`);
+  if (share("waiting") >= 0.3) tips.push(`You're often blocked by other people. Agree a 2-day reply rule with Anoop, Gayathri and Sujit; waiting items come back with a follow-up tag.`);
+  if (share("owner") >= 0.3) tips.push(`A lot lands on you that belongs to someone else. The routing rules (who gets which category) may need changing.`);
+  if (share("info") >= 0.3) tips.push(`Missing information is a pattern. Note what's missing when you skip, so the item can carry it next time.`);
+  const noisy = {}; skips(60).filter((x) => x.reason === "noise").forEach((x) => { const v = (noisy[x.rule] ||= { n: 0, t: x.title }); v.n++; v.t = x.title; });
+  const muted = Object.entries(noisy).filter(([r, v]) => v.n >= 3 && !(PR.state.unmuted || {})[r]);
+  const lowered = Object.entries(noisy).filter(([r, v]) => v.n === 2 && !(PR.state.unmuted || {})[r]);
+  if (lowered.length) tips.push(`${lowered.length} kind${lowered.length > 1 ? "s" : ""} of check now ranked lower because you marked them “not a real problem” twice.`);
+  const repeat = Object.values(rec.reduce((m, x) => ((m[x.id] ||= { t: x.title, n: 0 }).n++, m), {})).filter((v) => v.n >= 3).sort((a, b) => b.n - a.n).slice(0, 3);
+  return `<section class="nt-panel">
+    <div class="nt-head"><h3>Why things slipped</h3><span class="small muted">Last 30 days · ${n} item${n > 1 ? "s" : ""} put off</span></div>
+    <div class="nt-strip">${top.map(([k, c]) => `<div><b>${c}</b><span>${esc(ntLabel(k))}</span></div>`).join("")}</div>
+    ${tips.length ? `<ul class="nt-tips">${tips.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
+    ${repeat.length ? `<p class="small muted nt-rep">Put off most: ${repeat.map((v) => `${esc(v.t)} (${v.n}×)`).join(" · ")}</p>` : ""}
+    ${muted.length ? `<div class="nt-muted"><span class="small muted">Hidden because you marked them “not a real problem” 3 times:</span> ${muted.map(([r, v]) => `<button class="btn ghost" data-unmute="${esc(r)}">Show “${esc(v.t.length > 40 ? v.t.slice(0, 38) + "…" : v.t)}” again</button>`).join(" ")}</div>` : ""}
+  </section>`;
+}
+function openNotToday(id) {
+  const x = priorityItems().find((i) => i.id === id); if (!x) return;
+  const bg = document.createElement("div"); bg.className = "nt-bg";
+  const opts = [["1", "Tomorrow"], ["3", "In 3 days"], ["7", "Next week"], ["work", "Next working day"]];
+  bg.innerHTML = `<div class="nt-card" role="dialog" aria-modal="true" aria-label="Why not today">
+    <h3>Why not today?</h3><p class="small muted">${esc(x.title)}</p>
+    <div class="nt-reasons">${NT.map((r) => `<button type="button" data-r="${r.k}"><b>${r.t}</b><span>${r.hint}</span></button>`).join("")}</div>
+    <label class="nt-l">Note <span class="muted">(optional)</span><input id="ntNote" maxlength="200" placeholder="e.g. waiting for Anoop to confirm the budget"></label>
+    <div class="nt-l">Bring it back<div class="seg nt-back">${opts.map(([v, t]) => `<button type="button" data-b="${v}">${t}</button>`).join("")}</div></div>
+    <div class="nt-act"><button type="button" class="btn ghost" data-x>Cancel</button><button type="button" class="btn go" data-save disabled>Save</button></div></div>`;
+  document.body.appendChild(bg);
+  let reason = null, back = "1";
+  const setBack = (v) => { back = v; bg.querySelectorAll("[data-b]").forEach((b) => b.classList.toggle("on", b.dataset.b === v)); };
+  setBack("1");
+  bg.querySelectorAll("[data-r]").forEach((b) => b.onclick = () => { reason = b.dataset.r; bg.querySelectorAll("[data-r]").forEach((c) => c.classList.toggle("on", c === b)); setBack(NT.find((r) => r.k === reason).back); const sv = bg.querySelector("[data-save]"); sv.disabled = false; sv.textContent = reason === "owner" ? "Save and write email" : "Save"; });
+  bg.querySelectorAll("[data-b]").forEach((b) => b.onclick = () => setBack(b.dataset.b));
+  const close = () => bg.remove();
+  bg.querySelector("[data-x]").onclick = close; bg.onclick = (e) => { if (e.target === bg) close(); };
+  document.addEventListener("keydown", function esc1(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc1); } });
+  bg.querySelector("[data-save]").onclick = async () => {
+    const note = bg.querySelector("#ntNote").value.trim(), until = backDate(back).toISOString(), at = new Date().toISOString();
+    PR.state.items[id] = { state: "snoozed", until, by: meName(), at, reason, note };
+    (PR.state.skips ||= []).push({ id, rule: ruleOf(id), cat: x.cat, title: x.title, reason, note, at, by: meName(), back });
+    PR.state.skips = PR.state.skips.slice(-500);
+    close(); render();
+    if (typeof toast === "function") toast(`Moved to ${new Date(until).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" })}`);
+    if (reason === "owner" && typeof openCompose === "function") openCompose(draftFor(x));
+    try { await savePriState(); } catch (e) { alert("Couldn't save to SharePoint: " + e.message); }
+  };
+}
+document.addEventListener("click", (e) => {
+  const d = e.target.closest("[data-done]"), n = e.target.closest("[data-notoday]"), u = e.target.closest("[data-unmute]");
+  if (d) { e.preventDefault(); setPri(d.dataset.done, "done", d.dataset.rec === "1" ? new Date(Date.now() + 7 * DAY).toISOString() : null); }
+  else if (n) { e.preventDefault(); openNotToday(n.dataset.notoday); }
+  else if (u) { e.preventDefault(); (PR.state.unmuted ||= {})[u.dataset.unmute] = true; render(); savePriState().catch((er) => alert("Couldn't save: " + er.message)); }
+});
+
 /* ===== AVAIBE PULSE: HOME (cross-module) ===== */
 const ONPULSE = /^pulse\.|^localhost$|^127\./.test(location.hostname);
 const MOD = (m, hash = "") => ONPULSE ? `/${m}/${hash}` : `https://${m}.avaibe.com/${hash}`;
@@ -1314,7 +1443,7 @@ function homeView() {
   const facts = [hs != null ? `team health is <b>${hs} of 100</b>` : "", onShift != null && rostered ? `<b>${onShift} of ${rostered}</b> rostered people are on shift` : onShift != null ? `<b>${onShift}</b> on shift` : "", ac && ac.total && ac.done < ac.total ? `<b>${ac.done} of ${ac.total}</b> have finished the security course` : ""].filter(Boolean);
   const sub = facts.length ? facts.join(", ").replace(/^./, (c) => c.toUpperCase()).replace(/, ([^,]*)$/, ", and $1") + "." : "";
   const today = items.filter((x) => x.p === 1), later = items.filter((x) => x.p > 1);
-  const li = (x) => `<div class="tl"><i class="dot p${x.p}"></i><a class="tl-m" href="${esc(homeLink(x.link))}" ${/^https?:/.test(x.link || "") && !x.link.includes("avaibe.com") ? 'target="_blank" rel="noopener"' : ""}><b>${esc(x.title)}</b><small>${esc(x.why.length > 120 ? x.why.slice(0, 118).replace(/\s\S*$/, "") + "…" : x.why)}</small></a><span class="tl-a">${mailBtn(x, "btn mail")}<button class="btn ok" data-done="${esc(x.id)}" data-rec="${x.recurring ? 1 : 0}">Done</button></span></div>`;
+  const li = (x) => `<div class="tl"><i class="dot p${x.p}"></i><a class="tl-m" href="${esc(homeLink(x.link))}" ${/^https?:/.test(x.link || "") && !x.link.includes("avaibe.com") ? 'target="_blank" rel="noopener"' : ""}><b>${esc(x.title)}</b><small>${esc(x.why.length > 120 ? x.why.slice(0, 118).replace(/\s\S*$/, "") + "…" : x.why)}</small></a><span class="tl-a">${mailBtn(x, "btn mail")}<button class="btn ghost" data-notoday="${esc(x.id)}">Not today</button><button class="btn ok" data-done="${esc(x.id)}" data-rec="${x.recurring ? 1 : 0}">Done</button></span></div>`;
   const fig = (label, big, note, tone, href) => `<a class="hf" href="${href}"><span>${label}</span><b>${big}</b><em><i class="dot ${tone}"></i>${note}</em></a>`;
   const absences = items.filter((x) => x.id.startsWith("absent-")).length;
   return `
