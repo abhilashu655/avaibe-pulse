@@ -231,7 +231,10 @@ html.pulse.pm-security .seg button.on{background:var(--n-ink)!important;color:va
 html.pulse.pm-security .links a{background:var(--n-sur)!important;border-color:var(--n-rule)!important;color:var(--n-ink)!important}
 html.pulse.pm-security #signin .si{background:var(--n-sur);border:1px solid var(--n-rule);border-radius:12px}
 html.pulse.pm-security .scan{border-color:var(--n-rule)!important} html.pulse.pm-security .scan svg{filter:none!important}
-html.pulse.pm-security ::-webkit-scrollbar{width:10px;height:10px} html.pulse.pm-security ::-webkit-scrollbar-thumb{background:#2E3646;border-radius:10px}
+html.pulse.pm-security, html.pulse.pm-security *{scrollbar-color:#2E3646 transparent;scrollbar-width:thin}
+html.pulse.pm-security ::-webkit-scrollbar{width:8px;height:8px;background:transparent} html.pulse.pm-security ::-webkit-scrollbar-track, html.pulse.pm-security ::-webkit-scrollbar-corner{background:transparent} html.pulse.pm-security ::-webkit-scrollbar-thumb{background:#2E3646;border-radius:10px}
+html.pulse.pm-security #feed{overflow-x:hidden!important;overflow-y:auto}
+html.pulse.pm-security #feed .fi{min-width:0} html.pulse.pm-security #feed .fb{min-width:0;overflow:hidden} html.pulse.pm-security #feed .fb > *{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.pulse.pm-security .pill{color:var(--n-ink)!important;font-size:12.5px!important;font-weight:500!important}
 html.pulse.pm-security .pill::before, html.pulse.pm-security .pill:before{background:var(--n-faint)!important;box-shadow:none!important}
 html.pulse.pm-security .p-done::before, html.pulse.pm-security .p-done:before{background:#46B985!important}
@@ -634,7 +637,7 @@ async function loadThreats(token) {
 function drawThreatChart() {
   const days = [];
   for (let i = RANGE - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 86400000); days.push(d.toISOString().slice(0, 10)); }
-  const kinds = [["Phishing", "#ff4d6d"], ["Malware", "#b14dff"], ["Fake sender", "#ffb020"], ["Blocked", "#5b6478"], ["Spam", "#2ee6d6"]];
+  const kinds = [["Phishing", "#E8615A"], ["Malware", "#A07BF0"], ["Fake sender", "#E2A541"], ["Blocked", "#4A5366"], ["Spam", "#78829A"]];
   const datasets = kinds.map(([k, col]) => ({ label: k, backgroundColor: col, borderRadius: 3, maxBarThickness: 18, data: days.map((d) => FLAGGED.filter((r) => r.kind === k && String(r.Timestamp).slice(0, 10) === d).length) }));
   if (tchart) tchart.destroy();
   tchart = new Chart($("threatChart"), { type: "bar", data: { labels: days.map((d) => new Date(d + "T00:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" })), datasets },
