@@ -189,7 +189,7 @@ html.pulse.pm-security main{padding:28px 40px 48px!important;max-width:1180px!im
 html.pulse.pm-security main section.sec{display:none;margin:0!important}
 html.pulse.pm-security main section.sec.cur{display:block}
 html.pulse.pm-security main section.sec.cur > .sh:first-child{margin-bottom:16px!important}
-html.pulse.pm-security main section#posture.cur, html.pulse.pm-security main section#intel.cur{margin-top:28px!important}
+html.pulse.pm-security main section#posture.cur, html.pulse.pm-security main section#intel.cur, html.pulse.pm-security main section#links.cur{margin-top:28px!important}
 /* section heads and panels */
 html.pulse.pm-security .sh h2{font-family:inherit!important;font-size:22px!important;letter-spacing:-.015em!important;text-transform:none!important;color:var(--n-ink)!important;font-weight:600!important}
 html.pulse.pm-security .sh h2:before{content:none!important}
@@ -241,6 +241,9 @@ html.pulse.pm-security .p-done::before, html.pulse.pm-security .p-done:before{ba
 html.pulse.pm-security .p-part::before, html.pulse.pm-security .p-part:before, html.pulse.pm-security .sev-medium::before, html.pulse.pm-security .sev-medium:before{background:#E2A541!important}
 html.pulse.pm-security .p-open::before, html.pulse.pm-security .p-open:before, html.pulse.pm-security .sev-high::before, html.pulse.pm-security .sev-high:before{background:#E8615A!important;box-shadow:0 0 8px rgba(232,97,90,.5)!important}
 html.pulse.pm-security .sev-low::before, html.pulse.pm-security .sev-low:before, html.pulse.pm-security .sev-informational::before, html.pulse.pm-security .sev-informational:before{background:var(--n-vi)!important}
+html.pulse.pm-security .tablewrap, html.pulse.pm-security table, html.pulse.pm-security .card, html.pulse.pm-security .kpi, html.pulse.pm-security .chartcard{border-color:var(--n-rule)!important}
+html.pulse.pm-security .tablewrap{background:var(--n-sur)!important;border-radius:10px!important}
+html.pulse.pm-security .tablewrap table{border:0!important}
 /* ---- motion: only where it signals importance ---- */
 @keyframes pl-live{0%{box-shadow:0 0 0 0 rgba(70,185,133,.55)}70%,100%{box-shadow:0 0 0 7px rgba(70,185,133,0)}}
 @keyframes pl-in{from{opacity:0;transform:translateY(6px)}}
@@ -295,8 +298,7 @@ html.pulse.pm-security .tile:hover{background:var(--n-sur2)!important}
   <a href="#mail"><span>✉</span>Flagged mail</a>
   <a href="#outbound"><span>⇪</span>Outbound watch</a>
   <a href="#identity"><span>◎</span>Identity &amp; data</a>
-  <a href="#actions-sec"><span>✓</span>Actions</a>
-  <a href="#links"><span>↗</span>Quick links</a>
+  <a href="#actions-sec"><span>✓</span>Actions &amp; links</a>
   <div class="foot">TENANT · avaibe.com<br>SOURCE · Graph Security API<br>STATUS · <b>● MONITORING</b></div>
 </nav>
 <main id="app" hidden>
@@ -1115,7 +1117,7 @@ setInterval(() => { const el = $("clock"); if (el) el.textContent = new Date().t
 })();
 /* one section at a time: the section nav works as tabs */
 const SECS = [...document.querySelectorAll("main section.sec[id]")].map((x) => x.id);
-const JOIN = { posture: "overview", intel: "threats" }; // sections shown together under one tab
+const JOIN = { posture: "overview", intel: "threats", links: "actions-sec" }; // sections shown together under one tab
 function showSec(id, push) {
   const want = id; if (JOIN[id]) id = JOIN[id];
   if (!SECS.includes(id)) id = "overview";
