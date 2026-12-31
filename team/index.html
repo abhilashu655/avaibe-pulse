@@ -488,7 +488,7 @@ function overviewView() {
   <div class="note"><span>ℹ</span><span>These numbers show activity and flow (tickets moving, code shipped, time on the clock), not the value or quality of the work. A senior developer fixing one hard bug can look "quieter" than someone closing many small tasks. Use them to spot blockers and imbalance, and discuss them with people, not instead of talking to them.</span></div>`;
 }
 function leaderboard(key) {
-  const pal = ["#6B2BD9", "#9AA1B0", "#B79BEA", "#3E4A5E", "#D5C6F3", "#C7CCD5", "#8E6BE0"];
+  const rows = P.map((p) => ({ p, m: metricsFor(p, range()) })).filter((x) => x.m[key] > 0).sort((a, b) => b.m[key] - a.m[key]).slice(0, 8);
   const max = Math.max(1, ...rows.map((r) => r.m[key]));
   return rows.length ? `<table><tbody>${rows.map((r) => `<tr><td><div class="who" data-person="${r.p.i}">${av(r.p)}<b>${esc(r.p.name)}</b></div></td><td class="num" style="width:55%"><span class="mini" style="width:70%"><i style="width:${r.m[key] / max * 100}%"></i></span>${r.m[key]}</td></tr>`).join("")}</tbody></table>` : '<div class="muted small">No tickets done in this period.</div>';
 }
@@ -505,7 +505,7 @@ function drawOverviewCharts() {
   Chart.defaults.font.family = getComputedStyle(document.body).fontFamily; Chart.defaults.color = "#726c80";
   Chart.defaults.plugins.legend.labels.usePointStyle = true; Chart.defaults.plugins.legend.labels.boxWidth = 8;
   const bs = buckets(), iss = issuesF(), projs = [...new Set(iss.map((i) => i.project))];
-  const pal = ["#6B2BD9", "#34c77b", "#B79BEA", "#9AA1B0", "#ff5a4e", "#0ea5b7", "#b46bff"];
+  const pal = ["#6B2BD9", "#9AA1B0", "#B79BEA", "#3E4A5E", "#D5C6F3", "#C7CCD5", "#8E6BE0"];
   const ds = projs.map((pk, j) => ({ type: "bar", label: pk, stack: "t", backgroundColor: pal[j % pal.length], borderRadius: 4, data: bs.map(([s, e]) => iss.filter((i) => i.project === pk && (() => { const t = doneAt(i); return t && t >= s && t < e; })()).length) }));
   ds.push({ type: "line", label: "Commits", yAxisID: "y2", borderColor: "#18202E", backgroundColor: "#18202E", tension: .35, pointRadius: 2, borderWidth: 2, data: bs.map(([s, e]) => (S.data.github?.commits || []).filter((c) => { const t = Date.parse(c.date); return t >= s && t < e; }).length) });
   S.charts.push(new Chart($("chThru"), { data: { labels: bs.map(blabel), datasets: ds }, options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { x: { stacked: true, grid: { display: false }, ticks: { maxTicksLimit: 10 } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: "tickets" }, grid: { color: "#EEF1F4" } }, y2: { position: "right", beginAtZero: true, grid: { display: false }, ticks: { precision: 0 }, title: { display: true, text: "commits" } } } } }));
