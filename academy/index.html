@@ -100,7 +100,7 @@ h1,h2,h3{letter-spacing:-.3px;margin:0}
 .stat:last-child{border-bottom:0}
 .stat b{font-weight:700}
 .bar{height:8px;border-radius:99px;background:#efecf4;overflow:hidden}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,#8000ff,#b04dff);border-radius:99px}
+.bar>i{display:block;height:100%;background:#6B2BD9;border-radius:99px}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;display:flex;gap:12px;padding:8px 0;font-size:14px;color:var(--ink2)}
 .steps li:before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--p-soft);color:var(--p);font-weight:700;font-size:12px;display:grid;place-items:center}
@@ -172,7 +172,7 @@ h1,h2,h3{letter-spacing:-.3px;margin:0}
 .qdots{display:flex;gap:5px;margin-top:8px}.qdots i{width:22px;height:6px;border-radius:9px;background:#e7e3ee}.qdots i.d{background:var(--p)}.qdots i.c{background:#c9a6ff}
 .qtime{display:flex;align-items:center;gap:6px;font-size:18px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .qtime.low{color:var(--red)}
-.tbar{height:4px;background:#f0edf5}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8000ff,#b04dff);transition:width .25s linear}
+.tbar{height:4px;background:#f0edf5}.tbar i{display:block;height:100%;width:100%;background:#6B2BD9;transition:width .25s linear}
 .qwarn{position:absolute;inset:0;background:rgba(20,17,26,.55);display:grid;place-items:center;z-index:30;padding:20px}
 #quiz{position:relative}
 /* discussion */
@@ -339,7 +339,7 @@ label.btn input[type=file]{display:none}
 .vd-card h3{font-size:26px;margin:4px 0 6px}
 .vd-card p{color:#d9cff0;margin:0 0 16px}
 .vd-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin:0 auto 18px;max-width:260px}
-.vd-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8000ff,#c98bff);animation:vdFill 4s linear forwards}
+.vd-bar i{display:block;height:100%;width:0;background:#6B2BD9;animation:vdFill 4s linear forwards}
 @keyframes vdFill{to{width:100%}}
 .vd-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .vd-burst{position:absolute;left:50%;top:44%;width:0;height:0;pointer-events:none}
@@ -348,6 +348,16 @@ label.btn input[type=file]{display:none}
 @keyframes vdBurst{0%{opacity:1;transform:rotate(var(--a)) translateX(10px)}100%{opacity:0;transform:rotate(var(--a)) translateX(calc(var(--d) + 60px))}}
 @media (max-width:700px){.rv-head{grid-template-columns:1fr;text-align:left}.rv-ans-grid{grid-template-columns:1fr}}
 
+/* ===== calm ledger overrides ===== */
+html.pulse .ccover{background:#F1EBFC!important;border-bottom:1px solid var(--line)}
+html.pulse .hero{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+html.pulse .hero:before, html.pulse .hero:after, html.pulse .rv-head.ok:after, html.pulse .rv-head.bad:after{display:none!important}
+html.pulse .hero h1, html.pulse .hero h2, html.pulse .hero b{color:var(--ink)!important}
+html.pulse .hero p, html.pulse .hero span{color:var(--muted)!important}
+html.pulse .rv-head.ok, html.pulse .rv-head.bad, html.pulse .vdone{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+html.pulse .ccard, html.pulse .card{box-shadow:none!important}
+html.pulse .ccard:hover{transform:none!important;border-color:#C9CFD8!important}
+html.pulse body > .top .top-in{display:flex;align-items:center;height:56px}
 </style>
 </head>
 <body>
