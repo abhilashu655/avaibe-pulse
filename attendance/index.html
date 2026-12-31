@@ -405,6 +405,40 @@
   .modal .ghost{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600}
   @keyframes fade{from{opacity:0}to{opacity:1}}
   @media (max-width:900px){.tiles.five{grid-template-columns:repeat(2,minmax(0,1fr))}.lvp{grid-template-columns:1fr}}
+  /* ---- calm ledger: attendance head ---- */
+  html.pulse .hero#lvHero{display:block!important}
+  .ah-date{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:8px}
+  .ah-date b{font-weight:500;color:var(--ink)}
+  .ah h1{font-size:40px;line-height:1.12;letter-spacing:-.025em;font-weight:600;margin:6px 0 8px}
+  .ah p{color:var(--muted);font-size:16px;margin:0}
+  .afigs{display:grid;grid-template-columns:repeat(6,1fr);margin-top:26px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+  .afigs .kpi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-left:1px solid var(--line)}
+  .afigs .kpi:first-child{border-left:0;border-radius:10px 0 0 10px}.afigs .kpi:last-child{border-radius:0 10px 10px 0}
+  .afigs .kpi:hover{background:#FAFBFC}
+  .afigs .kpi.on{background:var(--p-soft);box-shadow:inset 0 -2px 0 var(--p)}
+  .afigs .kpi .l{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .afigs .kpi .l i{width:7px;height:7px;border-radius:50%}
+  .afigs .kpi .n{font-size:26px;font-weight:600;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .afigs .kpi.hot .n{color:#C93A32}
+  html.pulse .attn{background:var(--card)!important;border-color:var(--line)!important;border-radius:10px!important}
+  html.pulse .attn .bell{background:#C93A32!important}
+  html.pulse .achip{background:var(--card)!important;box-shadow:none!important}
+  html.pulse .sc{border-left-width:1px!important}
+  html.pulse .sc::before{display:none!important}
+  @media (max-width:900px){.afigs{grid-template-columns:repeat(3,1fr)}.afigs .kpi{border-top:1px solid var(--line)}.ah h1{font-size:30px}}
+  /* ---- calm ledger: analytics/leave tiles and panels ---- */
+  html.pulse .tiles{gap:0!important;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+  html.pulse .tiles .tile{border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+  html.pulse .tiles .tile:first-child{border-left:0!important}
+  html.pulse .tiles .tile .ti{display:none!important}
+  html.pulse .tiles .tile .n{font-weight:600!important;font-size:26px!important}
+  html.pulse .tiles .tile .n:not(.bad){color:var(--ink)!important}
+  html.pulse .tiles .tile .l{color:var(--muted)!important}
+  html.pulse .lvpend{background:var(--card)!important;border:1px solid var(--line)!important;border-left:3px solid #C17A12!important;border-radius:10px!important}
+  html.pulse .lvp{border-top:1px solid var(--line2)!important}
+  html.pulse .lvbox, html.pulse .lvbox.leave, html.pulse .lvbox.pending, html.pulse .lvbox.declined, html.pulse .lvbox.absent, html.pulse .lvbox.emergency{background:var(--card)!important;border-color:var(--line)!important}
+  html.pulse .lvbtn{border-color:var(--line)!important;color:var(--ink)!important}
+  html.pulse .lvwarn{background:var(--p-soft)!important}
 </style>
 </head>
 <body>
@@ -709,8 +743,8 @@ const SHORT = { working:"Working", break:"On break", over:"Over limit", late:"La
 const GROUPS = { all:null, working:["working"], break:["break","over"], attention:["over","late","declined","absent"], notin:["notin","late"], leave:["leave","pending","declined","absent"], done:["done"] };
 const GROUP_LABEL = { all:"Everyone", working:"Working", break:"On break", attention:"Need attention", notin:"Not clocked in", leave:"Leave & absence", done:"Clocked out" };
 const DOT = { working:"var(--green-2)", break:"var(--amber-2)", attention:"var(--red-2)", notin:"#cfc9d9", leave:"#a26bff", done:"var(--blue-2)" };
-const live = { view: "cards", filter: "all", q: "", prev: null, counts: {}, donut: null, shell: false };
-try { live.view = localStorage.getItem("bb.view") || "cards"; } catch {}
+const live = { view: "table", filter: "all", q: "", prev: null, counts: {}, donut: null, shell: false };
+try { live.view = localStorage.getItem("bb.view2") || "table"; } catch {}
 const initialsOf = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const hueOf = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const avatar = (r, st = "") => `<span class="av" style="--h:${hueOf(r.name)};${st}">${esc(initialsOf(r.name))}</span>`;
@@ -864,9 +898,9 @@ function buildShell(app) {
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="lvQ" placeholder="Search staff" autocomplete="off"></label>
       <select class="sel" id="lvSort" title="Sort"><option value="status">Sort: status</option><option value="name">Sort: name</option><option value="breakTotal">Sort: break used</option></select>
       <div class="seg2" id="lvView">
+        <button data-v="table" title="Table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>Table</button>
         <button data-v="cards" title="Cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Cards</button>
         <button data-v="timeline" title="Timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M8 12h12M4 18h8"/></svg>Timeline</button>
-        <button data-v="table" title="Table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>Table</button>
       </div>
     </div>
     <div id="lvBoard"></div>
@@ -876,7 +910,7 @@ function buildShell(app) {
   q.value = live.q;
   q.oninput = () => { live.q = q.value; render(true); };
   const so = app.querySelector("#lvSort"); so.value = state.sortKey; so.onchange = () => { state.sortKey = so.value; render(true); };
-  app.querySelectorAll("#lvView button").forEach(b => b.onclick = () => { live.view = b.dataset.v; try { localStorage.setItem("bb.view", live.view); } catch {} render(true); });
+  app.querySelectorAll("#lvView button").forEach(b => b.onclick = () => { live.view = b.dataset.v; try { localStorage.setItem("bb.view2", live.view); } catch {} render(true); });
   live.shell = true;
 }
 
@@ -907,35 +941,21 @@ function render(enter = false) {
     : inNow ? `All good. ${cnt.working} working, ${cnt.break} on break, ${cnt.done} clocked out.`
     : `${cnt.done} clocked out, ${cnt.notin} not in yet.`;
   const parts = [["working", cnt.working], ["break", cnt.break], ["notin", cnt.notin], ["leave", cnt.leave], ["done", cnt.done]];
-  const C = 2 * Math.PI * 62;
+  const W = ["No one", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
+  const wd = n => (W[n] || String(n)), wl = n => (W[n] || String(n)).toLowerCase();
+  const head = !total ? "No shifts today." : inNow === total ? (total === 1 ? "The one rostered person is on shift." : `All ${wl(total)} are on shift.`) : `${wd(inNow)} of ${wl(total)} ${inNow === 1 ? "is" : "are"} on shift.`;
+  const sub = !total ? "No shifts or clock-ins yet." : cnt.attention ? `${wd(cnt.attention)} need${cnt.attention === 1 ? "s" : ""} attention, ${cnt.break} on break, ${cnt.done} clocked out.` : `Nothing needs attention. ${cnt.break} on break, ${cnt.done} clocked out.`;
   const hero = document.getElementById("lvHero");
   hero.innerHTML = `
-    <div>
-      <span class="eyebrow"><span class="live-dot"></span>Live · ${dayTxt}</span>
-      <h2>Team pulse</h2>
-      <p class="line">${line}</p>
-      <div class="clocks"><div class="ck"><b data-clock="Asia/Dubai">${clockOf(now, "Asia/Dubai")}</b><span>UAE</span></div><div class="ck"><b data-clock="Asia/Kolkata">${clockOf(now, "Asia/Kolkata")}</b><span>INDIA</span></div></div>
+    <div class="ah">
+      <div class="ah-date"><span class="live-dot"></span>${dayTxt} · UAE <b data-clock="Asia/Dubai">${clockOf(now, "Asia/Dubai")}</b> · India <b data-clock="Asia/Kolkata">${clockOf(now, "Asia/Kolkata")}</b></div>
+      <h1>${head}</h1>
+      <p>${sub}</p>
     </div>
-    <div class="donut">
-      <svg viewBox="0 0 160 160"><circle class="trk" cx="80" cy="80" r="62"/>
-        ${parts.map(([g]) => `<circle data-g="${g}" cx="80" cy="80" r="62" stroke="${DOT[g]}"/>`).join("")}</svg>
-      <div class="mid"><b>${inNow}<span style="font-size:18px;color:#8f88a0;font-weight:700">/${total}</span></b><span>on shift now</span></div>
-    </div>
-    <div>
-      <div class="kpis">${["working", "break", "attention", "notin", "leave", "done"].map(g => `
-        <button class="kpi k-${g} ${live.filter === g ? "on" : ""} ${g === "attention" && cnt.attention ? "hot" : ""}" data-f="${g}">
-          <span class="ic">${ICON[g]}</span><span class="n" data-n="${g}">${firstBuild ? 0 : (live.counts[g] ?? cnt[g])}</span><span class="l">${GROUP_LABEL[g]}</span></button>`).join("")}</div>
-      <div class="legend-dots">${parts.map(([g, n]) => `<span><i style="background:${DOT[g]}"></i>${GROUP_LABEL[g]} ${n}</span>`).join("")}</div>
-    </div>`;
+    <div class="afigs">${["working", "break", "attention", "notin", "leave", "done"].map(g => `
+      <button class="kpi k-${g} ${live.filter === g ? "on" : ""} ${g === "attention" && cnt.attention ? "hot" : ""}" data-f="${g}">
+        <span class="l"><i style="background:${g === "attention" ? "#C93A32" : DOT[g]}"></i>${GROUP_LABEL[g]}</span><span class="n" data-n="${g}">${firstBuild ? 0 : (live.counts[g] ?? cnt[g])}</span></button>`).join("")}</div>`;
   hero.querySelectorAll(".kpi").forEach(b => b.onclick = () => setFilter(b.dataset.f));
-  /* donut: draw previous state, then animate to the new one */
-  const arcs = vals => { let off = 0; const tot = Math.max(1, vals.reduce((a, b) => a + b, 0)); return vals.map(v => { const len = v / tot * C, gap = v ? 2.5 : 0; const r = [Math.max(0, len - gap), C - Math.max(0, len - gap), -off]; off += len; return r; }); };
-  const newVals = parts.map(p => p[1]), oldVals = live.donut || [0, 0, 0, 0, 0];
-  const circles = [...hero.querySelectorAll("circle[data-g]")];
-  const setArcs = vals => arcs(vals).forEach(([a, b, o], i) => { circles[i].style.strokeDasharray = `${a} ${b}`; circles[i].style.strokeDashoffset = o; });
-  circles.forEach(c => c.style.transition = "none"); setArcs(oldVals);
-  requestAnimationFrame(() => requestAnimationFrame(() => { circles.forEach(c => c.style.transition = ""); setArcs(newVals); }));
-  live.donut = newVals;
   /* KPI count-up */
   hero.querySelectorAll("[data-n]").forEach(el => countUp(el, Number(el.textContent), cnt[el.dataset.n]));
   live.counts = { ...cnt };
