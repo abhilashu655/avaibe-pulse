@@ -101,7 +101,7 @@ html.pulse .chip{box-shadow:none!important}
 html.pulse .chip.on, html.pulse .seg button.on, html.pulse .seg .on{background:var(--ink-x)!important;color:#fff!important;border-color:var(--ink-x)!important}
 
 /* ---- motion: only for state changes ---- */
-html.pulse *{animation-duration:0s!important;animation-delay:0s!important}
+html.pulse:not(.pm-security) *{animation-duration:0s!important;animation-delay:0s!important}
 html.pulse .toast, html.pulse .mail-bg, html.pulse .modal-bg{animation:none!important}
 @media (prefers-reduced-motion:reduce){html.pulse *{transition:none!important}}
 
