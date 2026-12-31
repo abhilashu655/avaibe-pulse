@@ -189,6 +189,7 @@ html.pulse.pm-security main{padding:28px 40px 48px!important;max-width:1180px!im
 html.pulse.pm-security main section.sec{display:none;margin:0!important}
 html.pulse.pm-security main section.sec.cur{display:block}
 html.pulse.pm-security main section.sec.cur > .sh:first-child{margin-bottom:16px!important}
+html.pulse.pm-security main section#posture.cur{margin-top:28px!important}
 /* section heads and panels */
 html.pulse.pm-security .sh h2{font-family:inherit!important;font-size:22px!important;letter-spacing:-.015em!important;text-transform:none!important;color:var(--n-ink)!important;font-weight:600!important}
 html.pulse.pm-security .sh h2:before{content:none!important}
@@ -280,8 +281,7 @@ html.pulse.pm-security .tile:hover{background:var(--n-sur2)!important}
 <div class="shell">
 <nav class="side" id="side" hidden>
   <div class="lbl">NAVIGATION</div>
-  <a href="#overview" class="on"><span>◉</span>Overview</a>
-  <a href="#posture"><span>▲</span>Posture</a>
+  <a href="#overview" class="on"><span>◉</span>Overview &amp; posture</a>
   <a href="#threats"><span>⚠</span>Email threats</a>
   <a href="#intel"><span>≋</span>Threat feed</a>
   <a href="#mail"><span>✉</span>Flagged mail</a>
@@ -1107,13 +1107,16 @@ setInterval(() => { const el = $("clock"); if (el) el.textContent = new Date().t
 })();
 /* one section at a time: the section nav works as tabs */
 const SECS = [...document.querySelectorAll("main section.sec[id]")].map((x) => x.id);
+const JOIN = { posture: "overview" }; // sections shown together under one tab
 function showSec(id, push) {
+  const want = id; if (JOIN[id]) id = JOIN[id];
   if (!SECS.includes(id)) id = "overview";
-  document.querySelectorAll("main section.sec[id]").forEach((x) => x.classList.toggle("cur", x.id === id));
+  document.querySelectorAll("main section.sec[id]").forEach((x) => x.classList.toggle("cur", x.id === id || JOIN[x.id] === id));
   document.querySelectorAll(".side a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
   const ob = document.getElementById("outBanner"); if (ob) ob.hidden = !(id === "overview" || id === "outbound");
   if (push && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
-  window.scrollTo(0, 0);
+  const tgt = want !== id && document.getElementById(want);
+  if (tgt) setTimeout(() => window.scrollTo(0, tgt.getBoundingClientRect().top + scrollY - 120), 50); else window.scrollTo(0, 0);
   window.dispatchEvent(new Event("resize")); // charts in a newly shown tab size themselves
 }
 document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute("href").slice(1); if (SECS.includes(id)) { e.preventDefault(); showSec(id, true); } });
