@@ -157,6 +157,67 @@ td.wrap{white-space:normal;max-width:340px;word-break:break-word}
 .obar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--green)}.obar.warn i{background:var(--amber)}.obar.bad i{background:var(--red)}
 @media (max-width:1180px){.hero{grid-template-columns:1fr 1fr}.hero .tiles{grid-column:1/-1;order:3}.g3{grid-template-columns:1fr}}
 @media (max-width:860px){.shell{grid-template-columns:1fr}.side{display:none}.hero{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.top .clock,.top .stamp{display:none}main{padding:18px 14px}}
+/* ===== calm ledger (light) overrides ===== */
+html.pulse body{--bg:#F2F4F6;--bg2:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#E2E6EB;--line2:#E2E6EB;--ink:#18202E;--muted:#677084;--dim:#9AA1B0;
+  --p:#6B2BD9;--p2:#6B2BD9;--cyan:#6B2BD9;--green:#1E8A5C;--amber:#C17A12;--red:#C93A32;--mono:"Instrument Sans",system-ui,sans-serif;
+  font-family:"Instrument Sans",system-ui,sans-serif!important;background:#F2F4F6!important;color:#18202E}
+html.pulse body:before, html.pulse body:after, html.pulse .panel:before, html.pulse .tile:after, html.pulse .radar, html.pulse .scan:before{display:none!important}
+html.pulse a{color:#6B2BD9} html.pulse a:hover{color:#5A22B8}
+html.pulse button, html.pulse select{background:#fff;color:#18202E;border:1px solid #E2E6EB;border-radius:8px}
+html.pulse button:hover, html.pulse select:hover{background:#fff;border-color:#C9CFD8}
+html.pulse select option{background:#fff}
+html.pulse button.primary{background:#6B2BD9!important;color:#fff!important;box-shadow:none!important;border-color:#6B2BD9!important}
+html.pulse .top .brand, html.pulse .top .av, html.pulse .top .user{display:none!important}
+html.pulse .live{background:none!important;border:0!important;color:#677084!important;letter-spacing:0!important;font-size:13px!important;padding:0!important;text-transform:none}
+html.pulse .live i{background:#1E8A5C!important;box-shadow:none!important;animation:none!important}
+html.pulse .clock, html.pulse .stamp{color:#677084!important;font-size:13px!important}
+/* inner section nav becomes underline tabs under the header */
+html.pulse .shell{display:block!important}
+html.pulse .side{position:sticky!important;top:56px!important;z-index:20;height:auto!important;display:flex;align-items:center;gap:4px;padding:0 40px!important;border-right:0!important;border-bottom:1px solid #E2E6EB!important;background:rgba(242,244,246,.94)!important;backdrop-filter:blur(8px);overflow-x:auto}
+html.pulse .side[hidden]{display:none!important}
+html.pulse .side .lbl, html.pulse .side .foot{display:none!important}
+html.pulse .side a{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#677084!important;font-weight:500!important;font-size:14px!important;padding:12px 2px 10px!important;margin:0 16px 0 0!important;border-bottom:2px solid transparent!important;white-space:nowrap}
+html.pulse .side a:hover{color:#18202E!important}
+html.pulse .side a.on{color:#18202E!important;border-bottom-color:#18202E!important}
+html.pulse .side a span{display:none!important}
+html.pulse main{padding:32px 40px 60px!important;max-width:1180px!important}
+/* section heads */
+html.pulse .sh h2{font-family:inherit!important;font-size:17px!important;letter-spacing:-.01em!important;text-transform:none!important;color:#18202E!important;font-weight:600!important}
+html.pulse .sh h2:before{content:none!important}
+html.pulse .panel{background:#fff!important;border:1px solid #E2E6EB!important;border-radius:10px!important;box-shadow:none!important;backdrop-filter:none!important}
+html.pulse .ph{font-family:inherit!important;letter-spacing:0!important;text-transform:none!important;font-size:13.5px!important;color:#677084!important;font-weight:500}
+/* hero: score, figures, threat level */
+html.pulse .gwrap .trk{stroke:#EEF1F4!important} html.pulse .gwrap .tick{display:none}
+html.pulse #gaugeVal{stroke:#6B2BD9!important;filter:none!important}
+html.pulse .gin .n{color:#18202E!important;text-shadow:none!important;font-weight:600!important}
+html.pulse .gin .l, html.pulse .tile .l{font-family:inherit!important;letter-spacing:0!important;text-transform:none!important;font-size:13px!important;color:#677084!important}
+html.pulse .gstate{letter-spacing:0!important;font-family:inherit!important;background:none!important;border:0!important;padding:0!important;font-size:14px!important}
+html.pulse .tiles{gap:0!important;border:1px solid #E2E6EB;border-radius:10px;background:#fff;overflow:hidden}
+html.pulse .tile{background:#fff!important;border:0!important;border-top:1px solid #E2E6EB!important;border-radius:0!important;transform:none!important}
+html.pulse .tile .n{color:#18202E!important;text-shadow:none!important;font-weight:600!important;font-size:26px!important}
+html.pulse .tile.bad .n{color:#C93A32!important}
+html.pulse .tile.warn .n, html.pulse .tile.ok .n, html.pulse .tile.cy .n{color:#18202E!important}
+html.pulse .tlevel .big{text-shadow:none!important;letter-spacing:-.01em!important;font-family:inherit!important;font-weight:600!important}
+html.pulse .tbar, html.pulse #tbars i{background:#EEF1F4!important;box-shadow:none!important}
+html.pulse #tbars i.on{background:var(--c)!important}
+/* feed, tables, pills */
+html.pulse .fi{background:#fff!important;border:0!important;border-top:1px solid #E2E6EB!important;border-radius:0!important;animation:none!important;padding:12px 4px!important}
+html.pulse table th{color:#677084!important;font-family:inherit!important;letter-spacing:0!important;text-transform:none!important;background:none!important}
+html.pulse th, html.pulse td{border-color:#EEF1F4!important}
+html.pulse tbody tr:hover{background:#FAFBFC!important}
+html.pulse .pill{border:0!important}
+html.pulse .bar .track{background:#EEF1F4!important} html.pulse .bar .fill{background:#6B2BD9!important;box-shadow:none!important}
+html.pulse .err{background:#fff!important;border:1px solid #E2E6EB!important;border-left:3px solid #C93A32!important;color:#18202E!important}
+html.pulse .info, html.pulse .note{background:#fff!important;border-color:#E2E6EB!important;color:#3A4252!important}
+html.pulse .obanner, html.pulse .obanner.warn{background:#fff!important;border:1px solid #E2E6EB!important;border-left:3px solid #C93A32!important;color:#18202E!important;animation:none!important;box-shadow:none!important}
+html.pulse .obanner.warn{border-left-color:#C17A12!important}
+html.pulse .obanner b{color:#18202E!important} html.pulse .obanner a{color:#6B2BD9!important}
+html.pulse .seg button.on{background:#18202E!important;color:#fff!important;border-color:#18202E!important}
+html.pulse .links a{background:#fff!important;border-color:#E2E6EB!important;color:#18202E!important}
+html.pulse #signin .si{background:#fff;border:1px solid #E2E6EB;border-radius:12px}
+html.pulse .scan{border-color:#E2E6EB!important} html.pulse .scan svg{filter:none!important}
+html.pulse *{animation:none!important}
+@media (max-width:860px){html.pulse .side{top:112px!important;padding:0 16px!important} html.pulse main{padding:20px 16px!important}}
 </style>
 </head>
 <body>
@@ -403,7 +464,7 @@ async function graphAll(path, token, max = 2000) {
 }
 function msg(html, cls = "err") { $("msgs").insertAdjacentHTML("beforeend", `<div class="${cls}">${html}</div>`); }
 
-if (window.Chart) { Chart.defaults.color = "#8e93a8"; Chart.defaults.borderColor = "rgba(255,255,255,.06)"; Chart.defaults.font.family = "'JetBrains Mono', ui-monospace, monospace"; Chart.defaults.font.size = 11; }
+if (window.Chart) { Chart.defaults.color = "#677084"; Chart.defaults.borderColor = "#EEF1F4"; Chart.defaults.font.family = "'Instrument Sans', system-ui, sans-serif"; Chart.defaults.font.size = 12; }
 function setGauge(p) {
   const r = 86, c = 2 * Math.PI * r, el = $("gaugeVal");
   el.style.strokeDasharray = c; el.style.strokeDashoffset = c * (1 - Math.max(0, Math.min(100, p)) / 100);
@@ -646,8 +707,8 @@ function drawOutbound(rows, hours) {
   if (ochart) ochart.destroy();
   if (!window.Chart) return;
   ochart = new Chart($("outChart"), { type: "bar", data: { labels: slots.map((t) => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })), datasets: [
-    { label: "External", data: by("ext"), backgroundColor: "#2ee6d6", borderRadius: 3, stack: "a", maxBarThickness: 16 },
-    { label: "Internal", data: by("int"), backgroundColor: "#8000ff", borderRadius: 3, stack: "a", maxBarThickness: 16 }] },
+    { label: "External", data: by("ext"), backgroundColor: "#B79BEA", borderRadius: 3, stack: "a", maxBarThickness: 16 },
+    { label: "Internal", data: by("int"), backgroundColor: "#6B2BD9", borderRadius: 3, stack: "a", maxBarThickness: 16 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true } } }, scales: { x: { stacked: true, grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } } });
 }
 setInterval(async () => { if (!$("app").hidden && document.visibilityState === "visible") { try { loadOutbound(await getToken()); } catch {} } }, 5 * 60000);
@@ -953,7 +1014,7 @@ function render(scores, profiles) {
   grad.addColorStop(0, "rgba(160,80,255,.45)"); grad.addColorStop(1, "rgba(46,230,214,0)");
   chart = new Chart($("trend"), {
     type: "line",
-    data: { labels, datasets: [{ label: "Secure Score %", data, borderColor: "#b46bff", borderWidth: 2, backgroundColor: grad, fill: true, tension: .25, pointRadius: 0, pointHoverRadius: 5, pointHoverBackgroundColor: "#2ee6d6" }] },
+    data: { labels, datasets: [{ label: "Secure Score %", data, borderColor: "#6B2BD9", borderWidth: 2, backgroundColor: "rgba(107,43,217,.08)", fill: true, tension: .25, pointRadius: 0, pointHoverRadius: 5, pointHoverBackgroundColor: "#6B2BD9" }] },
     options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => c.parsed.y + "%" } } },
       scales: { y: { min: 0, max: 100, ticks: { callback: (v) => v + "%" } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } } } }
   });
