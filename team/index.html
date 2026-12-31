@@ -177,6 +177,31 @@ td.wrap{white-space:normal;max-width:380px}
   .notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px} .notes li{font-size:13px;color:#2c2637;background:#faf9fc;border-radius:10px;padding:8px 10px} .notes li span{display:block;font-size:11px;color:#8a8398;margin-bottom:2px}
   @media (max-width:900px){.imp-hero{grid-template-columns:1fr}.imp-h{grid-template-columns:1fr auto;}.imp-h .spk,.imp-h .imp-d{display:none}.imp-cols{grid-template-columns:1fr}}
 
+  /* ---------- email ---------- */
+  .btn.mail{background:#f1e9ff;color:#5b14c7;border-color:#e0ccff} .btn.mail:hover{background:#e7d9ff}
+  .newmail{background:rgba(160,64,255,.22);color:#fff;border:1px solid rgba(200,160,255,.35);border-radius:9px;padding:7px 12px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+  .newmail:hover{background:rgba(160,64,255,.35)}
+  .fup{display:inline-block;font-size:12px;font-weight:650;color:#9a5b00;background:#fff3dc;border-radius:8px;padding:3px 9px;margin-bottom:6px}
+  .imp-mail{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .mail-bg{position:fixed;inset:0;background:rgba(20,12,34,.5);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:2000;animation:fadein .15s}
+  .mail{width:min(720px,94vw);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:18px 22px 20px;box-shadow:0 30px 80px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:10px;animation:rise .25s ease both}
+  .mail-h{display:flex;align-items:baseline;gap:10px} .mail-h b{font-size:17px} .mail-h .x{margin-left:auto;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:#8a8398}
+  .mail-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .qc{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid #e9e4f1;border-radius:12px;background:#fff;cursor:pointer;text-align:left;font:inherit;transition:all .15s}
+  .qc:hover{border-color:#cdb6ff} .qc.on{border-color:#8000ff;background:#f6efff;box-shadow:0 0 0 2px rgba(128,0,255,.12)}
+  .qc b{display:block;font-size:13.5px} .qc small{color:#7a7388;font-size:11.5px}
+  .mail label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:650;color:#5b5469}
+  .mail input,.mail textarea{font:inherit;font-size:13.5px;font-weight:400;color:#15121c;border:1px solid #e3deeb;border-radius:10px;padding:8px 11px}
+  .mail textarea{resize:vertical;line-height:1.5} .mail input:focus,.mail textarea:focus{outline:2px solid rgba(128,0,255,.25);border-color:#a26bff}
+  .mail-a{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .mail .chk{flex-direction:row;align-items:center;gap:7px;font-weight:500;font-size:12.5px;color:#4c4558}
+  .mail-err{background:#ffe9e7;color:#c22d25;border-radius:10px;padding:9px 12px;font-size:13px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#15121c;color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:3000;transition:all .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .toast.in{transform:translate(-50%,0);opacity:1}
+  .ht .mbtn{font-size:11.5px;padding:4px 9px;border-radius:8px;white-space:nowrap}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  @media (max-width:700px){.mail-quick{grid-template-columns:1fr}}
+
   /* ---------- pulse home ---------- */
   .hh{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;padding:26px 28px;border-radius:24px;color:#fff;background:radial-gradient(900px 340px at 0% 0%,rgba(128,0,255,.5),transparent 60%),linear-gradient(135deg,#170f22,#26123f);margin-bottom:18px;animation:rise .4s ease both}
   .hh .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cdb6ff}
@@ -190,10 +215,11 @@ td.wrap{white-space:normal;max-width:380px}
   .hc h2{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap} .hc h2 small{font-weight:500;color:#7a7388;font-size:12.5px}
   .hc .more{margin-left:auto;font-size:12.5px;color:#6a00d4;font-weight:650;text-decoration:none}
   .htl{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-  .ht{display:grid;grid-template-columns:8px 1fr auto;gap:12px;align-items:center;padding:11px 12px;border:1px solid #f0ecf6;border-radius:12px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s;animation:rise .35s ease both}
+  .ht{display:grid;grid-template-columns:8px minmax(0,1fr) max-content;gap:12px;align-items:center;padding:11px 12px;border:1px solid #f0ecf6;border-radius:12px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s;animation:rise .35s ease both}
   .ht:hover{transform:translateX(3px);border-color:#dccff5;box-shadow:0 4px 14px rgba(20,10,40,.06)}
   .ht i{width:8px;height:36px;border-radius:4px} .ht i.p1{background:#e5484d} .ht i.p2{background:#f5a524} .ht i.p3{background:#a26bff}
   .ht b{font-size:14px;display:block} .ht span{font-size:12.3px;color:#7a7388}
+  .hr-r{display:flex;align-items:center;gap:8px;width:max-content} .hr-r .mbtn{width:auto;flex:none}
   .ht em{font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#f2eff7;color:#5b5469;white-space:nowrap}
   .hms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
   .hm{display:block;border:1px solid #f0ecf6;border-radius:14px;padding:14px 14px 14px 18px;position:relative;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
@@ -210,10 +236,10 @@ td.wrap{white-space:normal;max-width:380px}
     <a class="brand" href="#priorities"><svg><use href="#logo"/></svg>avaibe<small>Team Insights</small></a>
     <nav class="tabs" id="tabs" hidden><a href="#priorities" data-v="priorities">My priorities</a><a href="#improve" data-v="improve">Improve</a><a href="#overview" data-v="overview">Overview</a><a href="#people" data-v="people">People</a><a href="#projects" data-v="projects">Projects</a><a href="#code" data-v="code">Code</a><a href="#settings" data-v="settings">Settings</a></nav>
   </div>
-  <div class="right"><span class="upd" id="upd"></span><button id="refreshBtn" hidden>↻ Refresh</button><button id="signOutBtn" hidden>Sign out</button></div>
+  <div class="right"><button class="newmail" data-newmail title="Write an email">✉ New email</button><span class="upd" id="upd"></span><button id="refreshBtn" hidden>↻ Refresh</button><button id="signOutBtn" hidden>Sign out</button></div>
 </header>
 <main id="app">
-  <div class="center"><div class="card signin"><svg><use href="#logo"/></svg><h2>Avaibe Pulse</h2><p>Sign in with your Avaibe Microsoft account to see team, attendance, security and academy in one place.</p><button class="primary" id="signInBtn">Sign in with Microsoft</button></div></div>
+  <div class="center"><div class="card signin"><svg><use href="#logo"/></svg><h2>Team Insights</h2><p>Sign in with your Avaibe Microsoft account. Only managers can see this dashboard.</p><button class="primary" id="signInBtn">Sign in with Microsoft</button></div></div>
 </main>
 <div id="drawerRoot"></div>
 <script>
@@ -751,15 +777,16 @@ function prioritiesView() {
       <div class="pri-l"><span class="pri-ic">${x.ic}</span></div>
       <div class="pri-m">
         <div class="pri-tags"><span class="ptag p${x.p}">${P_LABEL[x.p]}</span><span class="ctag">${esc(x.cat)}</span>${x.who?.length ? x.who.slice(0, 3).map((w) => `<span class="wtag">${av({ name: w })}${esc(w)}</span>`).join("") : ""}</div>
+        ${(() => { const f = followUp(x); return f ? `<div class="fup">↩ Follow up: you emailed ${esc((f.to || []).join(", "))} on ${new Date(f.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} and it's still open</div>` : ""; })()}
         <h3>${esc(x.title)}</h3>
         <p>${esc(x.why)}</p>
         ${x.steps?.length ? `<ol>${x.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}
       </div>
       <div class="pri-r">
         ${x.link ? `<a class="btn go" href="${esc(x.link)}" ${x.link.startsWith("#") ? "" : 'target="_blank" rel="noopener"'}>${esc(x.linkText || "Open")} ↗</a>` : ""}
-        ${x.st === "open" ? `<button class="btn ok" data-done="${esc(x.id)}" data-rec="${x.recurring ? 1 : 0}">✓ Done</button>
+        ${x.st === "open" ? `${mailBtn(x, "btn mail")}<button class="btn ok" data-done="${esc(x.id)}" data-rec="${x.recurring ? 1 : 0}">✓ Done</button>
           <div class="snz"><button class="btn ghost" data-snz="${esc(x.id)}" data-d="1">Tomorrow</button><button class="btn ghost" data-snz="${esc(x.id)}" data-d="7">Next week</button></div>`
-        : `<span class="small muted">${x.st === "done" ? "Done" : "Snoozed"}${PR.state.items[x.id]?.by ? " by " + esc(PR.state.items[x.id].by.split("@")[0]) : ""}</span><button class="btn ghost" data-undo="${esc(x.id)}">Undo</button>`}
+        : `<span class="small muted">${x.st === "done" ? "Done" : x.st === "assigned" ? "✉ Emailed " + esc((PR.state.items[x.id]?.to || []).join(", ")) + " · back in 3 days if still open" : "Snoozed"}${PR.state.items[x.id]?.by ? " by " + esc(PR.state.items[x.id].by.split("@")[0]) : ""}</span><button class="btn ghost" data-undo="${esc(x.id)}">Undo</button>`}
       </div>
     </article>`;
   const groups = [1, 2, 3].map((p) => ({ p, list: shown.filter((x) => x.p === p) })).filter((g) => g.list.length);
@@ -1013,7 +1040,8 @@ function improveView() {
           </div>
           <div><h4>Your notes</h4>
             <textarea id="note-${a.id}" rows="3" placeholder="What did you do or decide? e.g. 'Agreed WIP limit of 3 in Monday meeting'"></textarea>
-            <div class="nrow"><label><input type="checkbox" id="addr-${a.id}"> I've addressed this</label><button class="btn go" data-note="${a.id}">Add note</button></div>
+            <div class="nrow"><label><input type="checkbox" id="addr-${a.id}"> I've addressed this</label><span><button class="btn go" data-note="${a.id}">Add note</button></span></div>
+            <div class="imp-mail">${mailBtn({ id: "imp-" + a.id, cat: a.group, p: r.st === "bad" ? 1 : 2, title: `${a.name} is at ${fmtV(a, r.v)} (target ${a.dir < 0 ? "≤" : "≥"} ${fmtV(a, targetOf(a))})`, why: `${a.what} ${a.why}`, steps: acts.slice(0, 2).map((x) => `${x.t}: ${x.d}`), link: "#improve" }, "btn mail")}<span class="muted small">Drafts an email with the numbers and the top suggestions</span></div>
             ${ar.addressed ? `<div class="addr">${ar.addressed.evaluatedAt ? (ar.addressed.gain >= 10 ? "✓" : "○") : "⏳"} Addressed ${new Date(ar.addressed.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} by ${esc((ar.addressed.by || "").split("@")[0])} at ${fmtV(a, ar.addressed.baseline)}${ar.addressed.evaluatedAt ? `. After ${EVAL_DAYS} days: ${fmtV(a, ar.addressed.result)} (${ar.addressed.gain >= 0 ? "+" : ""}${ar.addressed.gain}%)` : `. The result is checked automatically after ${EVAL_DAYS} days.`} <button class="btn ghost" data-unaddr="${a.id}">Reopen</button></div>` : ""}
             <ul class="notes">${(ar.notes || []).slice().reverse().map((n) => `<li><span>${new Date(n.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · ${esc((n.by || "").split("@")[0])}</span>${esc(n.text)}</li>`).join("") || '<li class="muted small">No notes yet.</li>'}</ul>
           </div>
@@ -1043,6 +1071,128 @@ function bindImprove() {
     impChange((st) => { const ar = (st.areas[id] ||= {}); if (t) (ar.notes ||= []).push({ at: new Date().toISOString(), by: meName(), text: t.slice(0, 1000) }); if (ad) ar.addressed = { at: new Date().toISOString(), by: meName(), baseline: areaNow(a) }; }, { area: a.name, text: (ad ? "Marked addressed. " : "") + t.slice(0, 120) }); });
   q("[data-unaddr]").forEach((b) => b.onclick = () => impChange((st) => { delete st.areas[b.dataset.unaddr].addressed; }));
 }
+
+/* ===== EMAIL FROM THE PORTAL ===== */
+const CONTACTS = [
+  { k: "cto", name: "Anoop S Pillai", first: "Anoop", role: "CTO", email: "director@avaibe.com", for: "Code, reviews, security, architecture" },
+  { k: "pm", name: "Gayathri P", first: "Gayathri", role: "Project manager", email: "gayathri@avaibe.com", for: "Tickets, sprints, delivery, ownership" },
+  { k: "hr", name: "Sujit Chandran", first: "Sujit", role: "HR", email: "sujit@avaibe.com", for: "Leave, attendance, training, people" }
+];
+const ROUTE = { Code: "cto", Security: "cto", System: "cto", Setup: "cto", Delivery: "pm", Deadline: "pm", People: "hr", Academy: "hr", Speed: "pm", Flow: "pm", Planning: "pm", Quality: "cto", Visibility: "pm", Attendance: "hr" };
+const contact = (k) => CONTACTS.find((c) => c.k === k);
+const MAILSCOPE = ["Mail.Send"];
+const fullLink = (l) => !l ? "https://pulse.avaibe.com/" : /^https?:/.test(l) ? l : "https://pulse.avaibe.com" + (l.startsWith("#") ? "/team/" + l : l);
+
+function dueText(p) {
+  const d = new Date(Date.now() + 4 * 3600e3); // Dubai date
+  if (p === 1) return "by end of today";
+  if (p === 2) { const fri = new Date(d); fri.setUTCDate(d.getUTCDate() + ((5 - d.getUTCDay() + 7) % 7 || 7)); return "by " + fri.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" }); }
+  return "when you get a chance this month";
+}
+function draftFor(src) {
+  const c = contact(src.route || ROUTE[src.cat] || "pm"), me = (pca.getActiveAccount()?.name || "Abhilash").split(" ")[0];
+  const subj = `${src.p === 1 ? "[Action today] " : src.p === 2 ? "[This week] " : ""}${src.title}`;
+  const steps = (src.steps || []).map((s, i) => `${i + 1}. ${s}`).join("\n");
+  const body = `Hi ${c.first},
+
+${src.title}.
+
+${src.why}
+${steps ? `\nWhat I'd like you to do:\n${steps}\n` : ""}
+Could you take this on and reply ${dueText(src.p)} with what you've done or a plan? If someone else should own it, please assign it and let me know who.
+
+Details: ${fullLink(src.link)}
+
+Thanks,
+${me}`;
+  return { to: [c.email], cc: [], subject: subj, body, itemId: src.id || null, contactKey: c.k };
+}
+
+function openCompose(d) {
+  document.querySelector(".mail-bg")?.remove();
+  const people = (S.data.people || []).filter((u) => u.email && u.email.endsWith("@avaibe.com")).sort((a, b) => a.name.localeCompare(b.name));
+  const el = document.createElement("div");
+  el.className = "mail-bg";
+  el.innerHTML = `
+  <form class="mail" autocomplete="off">
+    <div class="mail-h"><b>✉ New email</b><span class="muted small">Sent from your own mailbox (${esc(meName())})</span><button type="button" class="x" data-mx>×</button></div>
+    <div class="mail-quick">${CONTACTS.map((c) => `<button type="button" class="qc ${d.to.includes(c.email) ? "on" : ""}" data-qc="${c.email}" title="${esc(c.for)}"><span>${av({ name: c.name })}</span><span><b>${esc(c.first)}</b><small>${esc(c.role)}</small></span></button>`).join("")}</div>
+    <label>To<input name="to" value="${esc(d.to.join(", "))}" list="mail-ppl" required></label>
+    <label>Cc<input name="cc" value="${esc(d.cc.join(", "))}" list="mail-ppl" placeholder="optional"></label>
+    <datalist id="mail-ppl">${people.map((u) => `<option value="${esc(u.email)}">${esc(u.name)}</option>`).join("")}</datalist>
+    <label>Subject<input name="subject" value="${esc(d.subject)}" required></label>
+    <label>Message<textarea name="body" rows="13" required>${esc(d.body)}</textarea></label>
+    <div class="mail-err" hidden></div>
+    <div class="mail-a">
+      <label class="chk"><input type="checkbox" name="track" ${d.itemId ? "checked" : "disabled"}> Track it: hide this item for 3 days, then bring it back as a follow-up if it's still open</label>
+      <span style="flex:1"></span>
+      <button type="button" class="btn ghost" data-mo>Open in Outlook instead</button>
+      <button type="submit" class="btn go">Send</button>
+    </div>
+  </form>`;
+  document.body.appendChild(el);
+  const f = el.querySelector("form"), err = el.querySelector(".mail-err"), close = () => el.remove();
+  const list = (v) => v.split(/[;,\s]+/).map((x) => x.trim()).filter(Boolean);
+  el.querySelector("[data-mx]").onclick = close;
+  el.onclick = (e) => { if (e.target === el) close(); };
+  el.querySelectorAll("[data-qc]").forEach((b) => b.onclick = () => {
+    const to = list(f.to.value), e = b.dataset.qc, had = to.includes(e);
+    f.to.value = (had ? to.filter((x) => x !== e) : [...to, e]).join(", ");
+    b.classList.toggle("on", !had);
+    const firsts = CONTACTS.filter((c) => list(f.to.value).includes(c.email)).map((c) => c.first);
+    if (firsts.length) f.body.value = f.body.value.replace(/^Hi [^,\n]+,/, `Hi ${firsts.join(" and ")},`);
+  });
+  el.querySelector("[data-mo]").onclick = () => {
+    const q = new URLSearchParams({ subject: f.subject.value, body: f.body.value }); if (f.cc.value.trim()) q.set("cc", list(f.cc.value).join(","));
+    location.href = `mailto:${list(f.to.value).join(",")}?${q.toString().replace(/\+/g, "%20")}`;
+    if (f.track.checked) trackSent(d.itemId, list(f.to.value), "outlook");
+    close();
+  };
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const to = list(f.to.value), cc = list(f.cc.value);
+    const bad = [...to, ...cc].filter((x) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));
+    if (!to.length || bad.length) { err.hidden = false; err.textContent = bad.length ? "Check these addresses: " + bad.join(", ") : "Add at least one recipient."; return; }
+    const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending…"; err.hidden = true;
+    try {
+      const account = pca.getActiveAccount(); let tk;
+      try { tk = (await pca.acquireTokenSilent({ scopes: MAILSCOPE, account })).accessToken; }
+      catch (x) { tk = (await pca.acquireTokenPopup({ scopes: MAILSCOPE, account })).accessToken; }
+      const html = esc(f.body.value).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace(/\n/g, "<br>");
+      const r = await fetch(GRAPH + "/me/sendMail", { method: "POST", headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" },
+        body: JSON.stringify({ message: { subject: f.subject.value, body: { contentType: "HTML", content: `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.5">${html}</div>` },
+          toRecipients: to.map((a) => ({ emailAddress: { address: a } })), ccRecipients: cc.map((a) => ({ emailAddress: { address: a } })) }, saveToSentItems: true }) });
+      if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.error?.message || r.statusText), { status: r.status }); }
+      if (f.track.checked) await trackSent(d.itemId, to, "sent");
+      close(); toast(`✓ Sent to ${to.map((a) => CONTACTS.find((c) => c.email === a)?.first || a).join(", ")}. It's in your Sent Items.`);
+    } catch (x) {
+      err.hidden = false;
+      err.innerHTML = /consent|AADSTS65001|interaction_required|invalid_grant/i.test(x.message) || x.status === 403
+        ? "Sending from the portal hasn't been allowed yet (Mail.Send permission). Use <b>Open in Outlook instead</b> for now."
+        : "Couldn't send: " + esc(x.message) + ". You can use <b>Open in Outlook instead</b>.";
+      btn.disabled = false; btn.textContent = "Send";
+    }
+  };
+  setTimeout(() => f.body.focus(), 50);
+}
+async function trackSent(id, to, how) {
+  if (!id) return;
+  const names = to.map((a) => CONTACTS.find((c) => c.email === a)?.first || a.split("@")[0]);
+  PR.state.items[id] = { state: "assigned", until: new Date(Date.now() + 3 * DAY).toISOString(), by: meName(), at: new Date().toISOString(), to: names, how };
+  (PR.state.sent ||= []).unshift({ id, to: names, at: new Date().toISOString(), by: meName() }); PR.state.sent = PR.state.sent.slice(0, 200);
+  render();
+  try { await savePriState(); } catch (e) { console.warn("track", e); }
+}
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.classList.add("in"), 10); setTimeout(() => { t.classList.remove("in"); setTimeout(() => t.remove(), 400); }, 4200); }
+function followUp(it) { const s = PR.state.items[it.id]; return s && s.state === "assigned" && s.until && Date.parse(s.until) < Date.now() ? s : null; }
+
+/* lookups so buttons can find their item */
+const MAILSRC = {};
+function mailBtn(src, cls = "btn ghost") { MAILSRC[src.id] = src; const c = contact(src.route || ROUTE[src.cat] || "pm"); return `<button type="button" class="${cls} mbtn" data-mail="${esc(src.id)}" title="Email ${esc(c.name)} (${esc(c.role)})">✉ Email ${esc(c.first)}</button>`; }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-mail]"); if (b) { e.preventDefault(); e.stopPropagation(); const s = MAILSRC[b.dataset.mail]; if (s) openCompose(draftFor(s)); return; }
+  const n = e.target.closest("[data-newmail]"); if (n) { e.preventDefault(); openCompose({ to: [], cc: [], subject: "", body: `Hi ,\n\n\n\nThanks,\n${(pca.getActiveAccount()?.name || "").split(" ")[0]}`, itemId: null }); }
+});
 
 /* ===== AVAIBE PULSE: HOME (cross-module) ===== */
 const ONPULSE = /^pulse\.|^localhost$|^127\./.test(location.hostname);
@@ -1129,12 +1279,12 @@ function homeView() {
   const ac = HX.aca?.courses?.[0];
   const srcOk = !Object.keys(S.data.errors || {}).length, ago = Math.round((Date.now() - Date.parse(S.data.generatedAt)) / 60000);
   const sentence = [t1 ? `${t1} thing${t1 > 1 ? "s" : ""} need${t1 > 1 ? "" : "s"} you today.` : "Nothing urgent today.", hs != null ? `Team health is ${hs}/100.` : "", onShift != null ? `${onShift} ${onShift === 1 ? "person is" : "people are"} on shift right now.` : ""].filter(Boolean).join(" ");
-  const row = (x) => `<a class="ht" href="${esc(homeLink(x.link))}" ${/^https?:/.test(x.link || "") && !x.link.includes("avaibe.com") ? 'target="_blank" rel="noopener"' : ""}><i class="p${x.p}"></i><div><b>${esc(x.title)}</b><span>${esc(x.cat)} · ${esc((x.steps || [])[0] || "")}</span></div><em>${esc(x.cat)}</em></a>`;
+  const row = (x) => `<a class="ht" href="${esc(homeLink(x.link))}" ${/^https?:/.test(x.link || "") && !x.link.includes("avaibe.com") ? 'target="_blank" rel="noopener"' : ""}><i class="p${x.p}"></i><div><b>${esc(x.title)}</b><span>${esc(x.cat)} · ${esc((x.steps || [])[0] || "")}</span></div><span class="hr-r"><em>${esc(x.cat)}</em>${mailBtn(x, "btn mail mbtn")}</span></a>`;
   const mod = (c, ic, name, big, sub, href) => `<a class="hm" style="--c:${c}" href="${href}"><h3>${ic} ${name}</h3><div class="n">${big}</div><p>${sub}</p></a>`;
   return `
   <section class="hh">
     <div><span class="eyebrow">${now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Dubai" })} · ${now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" })} UAE</span>
-      <h1>${greet}${first ? ", " + esc(first) : ""}</h1><p>${esc(sentence)}</p></div>
+      <h1>${greet}${first ? ", " + esc(first) : ""}</h1><p>${esc(sentence)}</p><button class="newmail" data-newmail style="margin-top:14px">✉ Write an email</button></div>
     <div class="hk"><div><b class="g">${onShift ?? "…"}${rostered ? `<small>/${rostered}</small>` : ""}</b><span>On shift now</span></div><div><b class="r">${t1}</b><span>Today's to-dos</span></div><div><b class="a">${hs ?? "…"}</b><span>Team health</span></div><div><b class="v">${ac ? `${ac.done}<small>/${ac.total}</small>` : HX.acaErr ? "—" : "…"}</b><span>Course done</span></div></div>
   </section>
   <div class="hg">
