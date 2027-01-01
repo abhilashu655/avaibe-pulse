@@ -123,3 +123,24 @@ html.pulse .toast, html.pulse .mail-bg, html.pulse .modal-bg{animation:none!impo
 #pulse-noaccess h1{font-size:28px;letter-spacing:-.02em;margin:16px 0 8px;color:var(--ink-x)}
 #pulse-noaccess p{color:var(--slate);font-size:15px;line-height:1.55;margin:0 0 20px}
 #pulse-noaccess button{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+
+/* ---- the pulse: heartbeat brand, live dot, page-change trace and reveal (motion runs on the Web Animations API; CSS keyframes below beat the global off-switch on purpose) ---- */
+#pulseside .ps-brand i{position:relative}
+#pulseside .ps-brand i em{position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--violet);opacity:0;pointer-events:none}
+#pulseside .ps-ecg{width:38px;height:14px;margin-left:-4px;overflow:visible;flex:none}
+#pulseside .ps-ecg path{fill:none;stroke:var(--violet);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#pulseside .ps-ecg .base{opacity:.22}
+#pulseside .ps-ecg .blip{stroke-dasharray:12 200;stroke-dashoffset:60}
+#pulseside nav a{position:relative;transition:background-color .15s ease,color .15s ease}
+#pulseside nav a.on::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--violet)}
+html.pulse .pz-w{display:inline-block}
+#pz-trace{position:fixed;top:0;right:0;height:22px;pointer-events:none;z-index:1000;opacity:0}
+#pz-trace path{fill:none;stroke:var(--violet);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+html.pulse .btn{transition:transform .08s ease,border-color .15s ease,background-color .15s ease}
+html.pulse .btn:active:not(:disabled){transform:scale(.97)}
+@keyframes pz-live{0%{box-shadow:0 0 0 0 rgba(46,158,91,.45)}70%{box-shadow:0 0 0 7px rgba(46,158,91,0)}100%{box-shadow:0 0 0 0 rgba(46,158,91,0)}}
+@keyframes pz-beat{0%,34%,100%{transform:scale(1)}8%{transform:scale(1.14)}16%{transform:scale(1)}24%{transform:scale(1.07)}}
+html.pulse header .upd:not(.stale) i,html.pulse .upd:not(.stale) > i{animation:pz-live 2.4s ease-out infinite!important;animation-duration:2.4s!important}
+html.pulse .ws-hello .ws-mark{animation:pz-beat 2.4s ease-in-out infinite!important;animation-duration:2.4s!important}
+@media (prefers-reduced-motion:reduce){html.pulse .upd i,html.pulse .ws-hello .ws-mark{animation:none!important}html.pulse .btn:active{transform:none}}
+@media (max-width:860px){#pulseside .ps-ecg{display:none}}

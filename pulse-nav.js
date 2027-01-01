@@ -55,10 +55,10 @@
   const f = document.createElement("link"); f.rel = "stylesheet";
   f.href = "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap";
   document.head.appendChild(f);
-  const t = document.createElement("link"); t.rel = "stylesheet"; t.href = "/pulse-theme.css?v=3"; document.head.appendChild(t);
+  const t = document.createElement("link"); t.rel = "stylesheet"; t.href = "/pulse-theme.css?v=4"; document.head.appendChild(t);
   const bar = document.createElement("aside");
   bar.id = "pulseside";
-  bar.innerHTML = `<a class="ps-brand" href="/"><i></i>avaibe <span>Pulse</span></a><nav id="pulsenav" aria-label="Pulse"></nav>
+  bar.innerHTML = `<a class="ps-brand" href="/"><i><em></em></i>avaibe <span>Pulse</span><svg class="ps-ecg" viewBox="0 0 40 14" aria-hidden="true"><path class="base" d="M0 8h11l2-3 2 3h2l2.5-7 3 12 2.5-8 2 3h12"/><path class="blip" d="M0 8h11l2-3 2 3h2l2.5-7 3 12 2.5-8 2 3h12"/></svg></a><nav id="pulsenav" aria-label="Pulse"></nav>
     <div class="ps-me"><span class="ps-av" id="pulseav">·</span><span id="pulseuser"></span><button type="button" class="ps-mail" data-newmail title="Write an email" hidden>✉</button></div>`;
   document.body.prepend(bar);
   const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -95,4 +95,63 @@
   draw(who());
   let n = 0; const iv = setInterval(() => { const u = who(); if (u || ++n > 120) { clearInterval(iv); draw(u); if (u) loadAccess(); } }, 500);
   window.addEventListener("hashchange", () => draw(who()));
+
+  /* ---- motion: the pulse of the company ---- */
+  const RM = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  const EASE = "cubic-bezier(.2,.7,.2,1)";
+  const canAnim = () => !RM.matches && typeof Element.prototype.animate === "function";
+  function heartbeat() {
+    if (!canAnim()) return;
+    const i = bar.querySelector(".ps-brand i"), em = bar.querySelector(".ps-brand i em"), blip = bar.querySelector(".ps-ecg .blip");
+    const T = { duration: 2400, iterations: Infinity };
+    i && i.animate([{ transform: "scale(1)" }, { transform: "scale(1.16)", offset: .08 }, { transform: "scale(1)", offset: .16 }, { transform: "scale(1.08)", offset: .24 }, { transform: "scale(1)", offset: .34 }, { transform: "scale(1)" }], { ...T, easing: "ease-in-out" });
+    em && em.animate([{ transform: "scale(1)", opacity: .5 }, { transform: "scale(2.3)", opacity: 0, offset: .55 }, { transform: "scale(2.3)", opacity: 0 }], { ...T, easing: "ease-out" });
+    blip && blip.animate([{ strokeDashoffset: 56 }, { strokeDashoffset: -14, offset: .4 }, { strokeDashoffset: -14 }], { ...T, easing: "linear" });
+  }
+  function trace() {
+    if (!canAnim()) return;
+    let s = document.getElementById("pz-trace");
+    if (!s) { s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.id = "pz-trace"; s.setAttribute("viewBox", "0 0 1000 22"); s.setAttribute("preserveAspectRatio", "none"); s.setAttribute("aria-hidden", "true");
+      s.innerHTML = '<path pathLength="1000" d="M0 14H420l10-6 10 6h14l12-13 14 20 12-15 10 8H1000"/>'; document.body.appendChild(s); }
+    const w = bar.getBoundingClientRect(), left = w.width > 0 && w.height > 100 ? w.right : 0;
+    const hd = [...document.querySelectorAll("body > header, body > .top")].find((x) => x.offsetParent !== null && getComputedStyle(x).display !== "none");
+    const hb = hd ? hd.getBoundingClientRect().bottom : 0;
+    s.style.left = left + "px"; s.style.width = Math.max(0, innerWidth - left) + "px"; s.style.top = (hb > 0 && hb < 160 ? hb - 11 : -4) + "px";
+    const p = s.querySelector("path"); p.style.strokeDasharray = "1000"; 
+    p.animate([{ strokeDashoffset: 1000 }, { strokeDashoffset: 0 }], { duration: 900, easing: "cubic-bezier(.45,0,.2,1)" });
+    s.animate([{ opacity: 0 }, { opacity: .9, offset: .08 }, { opacity: .9, offset: .7 }, { opacity: 0 }], { duration: 1300, easing: "linear" });
+  }
+  function countUp(el) {
+    const txt = el.textContent.trim(); if (!/^\d{1,5}$/.test(txt) || +txt < 2) return;
+    const to = +txt, t0 = performance.now(), d = 700;
+    const step = (t) => { if (!el.isConnected) return; const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = String(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); else el.textContent = txt; };
+    requestAnimationFrame(step);
+  }
+  function reveal(m) {
+    if (!canAnim()) return;
+    const h = [...m.querySelectorAll("h1")].find((x) => x.offsetParent !== null) || null;
+    if (h && !h.querySelector("*") && h.textContent.trim() && h.textContent.trim().split(/\s+/).length <= 9) {
+      h.innerHTML = h.textContent.trim().split(/(\s+)/).map((w) => /^\s+$/.test(w) ? " " : `<span class="pz-w">${w.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+      h.querySelectorAll(".pz-w").forEach((w, n) => w.animate([{ opacity: 0, filter: "blur(10px)", transform: "translateY(.22em)" }, { opacity: 1, filter: "blur(0)", transform: "none" }], { duration: 720, delay: n * 70, easing: EASE, fill: "backwards" }));
+    }
+    let blocks = [];
+    const add = (el) => { if (!el || el === h || el.nodeType !== 1 || el.hidden) return; const cs = getComputedStyle(el); if (cs.position === "fixed" || cs.display === "none") return; blocks.push(el); };
+    const walk = (parent, depth) => { for (const c of parent.children) { if (c.classList.contains("ws-split")) { const col = c.querySelector(".ws-col > *"); if (col) walk(col, depth + 1); continue; } if (h && c.contains(h) && c !== h && depth < 3) { walk(c, depth + 1); continue; } add(c); } };
+    walk(m, 0);
+    blocks.slice(0, 10).forEach((b, n) => b.animate([{ opacity: 0, filter: "blur(6px)", transform: "translateY(10px)" }, { opacity: 1, filter: "blur(0)", transform: "none" }], { duration: 560, delay: 120 + n * 50, easing: EASE, fill: "backwards" }));
+    m.querySelectorAll(".pp-strip b, .wsp-facts b, .nt-strip b, .fu-strip b, .card .n, .kpi .n, .stat .n").forEach(countUp);
+  }
+  let lastRoute = null, queued = false;
+  const route = () => location.pathname + location.hash;
+  const mainEl = () => [...document.querySelectorAll("main")].find((m) => !m.hidden && m.offsetParent !== null) || null;
+  function check() {
+    queued = false;
+    const r = route(); if (r === lastRoute) return;
+    const m = mainEl(); if (!m || (m.innerText || "").trim().length < 120) return;
+    lastRoute = r;
+    reveal(m); trace();
+  }
+  new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(check); } }).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("hashchange", () => { if (!queued) { queued = true; requestAnimationFrame(check); } });
+  heartbeat();
 })();
