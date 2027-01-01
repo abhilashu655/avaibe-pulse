@@ -196,6 +196,7 @@ td.wrap{white-space:normal;max-width:380px}
   .mail-a{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
   .mail .chk{flex-direction:row;align-items:center;gap:7px;font-weight:500;font-size:12.5px;color:#4c4558}
   .mail-err{background:#ffe9e7;color:#c22d25;border-radius:10px;padding:9px 12px;font-size:13px}
+.mail .mail-hold{display:flex;flex-direction:row;gap:10px;align-items:flex-start;margin:4px 0 8px;padding:10px 12px;border-radius:10px;background:#fff6e6;border:1px solid #f3d7a4;font-size:13px;color:#6b4a00}.mail .mail-hold input{margin-top:3px;width:auto;flex:none}.mail-hold a{color:inherit;text-decoration:underline}
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#15121c;color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:3000;transition:all .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .toast.in{transform:translate(-50%,0);opacity:1}
   .ht .mbtn{font-size:11.5px;padding:4px 9px;border-radius:8px;white-space:nowrap}
@@ -566,9 +567,9 @@ function metricsFor(p, [s, e]) {
   return {
     done: done.length, doneList: done, bugsDone: done.filter((i) => i.type === "Bug").length,
     lead: lead.length ? lead.reduce((a, b) => a + b, 0) / lead.length : null,
-    wip: open.filter((i) => i.cat === "indeterminate").length, todo: open.filter((i) => i.cat === "new").length,
+    wip: open.filter((i) => isWork(i)).length, todo: open.filter((i) => i.cat === "new").length,
     overdue: open.filter((i) => i.due && Date.parse(i.due + "T23:59:59+04:00") < now).length,
-    stuck: open.filter((i) => i.cat === "indeterminate" && i.catChanged && now - Date.parse(i.catChanged) > 7 * DAY).length,
+    stuck: open.filter((i) => isWork(i) && now - stTouched(i) > 7 * DAY).length,
     openList: open, hours: wl.reduce((t, w) => t + w.secs, 0) / 3600,
     commits: commits.length, commitList: commits, prs: prOpen.length, merged: prMerged.length, reviews: reviews.length, reviewH: rt.length ? rt.reduce((a, b) => a + b, 0) / rt.length : null,
     clockH: onClock / 3600e3, days: shifts.length, perDay: shifts.length ? onClock / 3600e3 / shifts.length : null, breakH: shifts.reduce((t, x) => t + x.breakMs, 0) / 3600e3
@@ -670,7 +671,7 @@ function leaderboard(key) {
   return rows.length ? `<table><tbody>${rows.map((r) => `<tr><td><div class="who" data-person="${r.p.i}">${av(r.p)}<b>${esc(r.p.name)}</b></div></td><td class="num" style="width:55%"><span class="mini" style="width:70%"><i style="width:${r.m[key] / max * 100}%"></i></span>${r.m[key]}</td></tr>`).join("")}</tbody></table>` : '<div class="muted small">No tickets done in this period.</div>';
 }
 function sprintCards() {
-  const sp = {}; for (const i of issuesF()) if (i.sprint?.state === "active") { const s = sp[i.sprint.id] ||= { ...i.sprint, project: i.project, n: 0, done: 0, wip: 0 }; s.n++; if (i.cat === "done") s.done++; else if (i.cat === "indeterminate") s.wip++; }
+  const sp = {}; for (const i of issuesF()) if (i.sprint?.state === "active") { const s = sp[i.sprint.id] ||= { ...i.sprint, project: i.project, n: 0, done: 0, wip: 0 }; s.n++; if (i.cat === "done") s.done++; else if (isWork(i)) s.wip++; }
   const list = Object.values(sp); if (!list.length) return "";
   return `<h2 class="sec">Active sprints</h2>${list.map((s) => { const left = s.end ? Math.ceil((Date.parse(s.end) - Date.now()) / DAY) : null; const tp = s.end && s.start ? Math.min(100, Math.max(0, (Date.now() - Date.parse(s.start)) / (Date.parse(s.end) - Date.parse(s.start)) * 100)) : null;
     return `<div class="card sprint"><div class="top"><b>${esc(s.name)} <span class="muted small">${esc(s.project)}</span></b><span class="pill ${left != null && left < 0 ? "r" : "p"}">${left == null ? "" : left < 0 ? `ended ${-left} day${left === -1 ? "" : "s"} ago, still open` : left + " days left"}</span></div>
@@ -733,7 +734,7 @@ function projectsView() {
   const by = {}; for (const i of iss) (by[i.project] ||= { key: i.project, name: i.projectName, all: [] }).all.push(i);
   const rows = Object.values(by).map((p) => { const open = p.all.filter((i) => i.cat !== "done"); const done = p.all.filter((i) => { const t = doneAt(i); return t && t >= s && t < e; });
     const created = p.all.filter((i) => { const t = Date.parse(i.created); return t >= s && t < e; });
-    return { ...p, open: open.length, wip: open.filter((i) => i.cat === "indeterminate").length, un: open.filter((i) => !i.a).length, done: done.length, created: created.length,
+    return { ...p, open: open.length, wip: open.filter((i) => isWork(i)).length, un: open.filter((i) => !i.a).length, done: done.length, created: created.length,
       bugsOpen: open.filter((i) => i.type === "Bug").length, bugsNew: created.filter((i) => i.type === "Bug").length, bugsDone: done.filter((i) => i.type === "Bug").length,
       overdue: open.filter((i) => i.due && Date.parse(i.due) < Date.now()).length, people: new Set(done.map((i) => i.a).filter(Boolean)).size }; }).filter((p) => p.open || p.done).sort((a, b) => b.done - a.done);
   return `<div class="tablewrap"><table><thead><tr><th>Project</th><th>Done</th><th>Created</th><th>Open</th><th>In progress</th><th>Unassigned</th><th>Overdue</th><th>Bugs: new / fixed / open</th><th>People delivering</th></tr></thead>
@@ -745,7 +746,7 @@ function projectsView() {
 }
 function oldestWip() {
   const j = S.data.jira?.site || "";
-  const rows = issuesF().filter((i) => i.cat === "indeterminate" && i.catChanged).sort((a, b) => Date.parse(a.catChanged) - Date.parse(b.catChanged)).slice(0, 15);
+  const rows = issuesF().filter((i) => isWork(i) && i.catChanged).sort((a, b) => Date.parse(a.catChanged) - Date.parse(b.catChanged)).slice(0, 15);
   return rows.length ? `<div class="tablewrap"><table><thead><tr><th>Ticket</th><th>Summary</th><th>Owner</th><th>Status</th><th>In this state for</th></tr></thead><tbody>${rows.map((i) => { const p = i.a && personOf.jira(i.a); const dd = Math.floor((Date.now() - Date.parse(i.catChanged)) / DAY);
     return `<tr><td><a href="${esc(j)}/browse/${esc(i.key)}" target="_blank" rel="noopener">${esc(i.key)}</a></td><td class="wrap">${esc(i.summary)}</td><td>${p ? `<div class="who" data-person="${p.i}">${av(p)}${esc(p.name)}</div>` : i.an ? esc(i.an) : '<span class="pill n">Unassigned</span>'}</td><td>${esc(i.status)}</td><td class="num"><span class="pill ${dd > 14 ? "r" : dd > 7 ? "a" : "n"}">${dd} days</span></td></tr>`; }).join("")}</tbody></table></div>` : '<div class="muted small">Nothing in progress.</div>';
 }
@@ -777,7 +778,7 @@ function openPerson(i) {
         <div class="card"><div class="n">${o ? fmt0(o.meetings) : "—"}</div><div class="l">Meetings</div></div><div class="card"><div class="n">${o ? fmt0(o.chats) : "—"}</div><div class="l">Teams chats</div></div>
       </div>
       <div class="card panel" style="margin-bottom:14px"><h3>Day by day</h3><div class="chartbox" style="height:220px"><canvas id="chP"></canvas></div></div>
-      <div class="card panel" style="margin-bottom:14px"><h3>Open tickets <span class="muted small">${m.openList.length}</span></h3>${m.openList.length ? `<table><tbody>${m.openList.sort((a, b) => (a.cat === "indeterminate" ? 0 : 1) - (b.cat === "indeterminate" ? 0 : 1)).slice(0, 20).map((x) => `<tr><td><a href="${esc(j)}/browse/${esc(x.key)}" target="_blank" rel="noopener">${esc(x.key)}</a></td><td class="wrap small">${esc(x.summary)}</td><td><span class="pill ${x.cat === "indeterminate" ? "a" : "n"}">${esc(x.status)}</span></td></tr>`).join("")}</tbody></table>` : '<div class="muted small">None.</div>'}</div>
+      <div class="card panel" style="margin-bottom:14px"><h3>Open tickets <span class="muted small">${m.openList.length}</span></h3>${m.openList.length ? `<table><tbody>${m.openList.sort((a, b) => (isWork(a) ? 0 : 1) - (isWork(b) ? 0 : 1)).slice(0, 20).map((x) => `<tr><td><a href="${esc(j)}/browse/${esc(x.key)}" target="_blank" rel="noopener">${esc(x.key)}</a></td><td class="wrap small">${esc(x.summary)}</td><td><span class="pill ${isWork(x) ? "a" : "n"}">${esc(x.status)}</span></td></tr>`).join("")}</tbody></table>` : '<div class="muted small">None.</div>'}</div>
       <div class="card panel"><h3>Done in this period</h3>${m.doneList.length ? `<table><tbody>${m.doneList.sort((a, b) => doneAt(b) - doneAt(a)).slice(0, 20).map((x) => `<tr><td><a href="${esc(j)}/browse/${esc(x.key)}" target="_blank" rel="noopener">${esc(x.key)}</a></td><td class="wrap small">${esc(x.summary)}</td><td class="num small">${new Date(doneAt(x)).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</td></tr>`).join("")}</tbody></table>` : '<div class="muted small">Nothing finished in this period.</div>'}</div>
       <p class="small muted">Identities: Jira ${p.jira.size ? "✓" : "—"} · GitHub ${p.gh.size ? [...p.gh].join(", ") : "—"} · Microsoft ${p.ms ? "✓" : "—"}</p>
     </div></aside>`;
@@ -797,7 +798,7 @@ function settingsView() {
   const ju = {}; for (const i of d.jira?.issues || []) if (i.a) ju[i.a] = i.an; for (const w of d.jira?.worklogs || []) if (w.a) ju[w.a] = w.an;
   const gh = [...new Set((d.github?.commits || []).map(ghKey).concat((d.github?.prs || []).map((x) => (x.login || "").toLowerCase())).filter(Boolean))].sort();
   const ms = d.people || [], excl = new Set(S.map.exclude || []);
-  return `${typeof accessEditor === "function" ? accessEditor() : ""}${deptEditor()}
+  return `${typeof accessEditor === "function" ? accessEditor() : ""}${deptEditor()}${typeof statusEditor === "function" ? statusEditor() : ""}
     <h2 class="sec" style="margin-top:34px">People and accounts</h2>
     <div class="info">Match each person's Jira and GitHub accounts to their Microsoft account. The dashboard guesses from names; anything you set here overrides the guess. Only managers can see or change this.</div>
     <div class="tablewrap"><table id="mapT"><thead><tr><th>Microsoft account</th><th>Department</th><th>Jira account(s)</th><th>GitHub login(s)</th><th>Show</th></tr></thead><tbody>${ms.map((u) => { const p = P.find((x) => x.key === u.email);
@@ -1008,15 +1009,29 @@ function priorityItems() {
   const restOverdue = overdue.length - Math.min(hi.length, 5);
   if (restOverdue > 0) add({ id: "overdue-rest", p: 2, cat: "Delivery", ic: "⏰", title: `Re-plan ${restOverdue} overdue ticket${restOverdue > 1 ? "s" : ""}`, why: "Past their due date. Stale due dates make it impossible to see what's really late.", steps: ["Open the list", "For each: set a new date, or remove the due date if it doesn't matter"], link: jql("duedate < now() AND statusCategory != Done ORDER BY duedate ASC"), linkText: "Open overdue list", recurring: true });
 
-  const wip = P.map((p) => ({ p, n: open.filter((i) => i.cat === "indeterminate" && i.a && p.jira.has(i.a)).length, lim: wipLimit(p) })).filter((x) => x.n >= Math.max(10, x.lim * 3)).sort((a, b) => b.n - a.n);
-  /* paused 2027-01-01: Jira status category lumps Testing/Review/Re-work into "in progress"; re-enable after the status fix */
-  if (false) for (const x of wip.slice(0, 3)) add({ id: "wip-" + x.p.key, p: x.n >= Math.max(50, x.lim * 10) ? 1 : 2, leadEmail: deptLead(x.p)?.email, cat: "Delivery", ic: "≡", title: `Ask ${x.p.name} to clean up ${x.n} in-progress tickets`, why: "Nobody works on that many at once. Tickets left in progress hide what's actually being done and wreck the speed numbers.", who: [x.p.name], steps: ["Agree on the 3–5 tickets really in progress", "Move the rest back to To Do, or close them"], link: jql(`assignee = "${x.p.jira.values().next().value}" AND statusCategory = "In Progress" ORDER BY updated ASC`), linkText: "Open their in-progress list", recurring: true });
+  /* active work only (status classes, see status.js); every count matches the JQL behind its link */
+  const WK = stIn("work"), WT = stIn("wait"), win = jqlWindow();
+  const unk = stUnknown();
+  if (unk.length) add({ id: "status-unknown-" + unk.map((x) => x.name).join("|"), p: 2, cat: "System", ic: "?", title: `Tell Pulse how ${unk.length} Jira status${unk.length > 1 ? "es" : ""} should count`, why: `${unk.slice(0, 5).map((x) => `“${x.name}” (${x.open} open)`).join(", ")}${unk.length > 5 ? "…" : ""}. Until you choose, they are not counted as anyone's work.`, steps: ["Open Team → Settings → How Jira statuses count", "Pick a class for each and save"], link: "#settings", linkText: "Open status settings", recurring: true });
+  const wip = P.map((p) => { const mine = open.filter((i) => isWork(i) && i.a && p.jira.has(i.a)), waitN = open.filter((i) => isWait(i) && i.a && p.jira.has(i.a));
+    return { p, n: mine.length, mine, waitN, quiet: mine.filter((i) => now - stTouched(i) > 14 * DAY).length, lim: wipLimit(p) }; }).filter((x) => x.n >= Math.max(10, x.lim * 3)).sort((a, b) => b.n - a.n);
+  for (const x of wip.slice(0, 3)) { const acc = [...x.p.jira].map((a) => `"${a}"`).join(", ");
+    add({ id: "wip-" + x.p.key, p: x.n >= Math.max(50, x.lim * 10) ? 1 : 2, leadEmail: deptLead(x.p)?.email, cat: "Delivery", ic: "≡",
+      title: `Ask ${x.p.name} to review ${x.n} tickets they're marked as working on`,
+      why: `${stBreakdown(x.mine)}${x.quiet ? `; ${x.quiet} of them not touched in over 2 weeks` : ""}. Nobody actively works on that many at once.${x.waitN.length ? ` Not counted here: ${stBreakdown(x.waitN)} (waiting on someone else).` : ""}`,
+      who: [x.p.name], steps: ["Agree on the 3–5 tickets really being worked on", "Move the rest back to To Do, or close them"],
+      link: jql(`assignee in (${acc}) AND ${jqlStatusIn([...new Set(x.mine.map((i) => i.status))])} AND ${win} ORDER BY updated ASC`), linkText: "Open exactly these tickets", recurring: true,
+      hold: x.n > 40 ? `${x.n} is unusually high for one person.` : null }); }
+  /* the queue waiting on testers/reviewers, by status */
+  const waitQ = open.filter(isWait);
+  if (waitQ.length >= 20) { const oldest = Math.max(...waitQ.map((i) => (now - stTouched(i)) / DAY));
+    add({ id: "waitq", p: waitQ.length >= 100 ? 1 : 2, cat: "Delivery", ic: "⧗", route: "cto", title: `Clear the queue: ${waitQ.length} tickets waiting on testing or review`, why: `${stBreakdown(waitQ)}. The oldest has waited about ${Math.round(oldest)} days. Finished work that nobody tests or reviews doesn't reach users.`, steps: ["Agree who tests and who reviews, and how much time they get for it", "Clear the oldest first", "Set a limit: nothing waits more than 3 days"], link: jql(`${jqlStatusIn([...new Set(waitQ.map((i) => i.status))])} AND ${win} ORDER BY updated ASC`), linkText: "Open the waiting queue", recurring: true }); }
 
   const un = open.filter((i) => !i.a).length;
   if (open.length && un / open.length > 0.2) add({ id: "unassigned", p: 2, cat: "Delivery", ic: "⚑", title: `Assign owners to ${un} unowned tickets`, why: `${Math.round(un / open.length * 100)}% of open tickets have nobody responsible. Unowned work doesn't get done.`, steps: ["Start with High priority and bugs", "Assign or close in the next planning session"], link: jql("assignee is EMPTY AND statusCategory != Done ORDER BY priority DESC, created ASC"), linkText: "Open unassigned list", recurring: true });
 
-  const stuck = open.filter((i) => i.cat === "indeterminate" && i.catChanged && now - Date.parse(i.catChanged) > 14 * DAY).length;
-  if (false && stuck >= 10) add({ id: "stuck", p: 2, cat: "Delivery", ic: "⏸", title: `Clear ${stuck} tickets stuck in progress for 2+ weeks`, why: "No status change in over 14 days: either blocked, forgotten, or already done.", steps: ["Raise them in stand-up", "Close, move back, or note the blocker"], link: jql("statusCategory = \"In Progress\" AND status changed BEFORE -14d ORDER BY updated ASC"), linkText: "Open stuck list", recurring: true });
+  const stuckL = open.filter((i) => isWork(i) && now - stTouched(i) > 14 * DAY), stuck = stuckL.length;
+  if (stuck >= 10) add({ id: "stuck", p: 2, cat: "Delivery", ic: "⏸", title: `Clear ${stuck} tickets marked as being worked on but untouched for 2+ weeks`, why: `${stBreakdown(stuckL)}. No change in over 14 days: either blocked, forgotten, or already done.`, steps: ["Raise them in stand-up", "Close, move back, or note the blocker"], link: jql(`${jqlStatusIn([...new Set(stuckL.map((i) => i.status))])} AND updated <= -14d AND ${jqlWindow()} ORDER BY updated ASC`), linkText: "Open exactly these tickets", recurring: true });
 
   /* --- time logging & check-ins --- */
   const [s14, e14] = [now - 14 * DAY, now];
@@ -1122,9 +1137,9 @@ const IM = {
   logging([s, e]) { const h = (S.data.jira?.worklogs || []).filter((w) => Date.parse(w.started) >= s && Date.parse(w.started) < e).reduce((t, w) => t + w.secs, 0) / 3600; const c = (S.data.shifts || []).filter((x) => { const t = Date.parse(x.day + "T12:00:00+04:00"); return t >= s && t < e; }).reduce((t, x) => t + x.workedMs, 0) / 3600e3; return c > 20 ? Math.round(h / c * 100) : null; },
   breaks([s, e]) { const d = (S.data.shifts || []).filter((x) => { const t = Date.parse(x.day + "T12:00:00+04:00"); return t >= s && t < e; }); return d.length >= 10 ? Math.round(d.filter((x) => x.breakMs > 60 * 60e3).length / d.length * 100) : null; },
   // snapshot metrics (current state only; history comes from saved snapshots)
-  wip() { const open = (S.data.jira?.issues || []).filter((i) => i.cat === "indeterminate" && i.a && (S.subtasks || !i.sub)); const by = {}; open.forEach((i) => by[i.a] = (by[i.a] || 0) + 1); const v = Object.values(by); return v.length ? r1(median(v)) : null; },
+  wip() { const open = (S.data.jira?.issues || []).filter((i) => isWork(i) && i.a && (S.subtasks || !i.sub)); const by = {}; open.forEach((i) => by[i.a] = (by[i.a] || 0) + 1); const v = Object.values(by); return v.length ? r1(median(v)) : null; },
   unassigned() { const o = (S.data.jira?.issues || []).filter((i) => i.cat !== "done" && (S.subtasks || !i.sub)); return o.length ? Math.round(o.filter((i) => !i.a).length / o.length * 100) : null; },
-  stale() { return (S.data.jira?.issues || []).filter((i) => i.cat === "indeterminate" && (S.subtasks || !i.sub) && i.catChanged && Date.now() - Date.parse(i.catChanged) > 14 * DAY).length; },
+  stale() { return (S.data.jira?.issues || []).filter((i) => isWork(i) && (S.subtasks || !i.sub) && Date.now() - stTouched(i) > 14 * DAY).length; },
   overdue() { return (S.data.jira?.issues || []).filter((i) => i.cat !== "done" && (S.subtasks || !i.sub) && i.due && Date.parse(i.due + "T23:59:59+04:00") < Date.now()).length; }
 };
 
@@ -1149,9 +1164,9 @@ const AREAS = [
       { k: "blockers", t: "Track blockers visibly", d: "Add a Blocked status or flag and review blocked tickets daily; unblock before anything else." },
       { k: "focus", t: "Protect 2 focus hours a day", d: "No meetings 10:00–12:00 IST for developers." }] },
   { id: "wip", name: "Work in progress per person", unit: " tickets", dir: -1, target: 4, kind: "snap", group: "Flow",
-    what: "Median number of in-progress tickets per person right now.",
+    what: "Median number of tickets each person is actively working on (statuses classed as Working on it).",
     why: "People juggling many tickets finish each one slower, and the board stops showing what's really happening.",
-    play: () => { const t = topBy((p) => openOf(p).filter((i) => i.cat === "indeterminate").length); return [
+    play: () => { const t = topBy((p) => openOf(p).filter((i) => isWork(i)).length); return [
       { k: "cleanup", t: `Board clean-up with ${who(t)}`, d: "15 minutes each: keep the 3–5 tickets really in progress, move the rest back to To Do or close them." },
       { k: "limit", t: "Agree a WIP limit of 3", d: "Write it into the team's working agreement and point at it in stand-up." },
       { k: "auto", t: "Return tickets idle 7+ days to To Do", d: "Anything in progress with no update for a week goes back to To Do in the Monday triage." }]; } },
@@ -1397,7 +1412,7 @@ Could you take this on and reply ${dueText(src.p)} with what you've done or a pl
 ${workLinkLine(src.link)}
 Thanks,
 ${me}`;
-  return { to: [c.email], cc: [], subject: subj, body, itemId: src.id || null, contactKey: c.k };
+  return { to: [c.email], cc: [], subject: subj, body, itemId: src.id || null, contactKey: c.k, hold: src.hold || null, link: src.link || null };
 }
 
 function openCompose(d) {
@@ -1413,6 +1428,7 @@ function openCompose(d) {
     <label>Cc<input name="cc" value="${esc(d.cc.join(", "))}" list="mail-ppl" placeholder="optional"></label>
     <datalist id="mail-ppl">${people.map((u) => `<option value="${esc(u.email)}">${esc(u.name)}</option>`).join("")}</datalist>
     <label>Subject<input name="subject" value="${esc(d.subject)}" required></label>
+    ${d.hold ? `<label class="mail-hold"><input type="checkbox" name="verified" required> <span><b>Check before sending.</b> ${esc(d.hold)} Open <a href="${esc(d.link || "#")}" target="_blank" rel="noopener">the list in Jira</a> and tick this once the numbers look right.</span></label>` : ""}
     ${d.itemId && !d.taskId && typeof fuTimelineBox === "function" ? fuTimelineBox(d) : ""}
     <label>Message<textarea name="body" rows="13" required>${esc(d.body)}</textarea></label>
     <div class="mail-err" hidden></div>
@@ -1437,6 +1453,7 @@ function openCompose(d) {
     if (firsts.length) f.body.value = f.body.value.replace(/^Hi [^,\n]+,/, `Hi ${firsts.join(" and ")},`);
   });
   el.querySelector("[data-mo]").onclick = () => {
+    if (f.verified && !f.verified.checked) { err.hidden = false; err.textContent = "Tick “Check before sending” first."; return; }
     const q = new URLSearchParams({ subject: f.subject.value, body: f.body.value }); if (f.cc.value.trim()) q.set("cc", list(f.cc.value).join(","));
     location.href = `mailto:${list(f.to.value).join(",")}?${q.toString().replace(/\+/g, "%20")}`;
     if (f.track.checked) { const tl = typeof fuTimelineRead === "function" ? fuTimelineRead(el) : null; if (d.itemId && typeof fuCreate === "function") fuCreate(d, tl, list(f.to.value)); trackSent(d.itemId, list(f.to.value), "outlook"); }
@@ -1967,7 +1984,7 @@ function fuNum(title) {
   return m ? +m[1].replace(/,/g, "") : null;
 }
 function fuDefaultTarget(it) {
-  if (/^wip-/.test(it.id)) { const p = P.find((x) => (it.who || []).includes(x.name)); const n = p ? wipLimit(p) : 5; return { text: `${n} or fewer in progress`, num: n }; }
+  if (/^wip-/.test(it.id)) { const p = P.find((x) => (it.who || []).includes(x.name)); const n = p ? wipLimit(p) : 5; return { text: `${n} or fewer being worked on`, num: n }; }
   if (/^prs/.test(it.id)) return { text: "All reviewed", num: 0 };
   if (/^pr/.test(it.id)) return { text: "Reviewed (2 days or less waiting)", num: 2 };
   return { text: "No longer flagged", num: 0 };
@@ -1991,7 +2008,7 @@ function fuMigrate() {
 function fuItems() { if (!FU.ic || Date.now() - FU.icT > 1500) { FU.ic = priorityItems(); FU.icT = Date.now(); } return FU.ic; }
 function fuState(t, base) {
   const it = (base || fuItems()).find((i) => i.id === t.itemId);
-  const paused = /^(wip-|stuck$)/.test(t.itemId || ""); /* WIP counts paused until the Jira status fix */
+  const paused = /^(wip-|stuck$)/.test(t.itemId || "") && Date.parse(t.at) < Date.parse("2027-01-01T14:00:00Z"); /* made from the old, wrong count: not comparable */
   const now = it ? fuNum(it.title) : (t.itemId && !paused ? t.targetNum : null);
   const gone = t.itemId && !it && !paused;
   let pct = null;
@@ -2325,6 +2342,66 @@ function bindAccess() {
   };
 }
 document.addEventListener("pulse-access", () => { if (typeof S !== "undefined" && S.data) { try { render(); } catch {} } });
+
+/* ===== Jira status classification =====
+   Jira's "status category" lumps Testing, Review, Re-work and custom columns into "In Progress".
+   Pulse classifies every status itself; an admin confirms or changes it in Team → Settings (saved in people-map.json). */
+const ST_CLASSES = [["work", "Working on it"], ["wait", "Waiting on someone else"], ["todo", "Not started"], ["other", "Not work (a label or column)"], ["done", "Done"]];
+const ST_CLASS_LABEL = Object.fromEntries(ST_CLASSES);
+function stDefault(name, cat) {
+  if (cat === "done") return "done";
+  if (cat === "new") return "todo";
+  const n = (name || "").trim().toLowerCase();
+  if (/^(in progress|re-?work|doing|in development|development|wip|in dev)$/.test(n)) return "work";
+  if (/test|qa\b|review|uat|verif|approv|staging/.test(n)) return "wait";
+  return null; // not sure: an admin has to confirm it
+}
+const stClassOf = (name, cat) => S.map?.statusClass?.[name] || stDefault(name, cat) || "unknown";
+const isWork = (i) => stClassOf(i.status, i.cat) === "work";
+const isWait = (i) => stClassOf(i.status, i.cat) === "wait";
+function stAll() {
+  const m = {};
+  for (const i of S.data.jira?.issues || []) { const s = (m[i.status] ||= { name: i.status, cat: i.cat, n: 0, open: 0 }); s.n++; if (i.cat !== "done") s.open++; }
+  return Object.values(m).sort((a, b) => b.open - a.open || a.name.localeCompare(b.name));
+}
+const stUnknown = () => stAll().filter((s) => s.cat !== "done" && stClassOf(s.name, s.cat) === "unknown");
+const stIn = (cls) => stAll().filter((s) => stClassOf(s.name, s.cat) === cls).map((s) => s.name);
+const jqlStatusIn = (names) => names.length ? `status in (${names.map((n) => `"${String(n).replace(/"/g, '\\"')}"`).join(", ")})` : `status = "__none__"`;
+/* same window the collector reads, so the link shows exactly what Pulse counted */
+const jqlWindow = () => `updated >= -${S.data.jira?.days || 90}d${S.subtasks ? "" : " AND issuetype not in subTaskIssueTypes()"}`;
+function stBreakdown(list) {
+  const m = {}; for (const i of list) m[i.status] = (m[i.status] || 0) + 1;
+  return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${v} ${k}`).join(", ");
+}
+const stTouched = (i) => Date.parse(i.upd || i.catChanged || i.created || 0);
+
+function statusEditor() {
+  const all = stAll().filter((s) => s.cat !== "done"), unk = stUnknown();
+  if (!all.length) return "";
+  const ed = S.stEdit || {};
+  return `<h2 class="sec" style="margin-top:34px">How Jira statuses count</h2>
+    <div class="info">Jira calls everything between To Do and Done “in progress”, including Testing and Review. Pulse only counts <b>Working on it</b> as someone's active work. ${unk.length ? `<b class="bad">${unk.length} status${unk.length > 1 ? "es need" : " needs"} you to choose.</b> Until then ${unk.length > 1 ? "they aren't" : "it isn't"} counted as work.` : "Every status has a class."}</div>
+    <div class="tablewrap"><table id="stT"><thead><tr><th>Jira status</th><th>Open tickets</th><th>Counts as</th></tr></thead><tbody>
+    ${all.map((s) => { const cur = ed[s.name] || S.map?.statusClass?.[s.name] || stDefault(s.name, s.cat) || ""; const guess = !S.map?.statusClass?.[s.name];
+      return `<tr data-st="${esc(s.name)}"><td><b>${esc(s.name)}</b>${!cur ? ` <span class="pill r">Choose</span>` : guess ? ` <span class="small muted">suggested</span>` : ""}</td><td class="num">${s.open}</td>
+      <td><select class="inp" data-stc>${cur ? "" : `<option value="" selected>Choose…</option>`}${ST_CLASSES.map(([k, l]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${l}</option>`).join("")}</select></td></tr>`; }).join("")}
+    </tbody></table></div>
+    <button class="primary" id="saveSt">Save status settings</button> <span id="stMsg" class="small"></span>`;
+}
+document.addEventListener("change", (e) => {
+  const sel = e.target.closest?.("[data-stc]"); if (!sel) return;
+  S.stEdit = S.stEdit || {}; S.stEdit[sel.closest("tr").dataset.st] = sel.value;
+});
+document.addEventListener("click", async (e) => {
+  if (!e.target.closest?.("#saveSt")) return;
+  const msg = document.getElementById("stMsg");
+  const next = { ...(S.map.statusClass || {}) };
+  document.querySelectorAll("#stT tr[data-st]").forEach((tr) => { const v = tr.querySelector("[data-stc]").value; if (v) next[tr.dataset.st] = v; });
+  S.map.statusClass = next; S.stEdit = null;
+  if (msg) msg.textContent = "Saving…";
+  try { await saveMapNow(); const m2 = document.getElementById("stMsg"); if (m2) m2.textContent = "Saved."; }
+  catch (err) { const m2 = document.getElementById("stMsg"); if (m2) m2.textContent = "Couldn't save: " + err.message; }
+});
 
 /* ===== START ===== */
 let started = false;
