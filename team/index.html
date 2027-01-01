@@ -197,7 +197,8 @@ td.wrap{white-space:normal;max-width:380px}
   .mail .chk{flex-direction:row;align-items:center;gap:7px;font-weight:500;font-size:12.5px;color:#4c4558}
   .mail-err{background:#ffe9e7;color:#c22d25;border-radius:10px;padding:9px 12px;font-size:13px}
 .fu-fix{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 18px;padding:12px 16px;border-radius:12px;background:#fff6e6;border:1px solid #f3d7a4;color:#6b4a00;font-size:13.5px}.fu-fix-b{display:flex;gap:8px;flex-wrap:wrap}.fu-ev.ev-correction time{color:#b45309}
-.mail .mail-hold{display:flex;flex-direction:row;gap:10px;align-items:flex-start;margin:4px 0 8px;padding:10px 12px;border-radius:10px;background:#fff6e6;border:1px solid #f3d7a4;font-size:13px;color:#6b4a00}.mail .mail-hold input{margin-top:3px;width:auto;flex:none}.mail-hold a{color:inherit;text-decoration:underline}
+.mail .mail-thread{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-left:3px solid var(--p);background:color-mix(in srgb,var(--p) 7%,transparent);border-radius:6px;margin:8px 0 2px;font-size:13px} .mail .mail-thread span{color:var(--muted)} .mail .mail-asnew{margin-top:6px} .mail input[readonly]{opacity:.75}
+  .mail .mail-hold{display:flex;flex-direction:row;gap:10px;align-items:flex-start;margin:4px 0 8px;padding:10px 12px;border-radius:10px;background:#fff6e6;border:1px solid #f3d7a4;font-size:13px;color:#6b4a00}.mail .mail-hold input{margin-top:3px;width:auto;flex:none}.mail-hold a{color:inherit;text-decoration:underline}
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#15121c;color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:3000;transition:all .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .toast.in{transform:translate(-50%,0);opacity:1}
   .ht .mbtn{font-size:11.5px;padding:4px 9px;border-radius:8px;white-space:nowrap}
@@ -1396,7 +1397,46 @@ const CONTACTS = [
 ];
 const ROUTE = { Code: "cto", Security: "cto", System: "cto", Setup: "cto", Delivery: "pm", Deadline: "pm", People: "hr", Academy: "hr", Speed: "pm", Flow: "pm", Planning: "pm", Quality: "cto", Visibility: "pm", Attendance: "hr" };
 const contact = (k) => CONTACTS.find((c) => c.k === k);
-const MAILSCOPE = ["Mail.Send"];
+const MAILSCOPE = ["Mail.Send", "Mail.ReadWrite"];
+/* ===== email threads: a follow-up, reminder or correction is sent as Reply all to the email that started it ===== */
+async function mailToken() { const account = pca.getActiveAccount(); try { return (await pca.acquireTokenSilent({ scopes: MAILSCOPE, account })).accessToken; } catch (x) { return (await pca.acquireTokenPopup({ scopes: MAILSCOPE, account })).accessToken; } }
+async function mg(tk, path, opt = {}) {
+  const r = await fetch(GRAPH + path, { ...opt, headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" } });
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.error?.message || r.statusText), { status: r.status }); }
+  return r.status === 202 || r.status === 204 ? null : r.json().catch(() => null);
+}
+const MSEL = "id,subject,sentDateTime,conversationId,internetMessageId,toRecipients,webLink";
+const mRcp = (l) => l.map((a) => ({ emailAddress: { address: a } }));
+const mNorm = (s) => String(s || "").toLowerCase().replace(/^(re|fw|fwd):\s*/g, "").replace(/\[[^\]]*\]\s*/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+/* Finds the email a task started with in your own mailbox. Reads only subject, recipients and time, never the message text. */
+async function findThread(tk, t) {
+  const m = t.mail || {};
+  if (m.imid) { const r = await mg(tk, `/me/messages?$filter=internetMessageId eq '${encodeURIComponent(m.imid.replace(/'/g, "''"))}'&$select=${MSEL}&$top=1`); if (r?.value?.[0]) return r.value[0]; }
+  const at = Date.parse(m.at || t.at); if (!at) return null;
+  const from = new Date(at - 20 * 60e3).toISOString().replace(/\.\d+Z$/, "Z"), to = new Date(at + 20 * 60e3).toISOString().replace(/\.\d+Z$/, "Z");
+  const r = await mg(tk, `/me/mailFolders/sentitems/messages?$filter=sentDateTime ge ${from} and sentDateTime le ${to}&$select=${MSEL}&$top=50`);
+  const want = (t.to || []).filter((x) => x.includes("@")).map((x) => x.toLowerCase()), title = mNorm(t.title).slice(0, 40);
+  const rcpOk = (x) => !want.length || want.every((w) => (x.toRecipients || []).some((y) => (y.emailAddress?.address || "").toLowerCase() === w));
+  const near = (x) => Math.abs(Date.parse(x.sentDateTime) - at);
+  const pool = (r?.value || []).filter(rcpOk).sort((a, b) => near(a) - near(b));
+  const bySubj = pool.filter((x) => title && mNorm(x.subject).includes(title));
+  if (bySubj.length) return bySubj[0];
+  return want.length && pool.length === 1 ? pool[0] : null;
+}
+/* Sends from your own mailbox. With a thread, it is Reply all on that email, so the earlier messages stay underneath. */
+async function sendMailMsg(tk, { to, cc, subject, html }, thread) {
+  let d;
+  if (thread) {
+    d = await mg(tk, `/me/messages/${encodeURIComponent(thread.id)}/createReplyAll`, { method: "POST", body: "{}" });
+    const q = d?.body?.content || "", content = /<body[^>]*>/i.test(q) ? q.replace(/<body[^>]*>/i, (b) => b + html + "<br>") : html + "<br>" + q;
+    await mg(tk, `/me/messages/${encodeURIComponent(d.id)}`, { method: "PATCH", body: JSON.stringify({ body: { contentType: "HTML", content }, toRecipients: mRcp(to), ccRecipients: mRcp(cc) }) });
+  } else {
+    d = await mg(tk, "/me/messages", { method: "POST", body: JSON.stringify({ subject, body: { contentType: "HTML", content: html }, toRecipients: mRcp(to), ccRecipients: mRcp(cc) }) });
+  }
+  await mg(tk, `/me/messages/${encodeURIComponent(d.id)}/send`, { method: "POST" });
+  return { cid: d.conversationId || thread?.conversationId || null, imid: d.internetMessageId || null, subject: d.subject || subject, at: new Date().toISOString() };
+}
+const threadTaskOf = (d) => typeof fuTasks === "function" ? fuTasks().find((t) => t.id === (d.taskId || (d.corrects?.length === 1 ? d.corrects[0] : null))) || null : null;
 /* Emails only ever link to where the work lives (Jira or GitHub), never to Pulse itself */
 const workLink = (l) => { if (!l || !/^https:\/\//.test(l)) return null; try { const h = new URL(l).hostname, js = S.data.jira?.site ? new URL(S.data.jira.site).hostname : ""; return h === "github.com" || h.endsWith(".atlassian.net") || (js && h === js) ? l : null; } catch { return null; } };
 const workLinkLine = (l) => { const w = workLink(l); return w ? `\n${/github\.com/.test(w) ? "On GitHub" : "In Jira"}: ${w}\n` : ""; };
@@ -1429,6 +1469,7 @@ ${me}`;
 function openCompose(d) {
   document.querySelector(".mail-bg")?.remove();
   const people = (S.data.people || []).filter((u) => u.email && u.email.endsWith("@avaibe.com")).sort((a, b) => a.name.localeCompare(b.name));
+  const tt = threadTaskOf(d);
   const el = document.createElement("div");
   el.className = "mail-bg";
   el.innerHTML = `
@@ -1438,7 +1479,8 @@ function openCompose(d) {
     <label>To<input name="to" value="${esc(d.to.join(", "))}" list="mail-ppl" required></label>
     <label>Cc<input name="cc" value="${esc(d.cc.join(", "))}" list="mail-ppl" placeholder="optional"></label>
     <datalist id="mail-ppl">${people.map((u) => `<option value="${esc(u.email)}">${esc(u.name)}</option>`).join("")}</datalist>
-    <label>Subject<input name="subject" value="${esc(d.subject)}" required></label>
+    ${tt ? `<div class="mail-thread"><b>↩ Reply all in the original email</b><span>Goes into the thread you sent ${esc(fuDay(tt.mail?.at || tt.at))}${tt.mail?.subject ? ` (“${esc(tt.mail.subject)}”)` : ""}, so everyone sees the history.</span></div>` : ""}
+    <label>Subject<input name="subject" value="${esc(tt ? (tt.mail?.subject ? "RE: " + tt.mail.subject.replace(/^RE:\s*/i, "") : "RE: the original email") : d.subject)}" ${tt ? "readonly title=\"Replies keep the original subject\"" : ""} required></label>
     ${d.hold ? `<label class="mail-hold"><input type="checkbox" name="verified" required> <span><b>Check before sending.</b> ${esc(d.hold)} Open <a href="${esc(d.link || "#")}" target="_blank" rel="noopener">the list in Jira</a> and tick this once the numbers look right.</span></label>` : ""}
     ${d.itemId && !d.taskId && typeof fuTimelineBox === "function" ? fuTimelineBox(d) : ""}
     <label>Message<textarea name="body" rows="13" required>${esc(d.body)}</textarea></label>
@@ -1463,8 +1505,17 @@ function openCompose(d) {
     const firsts = CONTACTS.filter((c) => list(f.to.value).includes(c.email)).map((c) => c.first);
     if (firsts.length) f.body.value = f.body.value.replace(/^Hi [^,\n]+,/, `Hi ${firsts.join(" and ")},`);
   });
-  el.querySelector("[data-mo]").onclick = () => {
+  el.querySelector("[data-mo]").onclick = async () => {
     if (f.verified && !f.verified.checked) { err.hidden = false; err.textContent = "Tick “Check before sending” first."; return; }
+    if (tt && !f.asnew?.checked) {
+      const w = window.open("about:blank", "_blank");
+      try { const orig = await findThread(await mailToken(), tt); if (!orig?.webLink) throw new Error("not found"); if (w) w.location = orig.webLink; else location.href = orig.webLink;
+        navigator.clipboard?.writeText(f.body.value).catch(() => {}); toast("Opened the original email in Outlook. Use Reply all there; your message is copied, just paste it."); }
+      catch (x) { w?.close(); err.hidden = false; err.textContent = "Couldn't find the original email in your mailbox, so Outlook can't reply in the thread. Use Send here, or tick “Send as a new email”."; showAsNew(); return; }
+      if (d.taskId) { const t = fuTasks().find((x) => x.id === d.taskId); if (t) { fuLog(t, { type: "reminder", text: `Asked ${list(f.to.value).map(fuName).join(", ")} for an update (Outlook, in the thread)` }); savePriState().catch(() => {}); } }
+      if (d.corrects && typeof fuCorrected === "function") fuCorrected(d.corrects, { to: list(f.to.value), subject: f.subject.value, body: f.body.value, via: "outlook" }).then(render).catch(() => {});
+      close(); return;
+    }
     const q = new URLSearchParams({ subject: f.subject.value, body: f.body.value }); if (f.cc.value.trim()) q.set("cc", list(f.cc.value).join(","));
     location.href = `mailto:${list(f.to.value).join(",")}?${q.toString().replace(/\+/g, "%20")}`;
     if (f.track.checked) { const tl = typeof fuTimelineRead === "function" ? fuTimelineRead(el) : null; if (d.itemId && typeof fuCreate === "function") fuCreate(d, tl, list(f.to.value)); trackSent(d.itemId, list(f.to.value), "outlook"); }
@@ -1472,6 +1523,7 @@ function openCompose(d) {
     if (d.corrects && typeof fuCorrected === "function") fuCorrected(d.corrects, { to: list(f.to.value), subject: f.subject.value, body: f.body.value, via: "outlook" }).then(render).catch(() => {});
     close();
   };
+  function showAsNew() { if (f.asnew) return; const l = document.createElement("label"); l.className = "chk mail-asnew"; l.innerHTML = '<input type="checkbox" name="asnew"> Send as a new email (it won\'t join the earlier thread)'; err.after(l); l.querySelector("input").onchange = (ev) => { f.subject.readOnly = !ev.target.checked; if (ev.target.checked && /^RE: the original/.test(f.subject.value)) f.subject.value = d.subject; }; }
   f.onsubmit = async (e) => {
     e.preventDefault();
     const to = list(f.to.value), cc = list(f.cc.value);
@@ -1479,22 +1531,24 @@ function openCompose(d) {
     if (!to.length || bad.length) { err.hidden = false; err.textContent = bad.length ? "Check these addresses: " + bad.join(", ") : "Add at least one recipient."; return; }
     const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending…"; err.hidden = true;
     try {
-      const account = pca.getActiveAccount(); let tk;
-      try { tk = (await pca.acquireTokenSilent({ scopes: MAILSCOPE, account })).accessToken; }
-      catch (x) { tk = (await pca.acquireTokenPopup({ scopes: MAILSCOPE, account })).accessToken; }
-      const html = esc(f.body.value).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace(/\n/g, "<br>");
-      const r = await fetch(GRAPH + "/me/sendMail", { method: "POST", headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" },
-        body: JSON.stringify({ message: { subject: f.subject.value, body: { contentType: "HTML", content: `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.5">${html}</div>` },
-          toRecipients: to.map((a) => ({ emailAddress: { address: a } })), ccRecipients: cc.map((a) => ({ emailAddress: { address: a } })) }, saveToSentItems: true }) });
-      if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.error?.message || r.statusText), { status: r.status }); }
-      if (f.track.checked) { const tl = typeof fuTimelineRead === "function" ? fuTimelineRead(el) : null; if (d.itemId && typeof fuCreate === "function") fuCreate(d, tl, to); await trackSent(d.itemId, to, "sent"); }
-      if (d.taskId) { const t = fuTasks().find((x) => x.id === d.taskId); if (t) { fuLog(t, { type: "reminder", text: `Asked ${to.map(fuName).join(", ")} for an update` }); render(); savePriState().catch(() => {}); } }
-      if (d.corrects && typeof fuCorrected === "function") { try { await fuCorrected(d.corrects, { to, subject: f.subject.value, body: f.body.value, via: "sent" }); render(); } catch (e2) { toast("Sent, but couldn't save the record: " + e2.message); } }
-      close(); toast(`✓ Sent to ${to.map((a) => CONTACTS.find((c) => c.email === a)?.first || a).join(", ")}. It's in your Sent Items.`);
+      const tk = await mailToken();
+      const html = `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.5">${esc(f.body.value).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace(/\n/g, "<br>")}</div>`;
+      let orig = null;
+      if (tt && !f.asnew?.checked) {
+        orig = await findThread(tk, tt);
+        if (!orig) { err.hidden = false; err.textContent = "Couldn't find the original email in your mailbox (it may have been deleted), so this can't go into the same thread. Nothing was sent."; showAsNew(); btn.disabled = false; btn.textContent = "Send"; return; }
+        if (!tt.mail?.imid) tt.mail = { cid: orig.conversationId, imid: orig.internetMessageId, subject: orig.subject, at: orig.sentDateTime };
+      }
+      const ref = await sendMailMsg(tk, { to, cc, subject: f.subject.value, html }, orig);
+      const inThread = orig ? ` (in the thread “${orig.subject}”)` : "";
+      if (f.track.checked) { const tl = typeof fuTimelineRead === "function" ? fuTimelineRead(el) : null; if (d.itemId && typeof fuCreate === "function") { const nt = fuCreate(d, tl, to); if (nt) nt.mail = ref; } await trackSent(d.itemId, to, "sent"); }
+      if (d.taskId) { const t = fuTasks().find((x) => x.id === d.taskId); if (t) { fuLog(t, { type: "reminder", text: `Asked ${to.map(fuName).join(", ")} for an update${inThread}`, data: { cid: ref.cid } }); render(); savePriState().catch(() => {}); } }
+      if (d.corrects && typeof fuCorrected === "function") { try { await fuCorrected(d.corrects, { to, subject: orig ? "RE: " + orig.subject.replace(/^RE:\s*/i, "") : f.subject.value, body: f.body.value, via: "sent", thread: !!orig }); render(); } catch (e2) { toast("Sent, but couldn't save the record: " + e2.message); } }
+      close(); toast(`✓ Sent to ${to.map((a) => CONTACTS.find((c) => c.email === a)?.first || a).join(", ")}${orig ? " as a reply in the original thread" : ""}. It's in your Sent Items.`);
     } catch (x) {
       err.hidden = false;
       err.innerHTML = /consent|AADSTS65001|interaction_required|invalid_grant/i.test(x.message) || x.status === 403
-        ? "Sending from the portal hasn't been allowed yet (Mail.Send permission). Use <b>Open in Outlook instead</b> for now."
+        ? "Sending from Pulse needs your OK once in Microsoft's permission window (send mail and find your earlier emails). Try Send again, or use <b>Open in Outlook instead</b>."
         : "Couldn't send: " + esc(x.message) + ". You can use <b>Open in Outlook instead</b>.";
       btn.disabled = false; btn.textContent = "Send";
     }
@@ -2291,9 +2345,9 @@ const FU_WRONG_REASON = "Sent with a wrong ticket count (Jira's status category 
 const fuNeedsCorrection = (t) => t.status === "open" && /^(wip-|stuck$)/.test(t.itemId || "") && Date.parse(t.at) < Date.parse("2027-01-01T14:00:00Z");
 function fuFixBanner(all) {
   const wrong = all.filter(fuNeedsCorrection); if (!wrong.length) return "";
-  const g = {}; for (const t of wrong) (g[(t.to || []).join(",")] ||= []).push(t);
-  return `<div class="fu-fix"><div><b>${fuPl(wrong.length, "follow-up")} went out with a wrong ticket count.</b> Send the correction from here, so it's saved on each task with what was sent and when.</div>
-    <div class="fu-fix-b">${Object.values(g).map((ts) => `<button class="btn go" data-fucorr="${ts.map((t) => t.id).join(",")}">Correct to ${esc(fuName((ts[0].to || [])[0] || "").split(" ")[0])} (${ts.length})</button>`).join("")}</div></div>`;
+  const who = (t) => { const p = P.find((x) => "wip-" + x.key === t.itemId); return p ? fuNice(p.name).split(" ")[0] + "'s count" : t.title; };
+  return `<div class="fu-fix"><div><b>${fuPl(wrong.length, "follow-up")} went out with a wrong ticket count.</b> Each correction goes as Reply all on the email it corrects, so it stays in the same thread, and it's saved on the task.</div>
+    <div class="fu-fix-b">${wrong.map((t) => `<button class="btn go" data-fucorr="${t.id}">Correct ${esc(who(t))} (to ${esc(fuName((t.to || [])[0] || "").split(" ")[0])})</button>`).join("")}</div></div>`;
 }
 const fuNice = (n) => n && n === n.toUpperCase() ? n.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : n;
 function fuCorrectionDraft(tasks) {
@@ -2325,7 +2379,7 @@ ${me}`;
 }
 async function fuCorrected(ids, info) {
   for (const id of ids) { const t = fuTasks().find((x) => x.id === id); if (!t) continue;
-    fuLog(t, { type: "correction", text: `Correction ${info.via === "outlook" ? "opened in Outlook" : "sent"} to ${info.to.map(fuName).join(", ")}: “${info.subject}”`, note: info.body, data: { to: info.to, subject: info.subject, via: info.via } });
+    fuLog(t, { type: "correction", text: `Correction ${info.via === "outlook" ? "opened in Outlook" : info.thread ? "sent as a reply in the original thread" : "sent"} to ${info.to.map(fuName).join(", ")}: “${info.subject}”`, note: info.body, data: { to: info.to, subject: info.subject, via: info.via, thread: !!info.thread } });
     t.status = "withdrawn"; t.closedAt = new Date().toISOString(); t.reason = FU_WRONG_REASON; }
   FU.ic = null; await savePriState();
 }
