@@ -196,6 +196,7 @@ td.wrap{white-space:normal;max-width:380px}
   .mail-a{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
   .mail .chk{flex-direction:row;align-items:center;gap:7px;font-weight:500;font-size:12.5px;color:#4c4558}
   .mail-err{background:#ffe9e7;color:#c22d25;border-radius:10px;padding:9px 12px;font-size:13px}
+.fu-fix{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 18px;padding:12px 16px;border-radius:12px;background:#fff6e6;border:1px solid #f3d7a4;color:#6b4a00;font-size:13.5px}.fu-fix-b{display:flex;gap:8px;flex-wrap:wrap}.fu-ev.ev-correction time{color:#b45309}
 .mail .mail-hold{display:flex;flex-direction:row;gap:10px;align-items:flex-start;margin:4px 0 8px;padding:10px 12px;border-radius:10px;background:#fff6e6;border:1px solid #f3d7a4;font-size:13px;color:#6b4a00}.mail .mail-hold input{margin-top:3px;width:auto;flex:none}.mail-hold a{color:inherit;text-decoration:underline}
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#15121c;color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:3000;transition:all .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .toast.in{transform:translate(-50%,0);opacity:1}
@@ -1458,6 +1459,7 @@ function openCompose(d) {
     location.href = `mailto:${list(f.to.value).join(",")}?${q.toString().replace(/\+/g, "%20")}`;
     if (f.track.checked) { const tl = typeof fuTimelineRead === "function" ? fuTimelineRead(el) : null; if (d.itemId && typeof fuCreate === "function") fuCreate(d, tl, list(f.to.value)); trackSent(d.itemId, list(f.to.value), "outlook"); }
     if (d.taskId) { const t = fuTasks().find((x) => x.id === d.taskId); if (t) { fuLog(t, { type: "reminder", text: `Asked ${list(f.to.value).map(fuName).join(", ")} for an update (Outlook)` }); savePriState().catch(() => {}); } }
+    if (d.corrects && typeof fuCorrected === "function") fuCorrected(d.corrects, { to: list(f.to.value), subject: f.subject.value, body: f.body.value, via: "outlook" }).then(render).catch(() => {});
     close();
   };
   f.onsubmit = async (e) => {
@@ -1477,6 +1479,7 @@ function openCompose(d) {
       if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.error?.message || r.statusText), { status: r.status }); }
       if (f.track.checked) { const tl = typeof fuTimelineRead === "function" ? fuTimelineRead(el) : null; if (d.itemId && typeof fuCreate === "function") fuCreate(d, tl, to); await trackSent(d.itemId, to, "sent"); }
       if (d.taskId) { const t = fuTasks().find((x) => x.id === d.taskId); if (t) { fuLog(t, { type: "reminder", text: `Asked ${to.map(fuName).join(", ")} for an update` }); render(); savePriState().catch(() => {}); } }
+      if (d.corrects && typeof fuCorrected === "function") { try { await fuCorrected(d.corrects, { to, subject: f.subject.value, body: f.body.value, via: "sent" }); render(); } catch (e2) { toast("Sent, but couldn't save the record: " + e2.message); } }
       close(); toast(`✓ Sent to ${to.map((a) => CONTACTS.find((c) => c.email === a)?.first || a).join(", ")}. It's in your Sent Items.`);
     } catch (x) {
       err.hidden = false;
@@ -2019,6 +2022,7 @@ function fuState(t, base) {
   let s;
   if (t.status === "closed") s = { k: "closed", l: t.closedAt && due && Date.parse(t.closedAt) > due + DAY / 2 ? "Closed late" : "Closed", c: "ok" };
   else if (t.status === "notdone") s = { k: "notdone", l: "Not finished", c: "bad" };
+  else if (t.status === "withdrawn") s = { k: "withdrawn", l: "Withdrawn: wrong data", c: "grey" };
   else if (paused) s = { k: "nodate", l: "Count under review", c: "grey" };
   else if (pct === 1) s = { k: "fixed", l: "Looks done", c: "ok" };
   else if (due && fuNow() > due) s = { k: "overdue", l: "Overdue", c: "bad" };
@@ -2171,7 +2175,7 @@ function fuDrawer(t) {
     <div class="fu-acts">${[["close", "✓", "Close"], ["notdone", "◐", "Not finished"], ["extend", "↦", t.due ? "Extend" : "Set timeline"], ["meeting", "◷", "Log meeting"], ["note", "✎", "Add note"]].map(([k, i, l]) => `<button class="fu-ab ${m === k ? "on" : ""}" data-fumode="${k}" data-fuopen="${t.id}"><span>${i}</span>${l}</button>`).join("")}</div>
     ${f.ckDue.length || f.s.k === "overdue" || f.s.k === "risk" ? `<div class="fu-nudge">${f.ckDue.length ? `Check-in due (${f.ckDue.map(fuDay).join(", ")}).` : f.s.k === "overdue" ? "This is past its due date." : "This is behind pace."} <button class="btn go" data-fuask="${t.id}">Ask for update</button>${f.ckDue.length ? ` <button class="btn ghost" data-fuck="${t.id}">Mark check-in done</button>` : ""}</div>` : ""}
     ${m ? `<form class="fu-form" data-fuform="${m}" data-id="${t.id}">${forms[m]}<div class="fu-fa"><button type="button" class="btn ghost" data-fumode="" data-fuopen="${t.id}">Cancel</button><button class="btn go" type="submit">Save</button></div></form>` : ""}`
-    : `<div class="fu-nudge">${t.status === "closed" ? "Closed" : "Closed as not finished"} on ${fuDay(t.closedAt)}${t.reason ? " · " + esc(t.reason) : ""}. <button class="btn ghost" data-fureopen="${t.id}">Reopen</button></div>`}
+    : `<div class="fu-nudge">${t.status === "closed" ? "Closed" : t.status === "withdrawn" ? "Withdrawn, correction sent" : "Closed as not finished"} on ${fuDay(t.closedAt)}${t.reason ? " · " + esc(t.reason) : ""}. <button class="btn ghost" data-fureopen="${t.id}">Reopen</button></div>`}
     <div class="fu-sec">Activity</div>
     <div class="fu-log">${log.map((e) => `<div class="fu-ev ev-${e.type}"><time>${e.t ? fuDT(e.t) : "Since assigned"}</time><span>${esc(e.text)}<em>${e.src}</em></span>${e.note ? `<div class="fu-note">${esc(e.note)}</div>` : ""}</div>`).join("")}</div>
   </aside>`;
@@ -2216,6 +2220,7 @@ function followupsView() {
   return `<section class="fu-page">
     <div class="th-date">Follow-ups${all.length ? ` · since ${fuDay(all[all.length - 1].at)}` : ""}</div>
     <h1 class="fu-h1">${head}</h1><p class="fu-sub">${sub}</p>
+    ${fuFixBanner(all)}
     <div class="fu-strip"><div><span>Assigned</span><b>${all.length}</b><em>to ${fuPl(people.length, "person").replace("persons", "people")}</em></div><div><span>On track</span><b>${track}</b><em>at or ahead of pace</em></div><div><span>At risk</span><b class="${risk ? "warn" : ""}">${risk}</b><em>behind pace</em></div><div><span>Overdue</span><b class="${over ? "bad" : ""}">${over}</b><em>past due date</em></div><div><span>Check-ins due</span><b>${ck.length}</b><em>${ck.length ? esc(ck[0].t.title.slice(0, 28)) + (ck.length > 1 ? "…" : "") : "none today"}</em></div><div><span>Closed</span><b>${closed.length + nd.length}</b><em>${onTime} on time · ${nd.length} not finished</em></div></div>
     <div class="fu-row2"><h2>Your follow-ups</h2><div class="chips">${chip("all", "All", all.length)}${chip("open", "Open", open.length)}${chip("overdue", "Overdue", over)}${chip("risk", "At risk", risk)}${chip("track", "On track", track)}${chip("nodate", "No timeline", cnt("nodate"))}${chip("closed", "Closed", closed.length + nd.length)}${people.map((e) => `<button class="chip ${FU.who === e ? "on" : ""}" data-fuwho="${esc(e)}">${esc(fuName(e))}</button>`).join("")}</div></div>
     <div class="fu-list">${shown.length ? shown.map((r) => fuRow(r.t)).join("") : `<div class="fu-empty">${all.length ? "Nothing matches this filter." : "No follow-ups yet. Use the ✉ button on any item, keep “Track it” ticked, and set a timeline."}</div>`}</div>
@@ -2270,6 +2275,55 @@ document.addEventListener("click", (e) => {
   const it = priorityItems().find((i) => i.id === d.dataset.done), t = it && fuTasks().find((x) => x.id === it.task); if (!t) return;
   const f = fuState(t); fuLog(t, { type: "checkin", data: it.checkin, text: `Check-in ${fuDay(it.checkin)}: ${f.pct != null ? Math.round(f.pct * 100) + "% done" : "checked"}` });
 }, true);
+
+/* ----- corrections: follow-ups that went out with a wrong count get a correction sent from Pulse, logged on each task ----- */
+const FU_WRONG_REASON = "Sent with a wrong ticket count (Jira's status category counted Testing and Review as in progress)";
+const fuNeedsCorrection = (t) => t.status === "open" && /^(wip-|stuck$)/.test(t.itemId || "") && Date.parse(t.at) < Date.parse("2027-01-01T14:00:00Z");
+function fuFixBanner(all) {
+  const wrong = all.filter(fuNeedsCorrection); if (!wrong.length) return "";
+  const g = {}; for (const t of wrong) (g[(t.to || []).join(",")] ||= []).push(t);
+  return `<div class="fu-fix"><div><b>${fuPl(wrong.length, "follow-up")} went out with a wrong ticket count.</b> Send the correction from here, so it's saved on each task with what was sent and when.</div>
+    <div class="fu-fix-b">${Object.values(g).map((ts) => `<button class="btn go" data-fucorr="${ts.map((t) => t.id).join(",")}">Correct to ${esc(fuName((ts[0].to || [])[0] || "").split(" ")[0])} (${ts.length})</button>`).join("")}</div></div>`;
+}
+const fuNice = (n) => n && n === n.toUpperCase() ? n.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : n;
+function fuCorrectionDraft(tasks) {
+  const to = tasks[0].to || [], first = fuName(to[0] || "").split(" ")[0] || "there", me = (pca.getActiveAccount()?.name || "Abhilash").split(" ")[0];
+  const lines = [], links = [], names = [];
+  for (const t of tasks) {
+    const p = P.find((x) => "wip-" + x.key === t.itemId);
+    if (!p) { lines.push(`- ${t.title}: please ignore that request, the count was wrong.`); continue; }
+    names.push(fuNice(p.name).split(" ")[0]);
+    const open = (S.data.jira?.issues || []).filter((i) => i.cat !== "done" && i.a && p.jira.has(i.a) && (S.subtasks || !i.sub));
+    const work = open.filter(isWork), wait = open.filter(isWait), lim = wipLimit(p);
+    lines.push(`- ${fuNice(p.name)}: I said ${t.base ?? "a much higher number"}. The real number being worked on is ${work.length}${work.length ? ` (${stBreakdown(work)})` : ""}.${wait.length ? ` Another ${wait.length} are waiting in testing or review (${stBreakdown(wait)}) and shouldn't have been counted.` : ""} ${work.length <= lim ? "Nothing to clean up, please ignore that request." : `Please check only those ${work.length}.`}`);
+    if (work.length) links.push(`${fuNice(p.name)}: ${jql(`assignee in (${[...p.jira].map((a) => `"${a}"`).join(", ")}) AND ${jqlStatusIn([...new Set(work.map((i) => i.status))])} AND ${jqlWindow()} ORDER BY updated ASC`)}`);
+  }
+  const many = tasks.length > 1;
+  const body = `Hi ${first},
+
+A correction to my email${many ? "s" : ""} from ${fuDay(tasks[0].at)}. The ticket count${many ? "s were" : " was"} wrong: tickets waiting in Testing and Review were counted as if they were being worked on.
+
+${lines.join("\n")}
+
+Most of this work is waiting on testing and review. That queue is the real problem, and we should agree who clears it.
+${links.length ? `\nIn Jira:\n${links.join("\n")}\n` : ""}
+Sorry for the confusion.
+
+Thanks,
+${me}`;
+  return { to, cc: [], subject: `Correction: ${names.length ? names.join(" and ") + "'s" : "my earlier"} ticket count${many ? "s" : ""}`, body, itemId: null, corrects: tasks.map((t) => t.id) };
+}
+async function fuCorrected(ids, info) {
+  for (const id of ids) { const t = fuTasks().find((x) => x.id === id); if (!t) continue;
+    fuLog(t, { type: "correction", text: `Correction ${info.via === "outlook" ? "opened in Outlook" : "sent"} to ${info.to.map(fuName).join(", ")}: “${info.subject}”`, note: info.body, data: { to: info.to, subject: info.subject, via: info.via } });
+    t.status = "withdrawn"; t.closedAt = new Date().toISOString(); t.reason = FU_WRONG_REASON; }
+  FU.ic = null; await savePriState();
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest?.("[data-fucorr]"); if (!b) return;
+  const ts = b.dataset.fucorr.split(",").map((id) => fuTasks().find((t) => t.id === id)).filter(Boolean);
+  if (ts.length) openCompose(fuCorrectionDraft(ts));
+});
 
 /* ===== AVAIBE PULSE: ACCESS — who can open Pulse and which sections (admins only) ===== */
 const AX_SECTIONS = [["home", "Workspace"], ["team", "Team"], ["followups", "Follow-ups"], ["improve", "Improve"], ["attendance", "Attendance"], ["leave", "Leave"], ["academy", "Academy"], ["security", "Security"], ["settings", "Settings"]];
