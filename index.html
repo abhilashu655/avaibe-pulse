@@ -252,6 +252,27 @@ td.wrap{white-space:normal;max-width:380px}
   .nt-act{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
   .nt-act .btn{width:auto!important;padding:8px 14px}
   @media (max-width:560px){.nt-reasons{grid-template-columns:1fr}}
+  /* ---- departments ---- */
+  .dp{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 10px}
+  .dp-h{display:flex;align-items:center;gap:12px} .dp-h .dp-name{flex:1;max-width:340px;font-weight:600;font-size:15px}
+  .dp-h .btn{width:auto!important;padding:5px 10px;font-size:12.5px;margin-left:auto}
+  .dp-g{display:grid;grid-template-columns:1.2fr 1.4fr 1fr 1fr;gap:16px;margin-top:12px;align-items:start}
+  .dp-g label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}
+  .dp-g small{font-weight:400;color:var(--muted);font-size:12px}
+  .dp-g .dp-wip,.dp-g .dp-log{width:90px} .dp-pct{display:flex;align-items:center;gap:6px;font-weight:400}
+  .dp-m{display:flex;flex-direction:column;gap:6px;font-size:13px} .dp-m > span{font-weight:600}
+  .dp-m .chk{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:400!important}
+  .dp-add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 0} .dp-add .btn{width:auto!important}
+  .dsum tr[data-dept]{cursor:pointer} .dsum tr[data-dept]:hover td{background:#FAFBFC} .dsum tr.on td{background:var(--p-soft)}
+  @media (max-width:900px){.dp-g{grid-template-columns:1fr 1fr}}
+  .dp.editing{border-color:#CDBDF0;box-shadow:0 0 0 3px rgba(107,43,217,.07)}
+  .dp-title{font-size:15px} .dp-btns{margin-left:auto;display:flex;gap:6px} .dp-btns .btn{width:auto!important;padding:5px 11px;font-size:12.5px}
+  .dp-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .dp-mem{margin:8px 0 0}
+  .dp-people{margin-top:14px;font-size:13px} .dp-people > span{font-weight:600}
+  .dp-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 14px;margin-top:8px;max-height:240px;overflow:auto;padding:2px}
+  .dp-pick .chk{display:flex;align-items:center;gap:8px;font-weight:400}
+  .dp-err{color:#C93A32;margin-top:10px}
+  .dp-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px} .dp-foot .btn{width:auto!important;padding:8px 14px}
 
 
   /* ---------- workspace (chat) ---------- */
@@ -439,6 +460,29 @@ function build() {
 const ghKey = (c) => (c.login || c.email || c.name || "").toLowerCase();
 const personOf = { jira: (id) => P.find((p) => p.jira.has(id)), gh: (k) => P.find((p) => p.gh.has(k)), email: (e) => P.find((p) => p.emails.has(e)) };
 
+
+/* ===== DEPARTMENTS: who belongs where, and how each one is measured ===== */
+const DEPT_TEMPLATES = [
+  { name: "Development", m: { jira: true, github: true, logtime: true }, wip: 3, logPct: 60 },
+  { name: "QA / Testing", m: { jira: true, github: false, logtime: true }, wip: 5, logPct: 60 },
+  { name: "Design", m: { jira: true, github: false, logtime: true }, wip: 3, logPct: 50 },
+  { name: "Project management", m: { jira: true, github: false, logtime: false }, wip: 0, logPct: 0 },
+  { name: "HR & admin", m: { jira: false, github: false, logtime: false }, wip: 0, logPct: 0 },
+  { name: "Sales & accounts", m: { jira: false, github: false, logtime: false }, wip: 0, logPct: 0 },
+];
+const DEPT_M = [["jira", "Works in Jira tickets"], ["github", "Writes code (GitHub)"], ["logtime", "Logs time in Jira"]];
+const depts = () => S.map.departments || [];
+const deptById = (id) => depts().find((d) => d.id === id) || null;
+function deptOf(p) {
+  if (!p) return null;
+  const id = S.map.people?.[p.email]?.dept; if (id === "none") return null; if (id) return deptById(id);
+  const ent = (p.dept || "").trim().toLowerCase(); // Microsoft 365 "Department" field as a fallback
+  return ent ? depts().find((d) => d.name.toLowerCase() === ent) || null : null;
+}
+const deptLead = (p) => { const d = deptOf(p); return d?.lead ? (S.data.people || []).find((u) => u.email === d.lead) || null : null; };
+const expects = (p, k) => { const d = deptOf(p); return d ? !!d.m?.[k] : true; }; // unknown department: keep the old behaviour
+const wipLimit = (p) => { const d = deptOf(p); return d && d.wip > 0 ? d.wip : 5; };
+
 /* ===== METRICS ===== */
 const doneAt = (i) => i.cat === "done" ? Date.parse(i.resolved || i.catChanged || i.created) : null;
 function range(off = 0) { const e = Date.now() - off * S.period * DAY, s = e - S.period * DAY; return [s, e]; }
@@ -588,19 +632,29 @@ function drawOverviewCharts() {
   S.charts.push(new Chart($("chHours"), { type: "bar", data: { labels: rows.map((r) => r.p.name.split(" ")[0]), datasets: [{ label: "On clock", data: rows.map((r) => Math.round(r.m.clockH)), backgroundColor: "#9AA1B0", borderRadius: 4 }, { label: "Logged in Jira", data: rows.map((r) => Math.round(r.m.hours)), backgroundColor: "#6B2BD9", borderRadius: 4 }] }, options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: "#EEF1F4" }, title: { display: true, text: "hours" } } } } }));
 }
 
+function deptSummary(rowsAll) {
+  if (!depts().length) return `<div class="info">Group people by department in <a href="#settings">Settings → Departments</a> to compare teams here.</div>`;
+  const groups = depts().map((d) => ({ d, r: rowsAll.filter((x) => deptOf(x.p)?.id === d.id) })).concat([{ d: { id: "", name: "No department" }, r: rowsAll.filter((x) => !deptOf(x.p)) }]).filter((g) => g.r.length);
+  const sum = (r, k) => r.reduce((a, x) => a + (x.m[k] || 0), 0);
+  return `<div class="tablewrap dsum"><table><thead><tr><th>Department</th><th class="num">People</th><th class="num">Done</th><th class="num">In progress</th><th class="num">Per person</th><th class="num">Commits</th><th class="num">Hours on clock</th><th class="num">Time logged</th></tr></thead><tbody>${groups.map((g) => {
+    const n = g.r.length, wip = sum(g.r, "wip"), clock = sum(g.r, "clockH"), hrs = sum(g.r, "hours"), lim = g.d.wip || 0, per = n ? wip / n : 0;
+    return `<tr class="${S.dept === g.d.id ? "on" : ""}" data-dept="${esc(g.d.id || "none")}"><td><b>${esc(g.d.name)}</b>${g.d.lead ? `<div class="small muted">Lead: ${esc(((S.data.people || []).find((u) => u.email === g.d.lead) || {}).name || g.d.lead)}</div>` : ""}</td><td class="num">${n}</td><td class="num">${g.d.m && !g.d.m.jira ? "—" : fmt0(sum(g.r, "done"))}</td><td class="num">${g.d.m && !g.d.m.jira ? "—" : fmt0(wip)}</td><td class="num">${g.d.m && !g.d.m.jira ? "—" : lim && per > lim ? `<span class="pill a">${fmt1(per)}</span>` : fmt1(per)}${lim ? `<span class="small muted"> / ${lim}</span>` : ""}</td><td class="num">${g.d.m && !g.d.m.github ? "—" : fmt0(sum(g.r, "commits"))}</td><td class="num">${fmt0(clock)}</td><td class="num">${g.d.m && !g.d.m.logtime ? "—" : clock ? Math.round(hrs / clock * 100) + "%" + (g.d.logPct ? `<span class="small muted"> / ${g.d.logPct}%</span>` : "") : "—"}</td></tr>`; }).join("")}</tbody></table></div>
+    <p class="small muted" style="margin:6px 4px 18px">Click a department to show only its people${S.dept != null ? ` · <a href="#people" data-dept="__all">Show everyone</a>` : ""}. “—” means that department isn't measured on it.</p>`;
+}
 function peopleView() {
-  const rows = P.map((p) => ({ p, m: metricsFor(p, range()), pm: metricsFor(p, range(1)), o: m365For(p) }))
+  const rowsAll = P.map((p) => ({ p, m: metricsFor(p, range()), pm: metricsFor(p, range(1)), o: m365For(p) }))
     .filter((r) => r.m.done || r.m.wip || r.m.todo || r.m.commits || r.m.clockH || r.m.hours || r.o);
+  const rows = S.dept == null ? rowsAll.slice() : rowsAll.filter((r) => (deptOf(r.p)?.id || "none") === (S.dept || "none"));
   const key = S.sort, val = (r) => key === "name" ? r.p.name : key in r.m ? (r.m[key] ?? -1) : (r.o?.[key] ?? -1);
   rows.sort((a, b) => { const x = val(a), y = val(b); return (typeof x === "string" ? x.localeCompare(y) : x - y) * S.sortDir; });
   const max = (k) => Math.max(1, ...rows.map((r) => r.m[k] || 0));
   const c = (n, k, r, goodUp = true) => n ? `${typeof n === "number" ? fmt0(n) : n}${r ? delta(r.m[k], r.pm[k], goodUp) : ""}` : `<span class="zero">0</span>`;
   const th = (k, l) => `<th data-s="${k}">${l}${S.sort === k ? (S.sortDir < 0 ? " ▾" : " ▴") : ""}</th>`;
-  return `<div class="tablewrap"><table>
+  return `${deptSummary(rowsAll)}<div class="tablewrap"><table>
     <thead><tr><th></th><th class="grp" colspan="5">Jira</th><th class="grp" colspan="3">Code</th><th class="grp" colspan="2">Shifts</th><th class="grp" colspan="3">Microsoft 365</th></tr>
     <tr>${th("name", "Person")}${th("done", "Done")}${th("wip", "In progress")}${th("overdue", "Overdue")}${th("lead", "Days to done")}${th("hours", "Hours logged")}${th("commits", "Commits")}${th("merged", "PRs merged")}${th("reviews", "Reviews")}${th("clockH", "Hours on clock")}${th("perDay", "Per day")}${th("meetings", "Meetings")}${th("chats", "Chats")}${th("mailSent", "Emails sent")}</tr></thead>
     <tbody>${rows.map((r) => `<tr>
-      <td><div class="who" data-person="${r.p.i}">${av(r.p)}<div><b>${esc(r.p.name)}</b>${r.p.ms ? "" : ' <span class="pill n">not in M365</span>'}<div class="small muted">${esc(r.p.title || r.p.email || [...r.p.gh][0] || "")}</div></div></div></td>
+      <td><div class="who" data-person="${r.p.i}">${av(r.p)}<div><b>${esc(r.p.name)}</b>${r.p.ms ? "" : ' <span class="pill n">not in M365</span>'}<div class="small muted">${deptOf(r.p) ? esc(deptOf(r.p).name) + " · " : ""}${esc(r.p.title || r.p.email || [...r.p.gh][0] || "")}</div></div></div></td>
       <td class="num"><span class="mini"><i style="width:${r.m.done / max("done") * 100}%"></i></span>${c(r.m.done, "done", r)}</td>
       <td class="num">${r.m.wip >= 6 ? `<span class="pill a">${r.m.wip}</span>` : c(r.m.wip)}</td>
       <td class="num">${r.m.overdue ? `<span class="pill r">${r.m.overdue}</span>` : c(0)}</td>
@@ -682,22 +736,95 @@ function settingsView() {
   const ju = {}; for (const i of d.jira?.issues || []) if (i.a) ju[i.a] = i.an; for (const w of d.jira?.worklogs || []) if (w.a) ju[w.a] = w.an;
   const gh = [...new Set((d.github?.commits || []).map(ghKey).concat((d.github?.prs || []).map((x) => (x.login || "").toLowerCase())).filter(Boolean))].sort();
   const ms = d.people || [], excl = new Set(S.map.exclude || []);
-  return `<div class="info">Match each person's Jira and GitHub accounts to their Microsoft account. The dashboard guesses from names; anything you set here overrides the guess. Only managers can see or change this.</div>
-    <div class="tablewrap"><table id="mapT"><thead><tr><th>Microsoft account</th><th>Jira account(s)</th><th>GitHub login(s)</th><th>Show</th></tr></thead><tbody>${ms.map((u) => { const p = P.find((x) => x.key === u.email);
+  return `${deptEditor()}
+    <h2 class="sec" style="margin-top:34px">People and accounts</h2>
+    <div class="info">Match each person's Jira and GitHub accounts to their Microsoft account. The dashboard guesses from names; anything you set here overrides the guess. Only managers can see or change this.</div>
+    <div class="tablewrap"><table id="mapT"><thead><tr><th>Microsoft account</th><th>Department</th><th>Jira account(s)</th><th>GitHub login(s)</th><th>Show</th></tr></thead><tbody>${ms.map((u) => { const p = P.find((x) => x.key === u.email);
       const cur = S.map.people?.[u.email]; const jSel = new Set(cur?.jira || (p ? [...p.jira] : [])), gSel = new Set(cur?.github || (p ? [...p.gh] : []));
+      const dsel = deptOf({ email: u.email, dept: u.dept })?.id || "";
       return `<tr data-e="${esc(u.email)}"><td><b>${esc(u.name)}</b><div class="small muted">${esc(u.email)}</div></td>
+      <td><select class="inp" data-k="dept"><option value="">—</option>${depts().map((d) => `<option value="${esc(d.id)}" ${dsel === d.id ? "selected" : ""}>${esc(d.name)}</option>`).join("")}</select>${u.dept ? `<div class="small muted">M365: ${esc(u.dept)}</div>` : ""}</td>
       <td><select class="inp" data-k="jira" multiple size="2" style="height:auto;min-height:34px">${Object.entries(ju).sort((a, b) => a[1].localeCompare(b[1])).map(([id, n]) => `<option value="${esc(id)}" ${jSel.has(id) ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></td>
       <td><select class="inp" data-k="github" multiple size="2" style="height:auto;min-height:34px">${gh.map((g) => `<option value="${esc(g)}" ${gSel.has(g) ? "selected" : ""}>${esc(g)}</option>`).join("")}</select></td>
       <td><input type="checkbox" data-k="show" ${excl.has(u.email) ? "" : "checked"}></td></tr>`; }).join("")}</tbody></table></div>
     <p class="small muted" style="margin:10px 4px">Hold Ctrl/⌘ to pick more than one. Jira or GitHub accounts not matched to anyone still appear in People under their own name.</p>
-    <button class="primary" id="saveMap">Save matching</button> <span id="saveMsg" class="small"></span>`;
+    <button class="primary" id="saveMap">Save people and accounts</button> <span id="saveMsg" class="small"></span>`;
+}
+async function saveMapNow() {
+  const token = await getToken();
+  const body = { ...S.map, savedAt: new Date().toISOString(), savedBy: meName() };
+  await G(`/drives/${S.driveId}/root:/${CONFIG.mapFile}:/content`, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  S.map = body; build();
+}
+const deptMembers = (id) => (S.data.people || []).filter((u) => deptOf({ email: u.email, dept: u.dept })?.id === id);
+function deptEditor() {
+  const ms = (S.data.people || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+  const nm = (e) => (ms.find((u) => u.email === e) || {}).name || e;
+  const ed = S.deptEdit; // department id being edited, "new", or undefined
+  const view = (d) => { const mem = deptMembers(d.id);
+    return `<div class="dp">
+      <div class="dp-h"><b class="dp-title">${esc(d.name)}</b><span class="small muted">${plural(mem.length, "person")}${d.lead ? " · Lead: " + esc(nm(d.lead)) : " · No lead"}</span>
+        <span class="dp-btns"><button type="button" class="btn ghost" data-dedit="${esc(d.id)}">Edit</button><button type="button" class="btn ghost" data-ddel="${esc(d.id)}">${S.deptDel === d.id ? "Confirm remove" : "Remove"}</button></span></div>
+      <div class="dp-sum">${DEPT_M.filter(([k]) => d.m?.[k]).map(([, l]) => `<span class="nt-tag">${l}</span>`).join("") || `<span class="nt-tag">Not measured on Jira or code</span>`}${d.wip ? `<span class="nt-tag">Max ${d.wip} in progress each</span>` : ""}${d.logPct ? `<span class="nt-tag">Log ${d.logPct}% of time</span>` : ""}</div>
+      ${mem.length ? `<p class="small muted dp-mem">${mem.map((u) => esc(u.name)).join(", ")}</p>` : `<p class="small muted dp-mem">No people yet. Click Edit to add them.</p>`}</div>`; };
+  const form = (d, isNew) => { const mem = new Set(isNew ? [] : deptMembers(d.id).map((u) => u.email));
+    return `<div class="dp editing" id="dpForm" data-id="${esc(d.id)}">
+      <div class="dp-h"><input class="inp dp-name" value="${esc(d.name)}" placeholder="Department name, e.g. Development" aria-label="Department name"><span class="small muted">${isNew ? "New department" : "Editing"}</span></div>
+      <div class="dp-g">
+        <label>Lead <select class="inp dp-lead"><option value="">— nobody —</option>${ms.map((u) => `<option value="${esc(u.email)}" ${d.lead === u.email ? "selected" : ""}>${esc(u.name)}</option>`).join("")}</select><small>Emails about this team's people go to the lead</small></label>
+        <div class="dp-m"><span>How their work shows up</span>${DEPT_M.map(([k, l]) => `<label class="chk"><input type="checkbox" data-m="${k}" ${d.m?.[k] ? "checked" : ""}> ${l}</label>`).join("")}</div>
+        <label>Max tickets in progress each <input class="inp dp-wip" type="number" min="0" max="50" value="${d.wip || ""}" placeholder="5"><small>Flags anyone far over this</small></label>
+        <label>Time logged in Jira, target <span class="dp-pct"><input class="inp dp-log" type="number" min="0" max="100" value="${d.logPct || ""}" placeholder="25"> %</span><small>Of hours on the clock</small></label>
+      </div>
+      <div class="dp-people"><span>People in this department</span><div class="dp-pick">${ms.map((u) => { const other = deptOf({ email: u.email, dept: u.dept }); return `<label class="chk"><input type="checkbox" data-mem="${esc(u.email)}" ${mem.has(u.email) ? "checked" : ""}> ${esc(u.name)}${other && other.id !== d.id ? ` <small class="muted">(now ${esc(other.name)})</small>` : ""}</label>`; }).join("")}</div></div>
+      <div class="dp-err small" hidden></div>
+      <div class="dp-foot"><button type="button" class="btn ghost" data-dcancel>Cancel</button><button type="button" class="btn go" data-dsave>${isNew ? "Create department" : "Save changes"}</button></div></div>`; };
+  const list = depts().map((d) => ed === d.id ? form(d, false) : view(d)).join("");
+  const tpl = S.deptTpl ? DEPT_TEMPLATES.find((t) => t.name === S.deptTpl) : null;
+  return `<h2 class="sec">Departments</h2>
+    <div class="info">Tell Pulse how each team works. HR won't be flagged for "no commits", only developers are measured on code, and emails about a person go to their department lead instead of you.</div>
+    <div id="dpList">${list || (ed === "new" ? "" : `<div class="empty-pri">No departments yet. Create one, or start from a common one below.</div>`)}${ed === "new" ? form({ id: "", name: tpl?.name || "", lead: null, m: { ...(tpl?.m || { jira: true }) }, wip: tpl?.wip || 0, logPct: tpl?.logPct || 0 }, true) : ""}</div>
+    ${ed ? "" : `<div class="dp-add"><button type="button" class="btn go" data-dnew>+ Create department</button>${DEPT_TEMPLATES.filter((t) => !depts().some((d) => d.name.toLowerCase() === t.name.toLowerCase())).map((t) => `<button type="button" class="ws-sug" data-dnew="${esc(t.name)}">+ ${esc(t.name)}</button>`).join("")}</div>`}`;
+}
+function bindDepts() {
+  const go = (fn) => { fn(); render(); };
+  document.querySelectorAll("[data-dnew]").forEach((b) => b.onclick = () => go(() => { S.deptEdit = "new"; S.deptTpl = b.dataset.dnew || null; S.deptDel = null; }));
+  document.querySelectorAll("[data-dedit]").forEach((b) => b.onclick = () => go(() => { S.deptEdit = b.dataset.dedit; S.deptDel = null; }));
+  const cancel = document.querySelector("[data-dcancel]"); if (cancel) cancel.onclick = () => go(() => { S.deptEdit = null; S.deptTpl = null; });
+  document.querySelectorAll("[data-ddel]").forEach((b) => b.onclick = async () => {
+    const id = b.dataset.ddel; if (S.deptDel !== id) return go(() => { S.deptDel = id; });
+    const keep = { departments: S.map.departments, people: JSON.parse(JSON.stringify(S.map.people || {})) };
+    S.map.departments = depts().filter((d) => d.id !== id); for (const v of Object.values(S.map.people || {})) if (v.dept === id) delete v.dept;
+    S.deptDel = null; b.disabled = true;
+    try { await saveMapNow(); render(); } catch (e) { S.map.departments = keep.departments; S.map.people = keep.people; render(); alert("Couldn't save: " + e.message); }
+  });
+  const save = document.querySelector("[data-dsave]"); if (!save) return;
+  save.onclick = async () => {
+    const f = document.getElementById("dpForm"), err = f.querySelector(".dp-err");
+    const name = f.querySelector(".dp-name").value.trim();
+    const id = f.dataset.id || "d" + Date.now().toString(36);
+    if (!name) { err.hidden = false; err.textContent = "Give the department a name."; return; }
+    if (depts().some((d) => d.id !== id && d.name.toLowerCase() === name.toLowerCase())) { err.hidden = false; err.textContent = `There's already a department called “${name}”.`; return; }
+    const dep = { id, name, lead: f.querySelector(".dp-lead").value || null, m: Object.fromEntries(DEPT_M.map(([k]) => [k, f.querySelector(`[data-m="${k}"]`).checked])), wip: +f.querySelector(".dp-wip").value || 0, logPct: +f.querySelector(".dp-log").value || 0 };
+    const keep = { departments: S.map.departments, people: JSON.parse(JSON.stringify(S.map.people || {})) };
+    const list = depts().slice(), i = list.findIndex((d) => d.id === id); if (i >= 0) list[i] = dep; else list.push(dep);
+    S.map.departments = list; S.map.people ||= {};
+    f.querySelectorAll("[data-mem]").forEach((c) => { const e = c.dataset.mem, cur = (S.map.people[e] ||= {});
+      if (c.checked) cur.dept = id; else if (cur.dept === id || (!cur.dept && deptOf({ email: e, dept: (S.data.people.find((u) => u.email === e) || {}).dept })?.id === id)) cur.dept = "none"; });
+    save.disabled = true; save.textContent = "Saving…";
+    try { await saveMapNow(); S.deptEdit = null; S.deptTpl = null; render(); if (typeof toast === "function") toast(i >= 0 ? `Saved ${name}` : `Created ${name}`); }
+    catch (e) { S.map.departments = keep.departments; S.map.people = keep.people; save.disabled = false; save.textContent = "Try again"; err.hidden = false; err.textContent = "Couldn't save to SharePoint: " + e.message; }
+  };
 }
 function bindSettings() {
+  bindDepts();
   $("saveMap").onclick = async () => {
     const people = {}, exclude = [];
     document.querySelectorAll("#mapT tbody tr").forEach((tr) => { const e = tr.dataset.e; const sel = (k) => [...tr.querySelector(`[data-k="${k}"]`).selectedOptions].map((o) => o.value);
-      people[e] = { jira: sel("jira"), github: sel("github") }; if (!tr.querySelector('[data-k="show"]').checked) exclude.push(e); });
-    const body = { ...S.map, people, exclude, savedAt: new Date().toISOString(), savedBy: (pca.getActiveAccount() || {}).username };
+      people[e] = { jira: sel("jira"), github: sel("github"), dept: tr.querySelector('[data-k="dept"]').value || undefined }; if (!tr.querySelector('[data-k="show"]').checked) exclude.push(e); });
+    const departments = depts();
+    const ids = new Set(departments.map((d) => d.id)); for (const v of Object.values(people)) if (!v.dept) v.dept = "none"; else if (!ids.has(v.dept)) delete v.dept;
+    const body = { ...S.map, departments, people, exclude, savedAt: new Date().toISOString(), savedBy: (pca.getActiveAccount() || {}).username };
     $("saveMap").disabled = true; $("saveMsg").textContent = "Saving…";
     try { const token = await getToken(); await G(`/drives/${S.driveId}/root:/${CONFIG.mapFile}:/content`, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       S.map = body; build(); $("saveMsg").innerHTML = '<span style="color:var(--green)">✓ Saved</span>'; } catch (e) { $("saveMsg").innerHTML = `<span style="color:var(--red)">Couldn't save: ${esc(e.message)}</span>`; }
@@ -819,8 +946,8 @@ function priorityItems() {
   const restOverdue = overdue.length - Math.min(hi.length, 5);
   if (restOverdue > 0) add({ id: "overdue-rest", p: 2, cat: "Delivery", ic: "⏰", title: `Re-plan ${restOverdue} overdue ticket${restOverdue > 1 ? "s" : ""}`, why: "Past their due date. Stale due dates make it impossible to see what's really late.", steps: ["Open the list", "For each: set a new date, or remove the due date if it doesn't matter"], link: jql("duedate < now() AND statusCategory != Done ORDER BY duedate ASC"), linkText: "Open overdue list", recurring: true });
 
-  const wip = P.map((p) => ({ p, n: open.filter((i) => i.cat === "indeterminate" && i.a && p.jira.has(i.a)).length })).filter((x) => x.n >= 15).sort((a, b) => b.n - a.n);
-  for (const x of wip.slice(0, 3)) add({ id: "wip-" + x.p.key, p: x.n >= 50 ? 1 : 2, cat: "Delivery", ic: "≡", title: `Ask ${x.p.name} to clean up ${x.n} in-progress tickets`, why: "Nobody works on that many at once. Tickets left in progress hide what's actually being done and wreck the speed numbers.", who: [x.p.name], steps: ["Agree on the 3–5 tickets really in progress", "Move the rest back to To Do, or close them"], link: jql(`assignee = "${x.p.jira.values().next().value}" AND statusCategory = "In Progress" ORDER BY updated ASC`), linkText: "Open their in-progress list", recurring: true });
+  const wip = P.map((p) => ({ p, n: open.filter((i) => i.cat === "indeterminate" && i.a && p.jira.has(i.a)).length, lim: wipLimit(p) })).filter((x) => x.n >= Math.max(10, x.lim * 3)).sort((a, b) => b.n - a.n);
+  for (const x of wip.slice(0, 3)) add({ id: "wip-" + x.p.key, p: x.n >= Math.max(50, x.lim * 10) ? 1 : 2, leadEmail: deptLead(x.p)?.email, cat: "Delivery", ic: "≡", title: `Ask ${x.p.name} to clean up ${x.n} in-progress tickets`, why: "Nobody works on that many at once. Tickets left in progress hide what's actually being done and wreck the speed numbers.", who: [x.p.name], steps: ["Agree on the 3–5 tickets really in progress", "Move the rest back to To Do, or close them"], link: jql(`assignee = "${x.p.jira.values().next().value}" AND statusCategory = "In Progress" ORDER BY updated ASC`), linkText: "Open their in-progress list", recurring: true });
 
   const un = open.filter((i) => !i.a).length;
   if (open.length && un / open.length > 0.2) add({ id: "unassigned", p: 2, cat: "Delivery", ic: "⚑", title: `Assign owners to ${un} unowned tickets`, why: `${Math.round(un / open.length * 100)}% of open tickets have nobody responsible. Unowned work doesn't get done.`, steps: ["Start with High priority and bugs", "Assign or close in the next planning session"], link: jql("assignee is EMPTY AND statusCategory != Done ORDER BY priority DESC, created ASC"), linkText: "Open unassigned list", recurring: true });
@@ -834,10 +961,11 @@ function priorityItems() {
   for (const p of P.filter((x) => x.ms)) {
     const m = metricsFor(p, [s14, e14]);
     if (CONFIG.managers.includes(p.email)) continue;
-    if (m.clockH >= 40 && !m.done && !m.commits && (p.jira.size || p.gh.size)) quiet.push({ p, h: m.clockH });
-    if (m.clockH >= 40 && (p.jira.size) && m.hours / m.clockH < 0.25) lowLog.push({ p, r: m.hours / m.clockH });
+    const outJ = expects(p, "jira") && p.jira.size, outG = expects(p, "github") && p.gh.size, d = deptOf(p);
+    if (m.clockH >= 40 && (outJ || outG) && !(outJ && m.done) && !(outG && m.commits)) quiet.push({ p, h: m.clockH });
+    if (m.clockH >= 40 && p.jira.size && expects(p, "logtime") && m.hours / m.clockH < ((d && d.logPct > 0 ? d.logPct : 25) / 100)) lowLog.push({ p, r: m.hours / m.clockH, t: d && d.logPct > 0 ? d.logPct : 25 });
   }
-  for (const x of quiet.slice(0, 3)) add({ id: "quiet-" + x.p.key + "-" + todayKey().slice(0, 7), p: 2, cat: "People", ic: "☕", title: `Check in with ${x.p.name}`, why: `${Math.round(x.h)} h on the clock in 2 weeks but no tickets finished and no code commits recorded. Could be blocked, on non-Jira work, or a tracking gap.`, who: [x.p.name], steps: ["Ask what they're working on and if anything is blocking them", "If it's real work, get it into Jira"], link: "#people", linkText: "See their numbers" });
+  for (const x of quiet.slice(0, 3)) add({ id: "quiet-" + x.p.key + "-" + todayKey().slice(0, 7), p: 2, leadEmail: deptLead(x.p)?.email, cat: "People", ic: "☕", title: `Check in with ${x.p.name}`, why: `${Math.round(x.h)} h on the clock in 2 weeks but no tickets finished and no code commits recorded. Could be blocked, on non-Jira work, or a tracking gap.`, who: [x.p.name], steps: ["Ask what they're working on and if anything is blocking them", "If it's real work, get it into Jira"], link: "#people", linkText: "See their numbers" });
   if (lowLog.length >= 2) add({ id: "time-logging-" + todayKey().slice(0, 7), p: 3, cat: "People", ic: "⌚", title: `Ask ${lowLog.length} people to log time in Jira`, why: `${lowLog.map((x) => x.p.name.split(" ")[0]).join(", ")} log under 25% of their clocked hours. Without it, hours per ticket and cost per project can't be trusted.`, who: lowLog.map((x) => x.p.name), steps: ["Remind the team: log time on the ticket when you stop working on it"], link: "#people", linkText: "See the People tab" });
 
   /* --- account matching --- */
@@ -1189,7 +1317,8 @@ function dueText(p) {
   return "when you get a chance this month";
 }
 function draftFor(src) {
-  const c = contact(src.route || ROUTE[src.cat] || "pm"), me = (pca.getActiveAccount()?.name || "Abhilash").split(" ")[0];
+  const lead = src.leadEmail && src.leadEmail !== meName() ? (S.data.people || []).find((u) => u.email === src.leadEmail) : null;
+  const c = lead ? { k: "lead", first: lead.name.split(" ")[0], email: lead.email } : contact(src.route || ROUTE[src.cat] || "pm"), me = (pca.getActiveAccount()?.name || "Abhilash").split(" ")[0];
   const subj = `${src.p === 1 ? "[Action today] " : src.p === 2 ? "[This week] " : ""}${src.title}`;
   const steps = (src.steps || []).map((s, i) => `${i + 1}. ${s}`).join("\n");
   const body = `Hi ${c.first},
@@ -1294,6 +1423,7 @@ document.addEventListener("click", (e) => {
 });
 
 
+document.addEventListener("click", (e) => { const t = e.target.closest("[data-dept]"); if (!t || !document.querySelector(".dsum")) return; e.preventDefault(); const v = t.dataset.dept; S.dept = v === "__all" || (S.dept === (v === "none" ? "" : v)) ? null : (v === "none" ? "" : v); render(); });
 /* ===== NOT TODAY: record why something slipped, and learn from it ===== */
 const NT = [
   { k: "waiting", t: "Waiting on someone", hint: "Someone else has to act first", back: "3" },
@@ -1530,7 +1660,7 @@ const wsName = (id) => (S.data.people || []).find((u) => u.id === id)?.name || "
 const wsStaffIds = () => { const skip = new Set([...CONFIG.managers, ...(S.map.exclude || [])]); return new Set((S.data.people || []).filter((u) => !skip.has(u.email)).map((u) => u.id)); };
 const wsDay = (d) => new Date(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Dubai" });
 const wsTime = (d) => new Date(d).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
-const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const plural = (n, w) => `${n} ${n === 1 ? w : w === "person" ? "people" : w + "s"}`;
 
 /* ---------- answers (each returns {text, items?, html?}) ---------- */
 const WSA = {
@@ -1542,6 +1672,7 @@ const WSA = {
       <li><b>Who's working?</b> · <b>Who's on leave?</b> · <b>Who's late?</b> Live from Teams Shifts</li>
       <li><b>How is the team doing?</b> Health score and the weakest areas</li>
       <li><b>Security</b> · <b>Course progress</b> · <b>Why do things slip?</b></li>
+      <li><b>How is Development doing?</b> Any department you've set up in Settings</li>
       <li><b>Email Gayathri about …</b> Opens a draft; you press Send</li>
       <li><b>Done 2</b> · <b>Not today 1</b> Act on a numbered item from my last answer</li>
       <li><b>Feedback: …</b> Sends your idea or correction to ${esc(WS_FEEDBACK_TO)}</li></ul>` };
@@ -1614,6 +1745,17 @@ const WSA = {
     return { text: `${c.done} of ${c.total} have finished “${c.title}”${days != null ? ` · due ${days < 0 ? Math.abs(days) + " days ago" : days === 0 ? "today" : "in " + plural(days, "day")}` : ""}.`,
       html: c.left?.length ? `<p class="ws-sub">Not finished: ${c.left.slice(0, 12).map((u) => esc(u.name || u)).join(", ")}${c.left.length > 12 ? "…" : ""}</p><a class="ws-link" href="${MOD("academy", "#/progress")}">Open progress</a>` : "" };
   },
+  dept(id) {
+    const d = depts().find((x) => x.id === id); if (!d) return { text: "I don't know that department." };
+    const ppl = P.filter((p) => deptOf(p)?.id === d.id), ms = ppl.map((p) => metricsFor(p, range()));
+    const sum = (k) => ms.reduce((a, m) => a + (m[k] || 0), 0), clock = sum("clockH"), wip = sum("wip");
+    const facts = [`${plural(ppl.length, "person")}`];
+    if (d.m?.jira) facts.push(`${fmt0(sum("done"))} tickets done in ${S.period} days`, `${fmt0(wip)} in progress (${fmt1(ppl.length ? wip / ppl.length : 0)} each${d.wip ? `, limit ${d.wip}` : ""})`);
+    if (d.m?.github) facts.push(`${fmt0(sum("commits"))} commits`);
+    if (d.m?.logtime && clock) facts.push(`${Math.round(sum("hours") / clock * 100)}% of clocked time logged${d.logPct ? ` (target ${d.logPct}%)` : ""}`);
+    const open = wsOpen().filter((x) => (x.who || []).some((n) => ppl.some((p) => p.name === n)));
+    return { text: `${d.name}: ${facts.join(", ")}.${open.length ? ` ${plural(open.length, "open item")} involve this team:` : ""}`, items: open.length ? open.slice(0, 6) : undefined, html: open.length ? "" : `<a class="ws-link" href="${MOD("team", "#people")}">Open People</a>` };
+  },
   slip() {
     const rec = skips(30); if (!rec.length) return { text: "You haven't put anything off with “Not today” in the last 30 days, so there's no pattern yet." };
     const by = {}; rec.forEach((x) => by[x.reason] = (by[x.reason] || 0) + 1);
@@ -1638,6 +1780,8 @@ function wsUnderstand(text) {
   if ((m = l.match(/^(?:not today|later|skip|snooze)\s*#?(\d+)$/))) return { do: "notoday", n: +m[1] };
   if ((m = t.match(/^(?:email|mail|write to|message)\s+([a-z]+)(?:\s+(?:about|re|regarding|on)\s+(.+))?$/is))) return { do: "email", who: m[1], about: (m[2] || "").trim() };
   const has = (...w) => w.some((x) => l.includes(x));
+  const dm = depts().find((d) => l.includes(d.name.toLowerCase()) || l.includes(d.name.toLowerCase().split(/[ \/&]/)[0]));
+  if (dm) return { do: "dept", id: dm.id };
   if (has("help", "what can you", "commands")) return { do: "help" };
   if (has("waiting", "follow up", "follow-up", "pending reply")) return { do: "waiting" };
   if (has("late", "not clocked", "hasn't clocked", "haven't clocked", "absent")) return { do: "late" };
@@ -1685,7 +1829,7 @@ function wsHandle(text) {
   } else if (u.do === "unknown") {
     wsSay("ai", `<p>I can't understand that one yet; free-form questions come when the AI is connected. Here's what I can do now, or send it as feedback.</p>
       <div class="ws-sugs">${["What needs me today?", "Who's working?", "What am I waiting on?", "Help"].map((s) => `<button class="ws-sug" data-ws="${esc(s)}">${esc(s)}</button>`).join("")}<button class="ws-sug" data-wsfb="${esc(t)}">Send as feedback</button></div>`);
-  } else wsSay("ai", wsAnswer(WSA[u.do]()));
+  } else wsSay("ai", wsAnswer(WSA[u.do](u.id)));
   render();
 }
 
