@@ -1009,13 +1009,14 @@ function priorityItems() {
   if (restOverdue > 0) add({ id: "overdue-rest", p: 2, cat: "Delivery", ic: "⏰", title: `Re-plan ${restOverdue} overdue ticket${restOverdue > 1 ? "s" : ""}`, why: "Past their due date. Stale due dates make it impossible to see what's really late.", steps: ["Open the list", "For each: set a new date, or remove the due date if it doesn't matter"], link: jql("duedate < now() AND statusCategory != Done ORDER BY duedate ASC"), linkText: "Open overdue list", recurring: true });
 
   const wip = P.map((p) => ({ p, n: open.filter((i) => i.cat === "indeterminate" && i.a && p.jira.has(i.a)).length, lim: wipLimit(p) })).filter((x) => x.n >= Math.max(10, x.lim * 3)).sort((a, b) => b.n - a.n);
-  for (const x of wip.slice(0, 3)) add({ id: "wip-" + x.p.key, p: x.n >= Math.max(50, x.lim * 10) ? 1 : 2, leadEmail: deptLead(x.p)?.email, cat: "Delivery", ic: "≡", title: `Ask ${x.p.name} to clean up ${x.n} in-progress tickets`, why: "Nobody works on that many at once. Tickets left in progress hide what's actually being done and wreck the speed numbers.", who: [x.p.name], steps: ["Agree on the 3–5 tickets really in progress", "Move the rest back to To Do, or close them"], link: jql(`assignee = "${x.p.jira.values().next().value}" AND statusCategory = "In Progress" ORDER BY updated ASC`), linkText: "Open their in-progress list", recurring: true });
+  /* paused 2027-01-01: Jira status category lumps Testing/Review/Re-work into "in progress"; re-enable after the status fix */
+  if (false) for (const x of wip.slice(0, 3)) add({ id: "wip-" + x.p.key, p: x.n >= Math.max(50, x.lim * 10) ? 1 : 2, leadEmail: deptLead(x.p)?.email, cat: "Delivery", ic: "≡", title: `Ask ${x.p.name} to clean up ${x.n} in-progress tickets`, why: "Nobody works on that many at once. Tickets left in progress hide what's actually being done and wreck the speed numbers.", who: [x.p.name], steps: ["Agree on the 3–5 tickets really in progress", "Move the rest back to To Do, or close them"], link: jql(`assignee = "${x.p.jira.values().next().value}" AND statusCategory = "In Progress" ORDER BY updated ASC`), linkText: "Open their in-progress list", recurring: true });
 
   const un = open.filter((i) => !i.a).length;
   if (open.length && un / open.length > 0.2) add({ id: "unassigned", p: 2, cat: "Delivery", ic: "⚑", title: `Assign owners to ${un} unowned tickets`, why: `${Math.round(un / open.length * 100)}% of open tickets have nobody responsible. Unowned work doesn't get done.`, steps: ["Start with High priority and bugs", "Assign or close in the next planning session"], link: jql("assignee is EMPTY AND statusCategory != Done ORDER BY priority DESC, created ASC"), linkText: "Open unassigned list", recurring: true });
 
   const stuck = open.filter((i) => i.cat === "indeterminate" && i.catChanged && now - Date.parse(i.catChanged) > 14 * DAY).length;
-  if (stuck >= 10) add({ id: "stuck", p: 2, cat: "Delivery", ic: "⏸", title: `Clear ${stuck} tickets stuck in progress for 2+ weeks`, why: "No status change in over 14 days: either blocked, forgotten, or already done.", steps: ["Raise them in stand-up", "Close, move back, or note the blocker"], link: jql("statusCategory = \"In Progress\" AND status changed BEFORE -14d ORDER BY updated ASC"), linkText: "Open stuck list", recurring: true });
+  if (false && stuck >= 10) add({ id: "stuck", p: 2, cat: "Delivery", ic: "⏸", title: `Clear ${stuck} tickets stuck in progress for 2+ weeks`, why: "No status change in over 14 days: either blocked, forgotten, or already done.", steps: ["Raise them in stand-up", "Close, move back, or note the blocker"], link: jql("statusCategory = \"In Progress\" AND status changed BEFORE -14d ORDER BY updated ASC"), linkText: "Open stuck list", recurring: true });
 
   /* --- time logging & check-ins --- */
   const [s14, e14] = [now - 14 * DAY, now];
@@ -1990,8 +1991,9 @@ function fuMigrate() {
 function fuItems() { if (!FU.ic || Date.now() - FU.icT > 1500) { FU.ic = priorityItems(); FU.icT = Date.now(); } return FU.ic; }
 function fuState(t, base) {
   const it = (base || fuItems()).find((i) => i.id === t.itemId);
-  const now = it ? fuNum(it.title) : (t.itemId ? t.targetNum : null);
-  const gone = t.itemId && !it;
+  const paused = /^(wip-|stuck$)/.test(t.itemId || ""); /* WIP counts paused until the Jira status fix */
+  const now = it ? fuNum(it.title) : (t.itemId && !paused ? t.targetNum : null);
+  const gone = t.itemId && !it && !paused;
   let pct = null;
   if (gone) pct = 1;
   else if (t.base != null && now != null && t.targetNum != null && t.base > t.targetNum) pct = Math.max(0, Math.min(1, (t.base - now) / (t.base - t.targetNum)));
@@ -2000,6 +2002,7 @@ function fuState(t, base) {
   let s;
   if (t.status === "closed") s = { k: "closed", l: t.closedAt && due && Date.parse(t.closedAt) > due + DAY / 2 ? "Closed late" : "Closed", c: "ok" };
   else if (t.status === "notdone") s = { k: "notdone", l: "Not finished", c: "bad" };
+  else if (paused) s = { k: "nodate", l: "Count under review", c: "grey" };
   else if (pct === 1) s = { k: "fixed", l: "Looks done", c: "ok" };
   else if (due && fuNow() > due) s = { k: "overdue", l: "Overdue", c: "bad" };
   else if (!due) s = { k: "nodate", l: "No timeline", c: "grey" };
