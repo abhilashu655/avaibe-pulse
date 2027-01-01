@@ -818,6 +818,7 @@ async function saveMapNow() {
   const body = { ...S.map, savedAt: new Date().toISOString(), savedBy: meName() };
   await G(`/drives/${S.driveId}/root:/${CONFIG.mapFile}:/content`, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   S.map = body; build();
+  if (typeof syncLeaveRouting === "function") syncLeaveRouting().then((x) => { if (x?.changed) toast(`Leave approvals updated: ${x.changes.join("; ")}`); });
 }
 const deptMembers = (id) => (S.data.people || []).filter((u) => deptOf({ email: u.email, dept: u.dept })?.id === id);
 function deptEditor() {
@@ -2465,6 +2466,32 @@ document.addEventListener("click", async (e) => {
   try { await saveMapNow(); const m2 = document.getElementById("stMsg"); if (m2) m2.textContent = "Saved."; }
   catch (err) { const m2 = document.getElementById("stMsg"); if (m2) m2.textContent = "Couldn't save: " + err.message; }
 });
+
+/* ----- keep the leave approval flow's routing file in step with Team → Settings -----
+   leave-routing.json says who approves whom. It is written in full by Attendance → Leave; here we only
+   update the department and head of people already in it, the moment departments are saved. */
+async function syncLeaveRouting() {
+  try {
+    const token = await getToken(), path = `/drives/${S.driveId}/root:/leave-routing.json:/content`;
+    let r; try { r = await G(path, token); } catch (e) { return { skipped: "no routing file yet" }; }
+    if (!r || !r.byUser) return { skipped: "empty routing file" };
+    let pol = null; try { pol = await G(`/drives/${S.driveId}/root:/leave-policy.json:/content`, token); } catch {}
+    const ap = { steps: ["head", "hr"], skipHeadIfSelf: true, ...(pol?.approval || {}) };
+    const nm = (e) => (S.data.people || []).find((u) => (u.email || "").toLowerCase() === e)?.name || r.byUser && Object.values(r.byUser).find((u) => u.email === e)?.name || e;
+    const changes = [];
+    for (const u of Object.values(r.byUser)) {
+      const id = S.map?.people?.[u.email]?.dept, d = id && id !== "none" ? (S.map.departments || []).find((x) => x.id === id) : null;
+      const lead = (d?.lead || "").toLowerCase();
+      const head = ap.steps.includes("head") && lead && !(ap.skipHeadIfSelf && lead === u.email) ? { email: lead, name: nm(lead) } : null;
+      const dept = d?.name || "";
+      if (u.dept !== dept || (u.head?.email || "") !== (head?.email || "")) { changes.push(`${u.name}: ${u.head?.name || "HR"} → ${head?.name || "HR"}`); u.dept = dept; u.head = head; }
+    }
+    if (!changes.length) return { changed: 0 };
+    r.updated = new Date().toISOString(); r.updatedFrom = "Team settings";
+    await G(path, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(r, null, 1) });
+    return { changed: changes.length, changes };
+  } catch (e) { console.warn("leave routing sync", e); return { error: e.message }; }
+}
 
 /* ===== START ===== */
 let started = false;
