@@ -1954,6 +1954,7 @@ document.getElementById("signOutBtn").onclick = () => inIframe ? pca.logoutPopup
 .lp-undo{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
 @media (max-width:720px){.lp-rules{grid-template-columns:1fr}.lp-cal .lp-nm{min-width:150px}}
 .lp-sent{margin:0 0 4px;line-height:2;color:var(--ink2)}.lp-sent .lp-in{margin:0 3px}
+.lp-prog{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--ink2)}.lp-prog b{font-size:13px;color:var(--ink);margin-bottom:2px}.lp-prog em{font-style:normal;font-weight:600;color:var(--ink)}
 </style>
 <script>
 /* ===== AVAIBE PULSE: LEAVE PLANNER — holidays, allowances, department clash check, approval chain =====
@@ -2017,6 +2018,7 @@ async function lpLoad(force) {
     for (const u of LP.users) state.users[u.id] = { ...(state.users[u.id] || {}), ...u };
     LP.staff = LP.users.filter((u) => !ex.has(lpEmail(u)) && (lpDeptOf(lpEmail(u)) || LP.map.people?.[lpEmail(u)] || LV.req.some((r) => r.senderUserId === u.id) || LV.off.some((o) => o.userId === u.id) || CONFIG.userTimeZones[lpEmail(u)]));
     LP.loaded = true;
+    await lpLoadDecisions(); lpWriteRouting();
   } catch (e) { LP.err = e.message || String(e); }
   LP.loading = false; lpRender();
 }
@@ -2096,11 +2098,48 @@ function lpApprovers(email) {
   const d = lpDeptOf(email), a = LP.policy.approval, steps = [];
   for (const s of a.steps) {
     if (s === "head") { if (d?.lead && !(a.skipHeadIfSelf && d.lead.toLowerCase() === email)) steps.push({ role: "Department head", email: d.lead.toLowerCase() }); }
-    else if (s === "hr" && a.hr && a.hr.toLowerCase() !== email) steps.push({ role: "HR", email: a.hr.toLowerCase() });
+    else if (s === "hr" && a.hr && a.hr.toLowerCase() !== email && steps[steps.length - 1]?.email !== a.hr.toLowerCase()) steps.push({ role: "HR", email: a.hr.toLowerCase() });
   }
   return steps;
 }
 const lpWho = (email) => { const u = LP.users.find((x) => lpEmail(x) === email); return u ? lpNm(u) : email; };
+
+/* ---------- routing for the Teams approval flow (Power Automate reads leave-routing.json) ---------- */
+const LP_WIN_TZ = { "Asia/Kolkata": "India Standard Time", "Asia/Dubai": "Arabian Standard Time" };
+function lpRouting() {
+  const byUser = {}, a = LP.policy.approval;
+  for (const u of LP.staff || []) {
+    const em = lpEmail(u), d = lpDeptOf(em), steps = lpApprovers(em), head = steps.find((s) => s.role === "Department head");
+    byUser[u.id] = { name: lpNm(u), email: em, dept: d?.name || "", head: head ? { email: head.email, name: lpWho(head.email) } : null, tz: LP_WIN_TZ[CONFIG.userTimeZones[em] || CONFIG.timeZone] || "Arabian Standard Time" };
+  }
+  return { teamId: CONFIG.teamId, hr: { email: (a.hr || "").toLowerCase(), name: lpWho((a.hr || "").toLowerCase()) }, reasons: Object.fromEntries((LV.reasons || []).map((r) => [r.id, r.displayName])), byUser };
+}
+async function lpWriteRouting(force) {
+  if (!isHR()) return;
+  try {
+    const tk = await lpSpToken(), next = lpRouting(), cur = await lpGetJson(tk, "leave-routing.json");
+    const strip = (o) => o ? JSON.stringify({ ...o, updated: undefined }) : "";
+    if (!force && strip(cur) === strip(next)) return;
+    next.updated = new Date().toISOString();
+    await fetch(`https://graph.microsoft.com/v1.0/drives/${await lpDrive(tk)}/root:/leave-routing.json:/content`, { method: "PUT", headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify(next, null, 1) });
+  } catch (e) { console.warn("leave routing", e); }
+}
+/* what the flow recorded for each pending request: leave-decisions/<requestId>-head.json */
+async function lpLoadDecisions() {
+  LP.dec = LP.dec || {};
+  try {
+    const tk = await lpSpToken(), pend = leaveItems().filter((i) => i.status === "pending" && i.source === "request" && !(i.id in LP.dec));
+    await Promise.all(pend.map(async (i) => { try { LP.dec[i.id] = await lpGetJson(tk, `leave-decisions/${i.id}-head.json`); } catch { LP.dec[i.id] = null; } }));
+  } catch (e) { console.warn("leave decisions", e); }
+}
+function lpStage(it) {
+  if (it.status !== "pending") return "";
+  const h = LP.dec?.[it.id], r = lpRouting().byUser[it.uid];
+  if (h?.outcome === "Approve") return `Head approved (${esc((h.byName || h.by || "").split(" ")[0])}), waiting for ${esc((LP.policy.approval.hr ? lpWho(LP.policy.approval.hr.toLowerCase()) : "HR").split(" ")[0])}`;
+  if (h?.outcome === "Reject") return `Declined by the head (${esc((h.byName || h.by || "").split(" ")[0])})`;
+  if (r?.head) return `Waiting for the head (${esc(r.head.name.split(" ")[0])})`;
+  return `Goes straight to ${esc((LP.policy.approval.hr ? lpWho(LP.policy.approval.hr.toLowerCase()) : "HR").split(" ")[0])}`;
+}
 
 /* ---------- views ---------- */
 const lpDay = (k, o = { weekday: "short", day: "numeric", month: "short" }) => fmtKey(k, o);
@@ -2136,6 +2175,7 @@ function lpCalendar() {
       <p class="lp-lead">${clashes.filter((c) => c.hard).length ? `<b class="bad">${clashes.filter((c) => c.hard).length} request${clashes.filter((c) => c.hard).length > 1 ? "s" : ""} would leave a department short.</b> Check ${clashes.filter((c) => c.hard).length > 1 ? "them" : "it"} before approving.` : pendN ? `<b>${pendN} request${pendN > 1 ? "s" : ""} waiting</b>, no clashes.` : "No requests waiting."}</p>
     </div>
     ${clashes.length ? `<div class="lp-clashes">${clashes.map(lpClashCard).join("")}</div>` : ""}
+    ${items.some((i) => i.status === "pending") ? `<div class="lp-prog"><b>Waiting</b>${items.filter((i) => i.status === "pending").sort((x, y) => x.start - y.start).map((i) => `<span><em>${esc(nameOf(i.uid))}</em> ${esc(i.type)}, ${rangeTxt(i)} · ${lpStage(i)}</span>`).join("")}</div>` : ""}
     <div class="tablewrap lp-cal"><table>${head}${rows || `<tr><td class="muted" style="padding:16px">No staff found. Add people to departments in Team → Settings.</td></tr>`}</table></div>
     <div class="lp-legend"><span><i class="ok"></i>On leave</span><span><i class="pd"></i>Asked, not approved</span><span><i class="cl"></i>Would break the department limit</span><span><i class="hf"></i>Company holiday</span><span><i class="ho"></i>Optional holiday</span><span><i class="we"></i>Weekend</span><span class="muted">Department rows: people off<i class="pl">+asked</i>. Red = over the limit, amber = over it if everything waiting is approved.</span></div>
     ${mHol.length ? `<div class="lp-hols"><b>Holidays this month</b>${mHol.map((h) => `<span class="${h.type}">${lpDay(h.date)} · ${esc(h.name)} <em>${LP_LOC[h.loc]}${h.type === "optional" ? ", optional" : ""}</em></span>`).join("")}</div>` : ""}`;
@@ -2145,7 +2185,7 @@ function lpClashCard(c) {
   const lines = c.days.slice(0, 4).map((x) => `<li>${lpDay(x.k)}: ${x.soft ? `${x.n} of ${x.size} would be off if everything waiting is approved` : `<b>${x.n} of ${x.size}</b> off`} (max ${x.limit})${x.with.length ? ` · already off: ${x.with.map((u) => esc(nameOf(u).split(" ")[0])).join(", ")}` : ""}${x.pend.length ? ` · also asked: ${x.pend.map((u) => esc(nameOf(u).split(" ")[0])).join(", ")}` : ""}</li>`).join("");
   return `<div class="lp-clash ${c.hard ? "hard" : "soft"}"><div class="lp-ch"><span class="who-c">${avatar({ name: nameOf(c.it.uid) })}<b>${esc(nameOf(c.it.uid))}</b></span><span class="pill ${c.hard ? "absent" : "pending"}">${c.hard ? "Clash" : "Possible clash"}</span></div>
     <div class="lp-cd">${esc(c.it.type)} · ${rangeTxt(c.it)} · ${esc(c.d.name)}</div><ul>${lines}${c.days.length > 4 ? `<li class="muted">and ${c.days.length - 4} more day${c.days.length - 4 > 1 ? "s" : ""}</li>` : ""}</ul>
-    <div class="lp-cf">Approval: ${ap.map((s) => `${s.role} (${esc(lpWho(s.email).split(" ")[0])})`).join(" → ") || "no approver set"} · decide in Teams → Shifts → Requests</div></div>`;
+    <div class="lp-cf">${lpStage(c.it)} · approval: ${ap.map((s) => `${s.role} (${esc(lpWho(s.email).split(" ")[0])})`).join(" → ") || "no approver set"}</div></div>`;
 }
 function lpBalView() {
   const year = (LP.month || dubaiDateKey(new Date())).slice(0, 4), B = LP.policy.buckets, rows = lpBalances(year);
@@ -2212,7 +2252,7 @@ async function lpSave() {
     const tk = await lpSpToken();
     const r = await fetch(`https://graph.microsoft.com/v1.0/drives/${await lpDrive(tk)}/root:/${LP_FILE}:/content`, { method: "PUT", headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify(P, null, 1) });
     if (!r.ok) throw new Error("SharePoint " + r.status);
-    LP.policy = lpMerge(P); LP.edit = null; LP.dirty = false;
+    LP.policy = lpMerge(P); LP.edit = null; LP.dirty = false; lpWriteRouting(true);
   } catch (e) { alert("Couldn't save the rules: " + e.message); }
   LP.saving = false; lpRender();
 }
