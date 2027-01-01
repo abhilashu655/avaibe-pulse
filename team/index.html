@@ -2162,7 +2162,7 @@ function followupsView() {
   const open = rows.filter((r) => r.t.status === "open"), ck = open.filter((r) => r.f.ckDue.length);
   const over = cnt("overdue"), risk = cnt("risk"), track = cnt("track"), fixed = cnt("fixed"), closed = rows.filter((r) => r.t.status === "closed"), nd = rows.filter((r) => r.t.status === "notdone");
   const onTime = closed.filter((r) => !(r.t.due && Date.parse(r.t.closedAt) > Date.parse(r.t.due) + DAY / 2)).length;
-  const head = !all.length ? "Nothing assigned yet." : over ? `${over === 1 ? "One is" : over + " are"} overdue${risk ? `, ${risk} behind pace` : ""}.` : risk ? `${risk === 1 ? "One is" : risk + " are"} behind pace.` : ck.length ? `${fuPl(ck.length, "check-in")} due.` : open.length ? "Everything is on track." : "All follow-ups are closed.";
+  const head = !all.length ? "Nothing assigned yet." : over ? `${over === 1 ? "One is" : over + " are"} overdue${risk ? `, ${risk} behind pace` : ""}.` : risk ? `${risk === 1 ? "One is" : risk + " are"} behind pace.` : ck.length ? `${fuPl(ck.length, "check-in")} due.` : open.some((r) => !r.t.due) ? `${open.filter((r) => !r.t.due).length === 1 ? "One follow-up needs" : open.filter((r) => !r.t.due).length + " follow-ups need"} a timeline.` : open.length ? "Everything is on track." : "All follow-ups are closed.";
   const people = [...new Set(all.flatMap((t) => t.to || []))];
   const shown = rows.filter((r) => (FU.filter === "all" || (FU.filter === "open" ? r.t.status === "open" : FU.filter === "closed" ? r.t.status !== "open" : r.f.s.k === FU.filter)) && (!FU.who || (r.t.to || []).includes(FU.who)));
   const chip = (k, l, n) => `<button class="chip ${FU.filter === k ? "on" : ""}" data-fuf="${k}">${l}${n != null ? " " + n : ""}</button>`;
