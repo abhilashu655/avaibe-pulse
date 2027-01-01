@@ -197,7 +197,7 @@ td.wrap{white-space:normal;max-width:380px}
   .mail .chk{flex-direction:row;align-items:center;gap:7px;font-weight:500;font-size:12.5px;color:#4c4558}
   .mail-err{background:#ffe9e7;color:#c22d25;border-radius:10px;padding:9px 12px;font-size:13px}
 .fu-fix{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 18px;padding:12px 16px;border-radius:12px;background:#fff6e6;border:1px solid #f3d7a4;color:#6b4a00;font-size:13.5px}.fu-fix-b{display:flex;gap:8px;flex-wrap:wrap}.fu-ev.ev-correction time{color:#b45309}
-.mail .mail-thread{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-left:3px solid var(--p);background:color-mix(in srgb,var(--p) 7%,transparent);border-radius:6px;margin:8px 0 2px;font-size:13px} .mail .mail-thread span{color:var(--muted)} .mail .mail-asnew{margin-top:6px} .mail input[readonly]{opacity:.75}
+.mail .mail-tag{margin:4px 0 0;font-size:13px;color:var(--muted)} .mail .mail-thread{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-left:3px solid var(--p);background:color-mix(in srgb,var(--p) 7%,transparent);border-radius:6px;margin:8px 0 2px;font-size:13px} .mail .mail-thread span{color:var(--muted)} .mail .mail-asnew{margin-top:6px} .mail input[readonly]{opacity:.75}
   .mail .mail-hold{display:flex;flex-direction:row;gap:10px;align-items:flex-start;margin:4px 0 8px;padding:10px 12px;border-radius:10px;background:#fff6e6;border:1px solid #f3d7a4;font-size:13px;color:#6b4a00}.mail .mail-hold input{margin-top:3px;width:auto;flex:none}.mail-hold a{color:inherit;text-decoration:underline}
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#15121c;color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:3000;transition:all .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .toast.in{transform:translate(-50%,0);opacity:1}
@@ -1457,7 +1457,8 @@ function draftFor(src) {
   if (src.draft) return src.draft;
   const lead = src.leadEmail && src.leadEmail !== meName() ? (S.data.people || []).find((u) => u.email === src.leadEmail) : null;
   const c = lead ? { k: "lead", first: lead.name.split(" ")[0], email: lead.email } : contact(src.route || ROUTE[src.cat] || "pm"), me = (pca.getActiveAccount()?.name || "Abhilash").split(" ")[0];
-  const subj = `${src.p === 1 ? "[Action today] " : src.p === 2 ? "[This week] " : ""}${src.title}`;
+  const subj = src.title; /* no [Action today] / [This week] tag unless you tick it in the email window */
+  const tag = src.p === 1 ? "[Action today]" : src.p === 2 ? "[This week]" : null;
   const steps = (src.steps || []).map((s, i) => `${i + 1}. ${s}`).join("\n");
   const body = `Hi ${c.first},
 
@@ -1469,7 +1470,7 @@ Could you take this on and reply ${dueText(src.p)} with what you've done or a pl
 ${workLinkLine(src.link)}
 Thanks,
 ${me}`;
-  return { to: [c.email], cc: [], subject: subj, body, itemId: src.id || null, contactKey: c.k, hold: src.hold || null, link: src.link || null };
+  return { to: [c.email], cc: [], subject: subj, body, itemId: src.id || null, contactKey: c.k, hold: src.hold || null, link: src.link || null, tag };
 }
 
 function openCompose(d) {
@@ -1487,6 +1488,7 @@ function openCompose(d) {
     <datalist id="mail-ppl">${people.map((u) => `<option value="${esc(u.email)}">${esc(u.name)}</option>`).join("")}</datalist>
     ${tt ? `<div class="mail-thread"><b>↩ Reply all in the original email</b><span>Goes into the thread you sent ${esc(fuDay(tt.mail?.at || tt.at))}${tt.mail?.subject ? ` (“${esc(tt.mail.subject)}”)` : ""}, so everyone sees the history.</span></div>` : ""}
     <label>Subject<input name="subject" value="${esc(tt ? (tt.mail?.subject ? "RE: " + tt.mail.subject.replace(/^RE:\s*/i, "") : "RE: the original email") : d.subject)}" ${tt ? "readonly title=\"Replies keep the original subject\"" : ""} required></label>
+    ${d.tag && !tt ? `<label class="chk mail-tag"><input type="checkbox" name="tag"> Add “${esc(d.tag)}” to the subject</label>` : ""}
     ${d.hold ? `<label class="mail-hold"><input type="checkbox" name="verified" required> <span><b>Check before sending.</b> ${esc(d.hold)} Open <a href="${esc(d.link || "#")}" target="_blank" rel="noopener">the list in Jira</a> and tick this once the numbers look right.</span></label>` : ""}
     ${d.itemId && !d.taskId && typeof fuTimelineBox === "function" ? fuTimelineBox(d) : ""}
     <label>Message<textarea name="body" rows="13" required>${esc(d.body)}</textarea></label>
@@ -1500,6 +1502,7 @@ function openCompose(d) {
   </form>`;
   document.body.appendChild(el);
   if (typeof fuTimelineBind === "function") fuTimelineBind(el);
+  el.querySelector("[name=tag]")?.addEventListener("change", (ev) => { const s = el.querySelector("[name=subject]"), base = s.value.replace(/^\[(Action today|This week)\]\s*/, ""); s.value = ev.target.checked ? `${d.tag} ${base}` : base; });
   const f = el.querySelector("form"), err = el.querySelector(".mail-err"), close = () => el.remove();
   const list = (v) => v.split(/[;,\s]+/).map((x) => x.trim()).filter(Boolean);
   el.querySelector("[data-mx]").onclick = close;
