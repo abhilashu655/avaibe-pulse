@@ -1889,6 +1889,387 @@ document.getElementById("signOutBtn").onclick = () => inIframe ? pca.logoutPopup
   } catch (e) { showSignIn(); alertBox(e); }
 })();
 </script>
+<style>/* leave planner */
+.lp-seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;margin:4px 0 18px}
+.lp-seg button{border:none;background:transparent;padding:7px 14px;border-radius:8px;font:600 13px/1.2 inherit;color:var(--muted);cursor:pointer}
+.lp-seg button:hover{color:var(--ink)}.lp-seg button.on{background:var(--ink);color:#fff}
+.lp-loading{padding:40px;text-align:center;color:var(--muted)}
+.lp-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.lp-mnav{display:flex;align-items:center;gap:6px}.lp-mnav b{font-size:17px;min-width:150px;text-align:center;letter-spacing:-.01em}
+.lp-mnav button{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:32px;height:32px;font-size:16px;cursor:pointer;color:var(--ink2)}
+.lp-mnav .lp-today{font-size:12.5px;padding:0 10px;font-weight:600}
+.lp-lead{margin:0 0 12px;color:var(--ink2);max-width:80ch}.lp-top .lp-lead{margin:0}
+.bad{color:var(--red)}
+.lp-clashes{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;margin-bottom:14px}
+.lp-clash{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber-2);border-radius:12px;padding:12px 14px}
+.lp-clash.hard{border-left-color:var(--red)}
+.lp-ch{display:flex;justify-content:space-between;align-items:center;gap:8px}.lp-ch .who-c{display:flex;align-items:center;gap:8px}
+.lp-cd{color:var(--ink2);font-size:13px;margin:6px 0 4px}.lp-clash ul{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink2)}.lp-clash li{margin:2px 0}
+.lp-cf{margin-top:8px;font-size:12px;color:var(--muted);border-top:1px solid var(--line2);padding-top:7px}
+.lp-cal{overflow:auto}.lp-cal table{border-collapse:separate;border-spacing:0;font-size:12px;width:max-content;min-width:100%}
+.lp-cal th,.lp-cal td{border:none;border-bottom:1px solid var(--line2);padding:0;height:30px;min-width:27px;text-align:center;font-weight:500}
+.lp-cal th{height:40px;color:var(--muted);font-size:11.5px;position:sticky;top:0;background:var(--card);z-index:2}
+.lp-cal th span{display:block;font-size:10px;color:#a39dae}
+.lp-cal th.td{color:var(--p);font-weight:700}.lp-cal td.td{box-shadow:inset 1px 0 0 var(--p-line),inset -1px 0 0 var(--p-line)}
+.lp-cal .lp-nm{position:sticky;left:0;background:var(--card);z-index:1;text-align:left;padding:0 14px 0 12px;min-width:210px;white-space:nowrap;border-right:1px solid var(--line)}
+.lp-cal th.lp-nm{z-index:3}.lp-cal .lp-nm .who-c{display:flex;align-items:center;gap:8px}.lp-cal .lp-nm .av{width:22px;height:22px;font-size:9.5px}
+.lp-cal td.we,.lp-cal th.we{background:#faf9fc}
+.lp-cal tr.lp-dh td{background:#f7f5fb;height:34px;font-weight:700;color:var(--ink2);border-top:1px solid var(--line)}
+.lp-cal tr.lp-dh .lp-nm{background:#f7f5fb}.lp-cal tr.lp-dh .lp-nm span{display:block;font:500 11px/1.2 inherit;color:var(--muted)}
+.lp-cal tr.lp-dh td i{font-style:normal;color:var(--amber);font-size:10px}
+.lp-cal tr.lp-dh td.some{color:var(--ink)}.lp-cal tr.lp-dh td.risk{background:var(--amber-bg);color:var(--amber)}.lp-cal tr.lp-dh td.over{background:var(--red-bg);color:var(--red)}
+.lp-cal td.hf{background:var(--p-soft)}.lp-cal td.ho{background:repeating-linear-gradient(135deg,transparent 0 4px,#efe6ff 4px 6px)}
+.lp-cal td.ok b,.lp-cal td.pd b{display:block;margin:5px 2px;height:18px;border-radius:5px;background:var(--p)}
+.lp-cal td b.lpb-sick{background:var(--blue-2)}.lp-cal td b.lpb-optional{background:#b57cff}.lp-cal td b.lpb-none{background:var(--grey)}
+.lp-cal td.pd b{background:repeating-linear-gradient(135deg,var(--amber-2) 0 4px,#ffd27a 4px 8px)}
+.lp-cal td.cl b{background:repeating-linear-gradient(135deg,var(--red) 0 4px,#ff8a80 4px 8px)}
+.lp-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:12px;color:var(--ink2);align-items:center}
+.lp-legend i{display:inline-block;width:14px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px;background:var(--p)}
+.lp-legend i.pd{background:repeating-linear-gradient(135deg,var(--amber-2) 0 3px,#ffd27a 3px 6px)}.lp-legend i.cl{background:repeating-linear-gradient(135deg,var(--red) 0 3px,#ff8a80 3px 6px)}
+.lp-legend i.hf{background:var(--p-soft);border:1px solid var(--p-line)}.lp-legend i.ho{background:repeating-linear-gradient(135deg,#fff 0 3px,#e2d1ff 3px 5px);border:1px solid var(--p-line)}.lp-legend i.we{background:#f1eff5}
+.lp-legend i.pl{display:inline;background:none;font-style:normal;color:var(--amber);margin:0 0 0 1px;width:auto}
+.lp-hols{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;font-size:12.5px}
+.lp-hols b{margin-right:4px}.lp-hols span{padding:4px 10px;border-radius:999px;background:var(--p-soft);color:var(--p2)}
+.lp-hols span.optional{background:var(--card);border:1px dashed var(--p-line)}.lp-hols em{font-style:normal;color:var(--muted);margin-left:4px}
+.lp-bt-t td{vertical-align:middle}.lp-bal{min-width:130px}.lp-bt{display:flex;gap:6px;align-items:baseline}.lp-bt b{font-size:15px}.lp-bt i{font-style:normal;font-size:11.5px;color:var(--amber)}.lp-bt span{font-size:11.5px;color:var(--muted)}
+.lp-bar{position:relative;height:5px;background:var(--grey-bg);border-radius:9px;margin:4px 0 3px;overflow:hidden}.lp-bar u{position:absolute;inset:0 auto 0 0;background:#ffd27a}.lp-bar s{position:absolute;inset:0 auto 0 0;background:var(--p);z-index:1}
+.lp-left{font-size:11.5px;color:var(--muted)}.lp-bal.low .lp-left{color:var(--amber)}.lp-bal.over .lp-left{color:var(--red);font-weight:700}.lp-bal.over .lp-bar s{background:var(--red)}
+.lp-foot{margin-top:10px}
+.lp-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
+.lp-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.lp-wide{grid-column:1/-1}
+.lp-card h3{margin:0 0 12px;font-size:15px;letter-spacing:-.01em}.lp-card h4{margin:16px 0 8px;font-size:13px;color:var(--ink2)}
+.lp-row{display:flex;align-items:center;gap:8px;margin:7px 0;flex-wrap:wrap}
+.lp-in{font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.lp-in:focus{outline:2px solid var(--p-line);border-color:var(--p)}.lp-in:disabled{background:var(--grey-bg);color:var(--ink2)}
+.lp-in.w1,span.w1{width:160px}.lp-in.w2{width:66px}.lp-in.w3{flex:1;min-width:140px}
+.lp-mini{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}.lp-mini th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.lp-mini td{padding:5px 8px;border-bottom:1px solid var(--line2)}.lp-hol td .lp-in{width:100%}.lp-hol td:first-child{white-space:nowrap}.lp-hol td:first-child .lp-in{width:150px}
+.lp-x{border:none;background:none;font-size:18px;color:var(--muted);cursor:pointer;padding:0 6px}.lp-x:hover{color:var(--red)}
+.lp-add{margin-top:10px;border:1px dashed var(--p-line);background:var(--p-soft);color:var(--p2);font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer}
+.lp-warn{margin:12px 0 0;padding:9px 12px;border-radius:9px;background:var(--amber-bg);color:#8a5300;font-size:12.5px}
+.lp-steps{margin:0 0 10px;padding-left:20px}.lp-steps li{margin:6px 0}.lp-chk{display:flex;gap:8px;align-items:center;font-size:13px}
+.lp-locs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 16px}.lp-locs label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.lp-save{position:static;bottom:12px;margin-top:16px;display:flex;align-items:center;gap:10px;justify-content:flex-end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
+.lp-save span{margin-right:auto;font-size:13px;color:var(--muted)}.lp-save.on{position:sticky}.lp-save.on span{color:var(--amber);font-weight:600}
+.lp-undo{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
+@media (max-width:720px){.lp-rules{grid-template-columns:1fr}.lp-cal .lp-nm{min-width:150px}}
+.lp-sent{margin:0 0 4px;line-height:2;color:var(--ink2)}.lp-sent .lp-in{margin:0 3px}
+</style>
+<script>
+/* ===== AVAIBE PULSE: LEAVE PLANNER — holidays, allowances, department clash check, approval chain =====
+   Everything here is driven by leave-policy.json in SharePoint (Insights library), edited on the Rules view.
+   Staff never see this: they apply in Teams → Shifts. */
+const LP_HOLIDAYS_2027 = [
+  ["2027-01-01", "New Year's Day", "both", "fixed"], ["2027-01-15", "Pongal", "india", "optional"], ["2027-01-26", "Republic Day", "india", "fixed"],
+  ["2027-03-06", "Maha Shivaratri", "both", "optional"], ["2027-03-10", "Eid al-Fitr", "both", "fixed"], ["2027-03-26", "Good Friday", "both", "fixed"],
+  ["2027-04-15", "Vishu", "both", "optional"], ["2027-05-01", "May Day", "india", "fixed"], ["2027-05-17", "Eid al-Adha (Bakrid)", "both", "optional"],
+  ["2027-06-07", "Islamic New Year", "uae", "fixed"], ["2027-08-15", "Independence Day", "india", "fixed"], ["2027-08-16", "Eid-e-Milad", "uae", "fixed"],
+  ["2027-09-13", "Onam", "both", "optional"], ["2027-10-02", "Gandhi Jayanti", "india", "fixed"], ["2027-10-08", "Navaratri", "both", "optional"],
+  ["2027-10-09", "Vijaya Dashami", "both", "optional"], ["2027-10-20", "Diwali", "both", "optional"], ["2027-11-30", "Commemoration Day", "uae", "fixed"],
+  ["2027-12-25", "Christmas", "both", "optional"]
+].map(([date, name, loc, type]) => ({ date, name, loc, type }));
+const LP_DEFAULT = {
+  version: 1,
+  holidays: LP_HOLIDAYS_2027,
+  buckets: [
+    { key: "planned", label: "Planned leave", days: 12, note: "" },
+    { key: "optional", label: "Optional holidays", days: 4, note: "Festive days from the calendar, or their birthday" },
+    { key: "sick", label: "Sick leave", days: 4, note: "" }
+  ],
+  reasonMap: {}, // Shifts reason name (lower case) → bucket key, or "none"
+  clash: { rule: "half", min: 1, overrides: {} }, // max people off per department per day = floor(size / 2), at least min
+  approval: { steps: ["head", "hr"], hr: "sujit@avaibe.com", skipHeadIfSelf: true },
+  locations: {}, // email → "india" | "uae" (blank = from the attendance time zone)
+  log: []
+};
+const LP_FILE = "leave-policy.json", LP_MAP_FILE = "people-map.json";
+const LP = { view: "calendar", month: null, loaded: false, loading: false, err: null, policy: null, map: null, users: [], drive: null, edit: null, dirty: false, saving: false };
+const LP_LOC = { india: "India", uae: "UAE", both: "India & UAE" };
+
+/* ---------- loading ---------- */
+async function lpSpToken() { return (await pca.acquireTokenSilent({ scopes: ["Sites.ReadWrite.All"], account: pca.getActiveAccount() || pca.getAllAccounts()[0] })).accessToken; }
+async function lpDrive(tk) {
+  if (LP.drive) return LP.drive;
+  const H = { Authorization: "Bearer " + tk };
+  const site = await fetch("https://graph.microsoft.com/v1.0/sites/avaibe1.sharepoint.com:/sites/AvaibeInsights", { headers: H });
+  if (!site.ok) throw new Error("SharePoint site " + site.status);
+  const sid = (await site.json()).id, drives = await (await fetch(`https://graph.microsoft.com/v1.0/sites/${sid}/drives`, { headers: H })).json();
+  const d = (drives.value || []).find((x) => x.name === "Insights") || (drives.value || [])[0];
+  if (!d) throw new Error("Insights library not found");
+  return (LP.drive = d.id);
+}
+async function lpGetJson(tk, file) {
+  const r = await fetch(`https://graph.microsoft.com/v1.0/drives/${await lpDrive(tk)}/root:/${file}:/content`, { headers: { Authorization: "Bearer " + tk } });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(file + " " + r.status);
+  return r.json();
+}
+async function lpLoad(force) {
+  if (LP.loading || (LP.loaded && !force)) return;
+  LP.loading = true; LP.err = null; lpRender();
+  try {
+    const token = await getToken();
+    const tk = await lpSpToken();
+    const [pol, map, users] = await Promise.all([lpGetJson(tk, LP_FILE), lpGetJson(tk, LP_MAP_FILE), graphAll("/users?$select=id,displayName,mail,userPrincipalName,userType&$top=999", token), fetchLeave(token, !!force)]);
+    LP.policy = lpMerge(pol); LP.map = map || { departments: [], people: {} };
+    const ex = new Set(CONFIG.excludeUserEmails.map((x) => x.toLowerCase()));
+    LP.users = users.filter((u) => u.userType !== "Guest" && /@avaibe\.com$/i.test(u.mail || u.userPrincipalName || ""));
+    for (const u of LP.users) state.users[u.id] = { ...(state.users[u.id] || {}), ...u };
+    LP.staff = LP.users.filter((u) => !ex.has(lpEmail(u)) && (lpDeptOf(lpEmail(u)) || LP.map.people?.[lpEmail(u)] || LV.req.some((r) => r.senderUserId === u.id) || LV.off.some((o) => o.userId === u.id) || CONFIG.userTimeZones[lpEmail(u)]));
+    LP.loaded = true;
+  } catch (e) { LP.err = e.message || String(e); }
+  LP.loading = false; lpRender();
+}
+function lpMerge(p) {
+  const d = JSON.parse(JSON.stringify(LP_DEFAULT));
+  if (!p) return d;
+  return { ...d, ...p, clash: { ...d.clash, ...(p.clash || {}) }, approval: { ...d.approval, ...(p.approval || {}) }, buckets: p.buckets?.length ? p.buckets : d.buckets, holidays: p.holidays || d.holidays, reasonMap: p.reasonMap || {}, locations: p.locations || {}, log: p.log || [] };
+}
+
+/* ---------- model ---------- */
+const lpEmail = (u) => (u?.mail || u?.userPrincipalName || "").toLowerCase();
+const lpUid2Email = (uid) => lpEmail(state.users[uid]);
+const lpDepts = () => LP.map?.departments || [];
+function lpDeptOf(email) { const id = LP.map?.people?.[email]?.dept; return id && id !== "none" ? lpDepts().find((d) => d.id === id) || null : null; }
+function lpDeptMembers(d) { return (LP.staff || []).filter((u) => lpDeptOf(lpEmail(u))?.id === d.id); }
+function lpLimit(d) {
+  const o = LP.policy.clash.overrides?.[d.id];
+  if (o !== undefined && o !== null && o !== "") return +o;
+  const n = lpDeptMembers(d).length;
+  return Math.max(+LP.policy.clash.min || 0, Math.floor(n / 2));
+}
+function lpLocOf(email) { return LP.policy.locations?.[email] || (CONFIG.userTimeZones[email] === "Asia/Kolkata" ? "india" : CONFIG.userTimeZones[email] ? "uae" : "india"); }
+function lpHoliday(k, email) { const loc = lpLocOf(email); return LP.policy.holidays.find((h) => h.date === k && (h.loc === "both" || h.loc === loc)) || null; }
+const lpWeekend = (k) => { const w = new Date(k + "T12:00:00Z").getUTCDay(); return w === 0 || w === 6; };
+const lpWorkday = (k, email) => !lpWeekend(k) && !(lpHoliday(k, email)?.type === "fixed");
+function lpBucketOf(reasonId) {
+  const nm = (reasonName(reasonId) || "").toLowerCase(), m = LP.policy.reasonMap || {};
+  if (m[nm]) return m[nm];
+  if (/optional|festive|birthday|b'?day/.test(nm)) return "optional";
+  if (/sick|medical/.test(nm)) return "sick";
+  if (/unpaid|parental|maternity|paternity/.test(nm)) return "none";
+  return "planned";
+}
+const lpOff = (it) => ["approved", "recorded", "emergency"].includes(it.status);
+/* working days an item uses (weekends and the person's fixed holidays don't count; a short item is half a day) */
+function lpUsedDays(it, year) {
+  const email = lpUid2Email(it.uid);
+  const days = leaveDays(it).filter((k) => (!year || k.startsWith(year)) && lpWorkday(k, email));
+  if (!days.length) return 0;
+  return it.end - it.start < 20 * 3600e3 ? 0.5 : days.length;
+}
+function lpItems() { return leaveItems().filter((it) => it.status !== "declined"); }
+/* per department per day: who is off (approved/recorded) and who has asked (pending) */
+function lpDayLoad(d, k, items) {
+  const mem = new Set(lpDeptMembers(d).map((u) => u.id)), off = [], pend = [];
+  for (const it of items) { if (!mem.has(it.uid) || !leaveDays(it, k, k).length || !lpWorkday(k, lpUid2Email(it.uid))) continue; (lpOff(it) ? off : pend).push(it); }
+  return { off, pend, limit: lpLimit(d), size: mem.size };
+}
+/* clashes: a pending request that would push its department over the limit on any working day */
+function lpClashes(items = lpItems()) {
+  const out = [];
+  for (const it of items.filter((x) => x.status === "pending")) {
+    const d = lpDeptOf(lpUid2Email(it.uid)); if (!d) continue;
+    const bad = [];
+    for (const k of leaveDays(it)) {
+      if (!lpWorkday(k, lpUid2Email(it.uid))) continue;
+      const L = lpDayLoad(d, k, items), already = L.off.filter((x) => x.uid !== it.uid).length, others = L.pend.filter((x) => x.uid !== it.uid);
+      if (already + 1 > L.limit) bad.push({ k, n: already + 1, limit: L.limit, size: L.size, with: L.off.filter((x) => x.uid !== it.uid).map((x) => x.uid), pend: others.map((x) => x.uid) });
+      else if (others.length && already + 1 + others.length > L.limit) bad.push({ k, soft: true, n: already + 1 + others.length, limit: L.limit, size: L.size, with: L.off.map((x) => x.uid), pend: others.map((x) => x.uid) });
+    }
+    if (bad.length) out.push({ it, d, days: bad, hard: bad.some((b) => !b.soft) });
+  }
+  return out.sort((a, b) => b.hard - a.hard || a.it.start - b.it.start);
+}
+function lpBalances(year) {
+  const items = lpItems(), B = LP.policy.buckets;
+  return (LP.staff || []).map((u) => {
+    const mine = items.filter((it) => it.uid === u.id), row = { u, d: lpDeptOf(lpEmail(u)), used: {}, pend: {} };
+    for (const b of B) { row.used[b.key] = 0; row.pend[b.key] = 0; }
+    row.used.none = 0; row.pend.none = 0;
+    for (const it of mine) { const b = lpBucketOf(it.reasonId), n = lpUsedDays(it, year); if (!(b in row.used)) continue; (lpOff(it) ? row.used : row.pend)[b] += n; }
+    return row;
+  }).sort((a, b) => (!a.d - !b.d) || (a.d?.name || "").localeCompare(b.d?.name || "") || lpNm(a.u).localeCompare(lpNm(b.u)));
+}
+const lpNm = (u) => u.displayName || lpEmail(u);
+function lpApprovers(email) {
+  const d = lpDeptOf(email), a = LP.policy.approval, steps = [];
+  for (const s of a.steps) {
+    if (s === "head") { if (d?.lead && !(a.skipHeadIfSelf && d.lead.toLowerCase() === email)) steps.push({ role: "Department head", email: d.lead.toLowerCase() }); }
+    else if (s === "hr" && a.hr && a.hr.toLowerCase() !== email) steps.push({ role: "HR", email: a.hr.toLowerCase() });
+  }
+  return steps;
+}
+const lpWho = (email) => { const u = LP.users.find((x) => lpEmail(x) === email); return u ? lpNm(u) : email; };
+
+/* ---------- views ---------- */
+const lpDay = (k, o = { weekday: "short", day: "numeric", month: "short" }) => fmtKey(k, o);
+function lpCalendar() {
+  const today = dubaiDateKey(new Date()), m = LP.month || today.slice(0, 7), [y, mo] = m.split("-").map(Number);
+  const n = new Date(Date.UTC(y, mo, 0)).getUTCDate(), keys = Array.from({ length: n }, (_, i) => `${m}-${String(i + 1).padStart(2, "0")}`);
+  const items = lpItems(), clashes = lpClashes(items), groups = [...lpDepts().map((d) => ({ d, mem: lpDeptMembers(d) })), { d: null, mem: (LP.staff || []).filter((u) => !lpDeptOf(lpEmail(u))) }].filter((g) => g.mem.length);
+  const mHol = LP.policy.holidays.filter((h) => h.date.startsWith(m));
+  const head = `<tr><th class="lp-nm"></th>${keys.map((k) => `<th class="${lpWeekend(k) ? "we" : ""} ${k === today ? "td" : ""}"><span>${lpDay(k, { weekday: "narrow" })}</span>${+k.slice(8)}</th>`).join("")}</tr>`;
+  const rows = groups.map(({ d, mem }) => {
+    const lim = d ? lpLimit(d) : null;
+    const dh = `<tr class="lp-dh"><td class="lp-nm"><b>${esc(d ? d.name : "No department")}</b><span>${mem.length} ${mem.length === 1 ? "person" : "people"}${d ? ` · max ${lim} off` : " · set it in Team → Settings"}</span></td>${keys.map((k) => {
+      if (!d) return `<td class="${lpWeekend(k) ? "we" : ""}"></td>`;
+      const L = lpDayLoad(d, k, items), n = L.off.length, p = L.pend.length;
+      const cls = n > lim ? "over" : n + p > lim ? "risk" : n ? "some" : "";
+      return `<td class="${lpWeekend(k) ? "we" : ""} ${cls}" title="${n} off${p ? `, ${p} asked` : ""} · max ${lim}">${n || p ? `${n}${p ? `<i>+${p}</i>` : ""}` : ""}</td>`;
+    }).join("")}</tr>`;
+    return dh + mem.sort((a, b) => lpNm(a).localeCompare(lpNm(b))).map((u) => {
+      const em = lpEmail(u);
+      return `<tr><td class="lp-nm"><span class="who-c">${avatar({ name: lpNm(u) })}<span>${esc(lpNm(u))} ${tzTag(CONFIG.userTimeZones[em] || CONFIG.timeZone)}</span></span></td>${keys.map((k) => {
+        const h = lpHoliday(k, em), it = leaveOn(u.id, k, items);
+        const cl = it && it.status === "pending" && clashes.some((c) => c.it.id === it.id && c.days.some((x) => x.k === k && !x.soft));
+        const c = it ? (it.status === "pending" ? "pd" : "ok") + (cl ? " cl" : "") : h?.type === "fixed" ? "hf" : h ? "ho" : lpWeekend(k) ? "we" : "";
+        const t = it ? `${it.type} · ${LV_LABEL[it.status]}${cl ? " · CLASH" : ""}` : h ? `${h.name} (${h.type === "fixed" ? "holiday" : "optional"})` : "";
+        return `<td class="${c} ${k === today ? "td" : ""}" ${t ? `title="${esc(t)}"` : ""}>${it ? `<b class="lpb-${lpBucketOf(it.reasonId)}"></b>` : ""}</td>`;
+      }).join("")}</tr>`;
+    }).join("");
+  }).join("");
+  const pendN = items.filter((i) => i.status === "pending").length;
+  return `
+    <div class="lp-top">
+      <div class="lp-mnav"><button data-lpm="-1" aria-label="Previous month">‹</button><b>${fmtKey(m + "-01", { month: "long", year: "numeric" })}</b><button data-lpm="1" aria-label="Next month">›</button>${m !== today.slice(0, 7) ? `<button class="lp-today" data-lpm="0">This month</button>` : ""}</div>
+      <p class="lp-lead">${clashes.filter((c) => c.hard).length ? `<b class="bad">${clashes.filter((c) => c.hard).length} request${clashes.filter((c) => c.hard).length > 1 ? "s" : ""} would leave a department short.</b> Check ${clashes.filter((c) => c.hard).length > 1 ? "them" : "it"} before approving.` : pendN ? `<b>${pendN} request${pendN > 1 ? "s" : ""} waiting</b>, no clashes.` : "No requests waiting."}</p>
+    </div>
+    ${clashes.length ? `<div class="lp-clashes">${clashes.map(lpClashCard).join("")}</div>` : ""}
+    <div class="tablewrap lp-cal"><table>${head}${rows || `<tr><td class="muted" style="padding:16px">No staff found. Add people to departments in Team → Settings.</td></tr>`}</table></div>
+    <div class="lp-legend"><span><i class="ok"></i>On leave</span><span><i class="pd"></i>Asked, not approved</span><span><i class="cl"></i>Would break the department limit</span><span><i class="hf"></i>Company holiday</span><span><i class="ho"></i>Optional holiday</span><span><i class="we"></i>Weekend</span><span class="muted">Department rows: people off<i class="pl">+asked</i>. Red = over the limit, amber = over it if everything waiting is approved.</span></div>
+    ${mHol.length ? `<div class="lp-hols"><b>Holidays this month</b>${mHol.map((h) => `<span class="${h.type}">${lpDay(h.date)} · ${esc(h.name)} <em>${LP_LOC[h.loc]}${h.type === "optional" ? ", optional" : ""}</em></span>`).join("")}</div>` : ""}`;
+}
+function lpClashCard(c) {
+  const em = lpUid2Email(c.it.uid), ap = lpApprovers(em);
+  const lines = c.days.slice(0, 4).map((x) => `<li>${lpDay(x.k)}: ${x.soft ? `${x.n} of ${x.size} would be off if everything waiting is approved` : `<b>${x.n} of ${x.size}</b> off`} (max ${x.limit})${x.with.length ? ` · already off: ${x.with.map((u) => esc(nameOf(u).split(" ")[0])).join(", ")}` : ""}${x.pend.length ? ` · also asked: ${x.pend.map((u) => esc(nameOf(u).split(" ")[0])).join(", ")}` : ""}</li>`).join("");
+  return `<div class="lp-clash ${c.hard ? "hard" : "soft"}"><div class="lp-ch"><span class="who-c">${avatar({ name: nameOf(c.it.uid) })}<b>${esc(nameOf(c.it.uid))}</b></span><span class="pill ${c.hard ? "absent" : "pending"}">${c.hard ? "Clash" : "Possible clash"}</span></div>
+    <div class="lp-cd">${esc(c.it.type)} · ${rangeTxt(c.it)} · ${esc(c.d.name)}</div><ul>${lines}${c.days.length > 4 ? `<li class="muted">and ${c.days.length - 4} more day${c.days.length - 4 > 1 ? "s" : ""}</li>` : ""}</ul>
+    <div class="lp-cf">Approval: ${ap.map((s) => `${s.role} (${esc(lpWho(s.email).split(" ")[0])})`).join(" → ") || "no approver set"} · decide in Teams → Shifts → Requests</div></div>`;
+}
+function lpBalView() {
+  const year = (LP.month || dubaiDateKey(new Date())).slice(0, 4), B = LP.policy.buckets, rows = lpBalances(year);
+  const over = rows.filter((r) => B.some((b) => r.used[b.key] + r.pend[b.key] > b.days));
+  const cell = (r, b) => { const u = r.used[b.key], p = r.pend[b.key], left = b.days - u - p, pct = Math.min(100, ((u + p) / (b.days || 1)) * 100);
+    return `<td><div class="lp-bal ${left < 0 ? "over" : left <= 1 ? "low" : ""}"><div class="lp-bt"><b>${lpN(u)}</b>${p ? `<i>+${lpN(p)} asked</i>` : ""}<span>of ${b.days}</span></div><div class="lp-bar"><s style="width:${Math.min(100, (u / (b.days || 1)) * 100)}%"></s><u style="width:${pct}%"></u></div><div class="lp-left">${left < 0 ? `${lpN(-left)} over` : `${lpN(left)} left`}</div></div></td>`; };
+  return `
+    <p class="lp-lead">${year} allowances: ${B.map((b) => `<b>${b.days}</b> ${esc(b.label.toLowerCase())}`).join(", ")}. Weekends and company holidays don't count.${over.length ? ` <b class="bad">${over.length} ${over.length === 1 ? "person is" : "people are"} over an allowance</b> (counting what they've asked for).` : ""}</p>
+    <div class="tablewrap"><table class="lp-bt-t"><thead><tr><th>Staff</th><th>Department</th>${B.map((b) => `<th>${esc(b.label)}</th>`).join("")}<th>Unpaid / not counted</th></tr></thead>
+    <tbody>${rows.map((r) => `<tr><td><span class="who-c">${avatar({ name: lpNm(r.u) })}<span><b>${esc(lpNm(r.u))}</b> ${tzTag(CONFIG.userTimeZones[lpEmail(r.u)] || CONFIG.timeZone)}</span></span></td><td class="muted">${esc(r.d?.name || "—")}</td>${B.map((b) => cell(r, b)).join("")}<td class="num muted">${lpN(r.used.none + r.pend.none) || "—"}</td></tr>`).join("") || `<tr><td colspan="9" class="muted">No staff.</td></tr>`}</tbody></table></div>
+    <p class="muted small lp-foot">Which Shifts reason counts as which allowance is set on the Rules view. Staff can't see these numbers.</p>`;
+}
+const lpN = (x) => String(Math.round(x * 10) / 10);
+
+/* ---------- rules editor ---------- */
+function lpRules() {
+  const P = LP.edit || (LP.edit = JSON.parse(JSON.stringify(LP.policy))), hr = isHR();
+  const dis = hr ? "" : "disabled";
+  const reasons = (LV.reasons || []).filter((r) => r.isActive !== false);
+  const opt = (v, cur, label) => `<option value="${v}" ${v === cur ? "selected" : ""}>${esc(label)}</option>`;
+  const bOpts = (cur) => P.buckets.map((b) => opt(b.key, cur, b.label)).join("") + opt("none", cur, "Not counted (unpaid etc.)");
+  const yr = [...new Set(P.holidays.map((h) => h.date.slice(0, 4)))].sort();
+  return `
+    <p class="lp-lead">${hr ? "Change any rule and press <b>Save rules</b>. The calendar, clash checks, balances and the Teams approval flow all read from here." : "Only HR and admins can change these rules."}</p>
+    <div class="lp-rules">
+      <section class="lp-card"><h3>Allowances per year</h3>
+        ${P.buckets.map((b, i) => `<div class="lp-row"><input class="lp-in w1" data-b="${i}" data-f="label" value="${esc(b.label)}" ${dis}><input class="lp-in w2 num" type="number" min="0" step="0.5" data-b="${i}" data-f="days" value="${b.days}" ${dis}><span class="muted small">days</span><input class="lp-in w3" data-b="${i}" data-f="note" value="${esc(b.note || "")}" placeholder="Note (optional)" ${dis}></div>`).join("")}
+        <h4>Which Shifts reason counts where</h4>
+        ${reasons.length ? reasons.map((r) => { const k = r.displayName.toLowerCase(); return `<div class="lp-row"><span class="w1">${esc(r.displayName)}</span><select class="lp-in" data-rm="${esc(k)}" ${dis}>${bOpts(P.reasonMap[k] || lpBucketOf(r.id))}</select></div>`; }).join("") : `<p class="muted small">No Shifts reasons loaded.</p>`}
+        ${reasons.some((r) => /optional|festive|birthday/i.test(r.displayName)) ? "" : `<p class="lp-warn">There's no “Optional holiday” reason in Shifts yet, so staff can't mark a festive day or birthday. It needs adding in Teams (I'll ask before doing it).</p>`}
+      </section>
+      <section class="lp-card"><h3>Department limit</h3>
+        <p class="lp-sent">At most <b>half the department</b> can be off on the same working day (rounded down), but never fewer than <input class="lp-in w2 num" type="number" min="0" data-cm value="${P.clash.min}" ${dis}> ${P.clash.min == 1 ? "person" : "people"}. Use an override for a department that needs a different number.</p>
+        <table class="lp-mini"><thead><tr><th>Department</th><th>People</th><th>Rule gives</th><th>Override</th></tr></thead><tbody>
+        ${lpDepts().map((d) => { const n = lpDeptMembers(d).length, rule = Math.max(+P.clash.min || 0, Math.floor(n / 2)); return `<tr><td>${esc(d.name)}</td><td class="num">${n}</td><td class="num">${rule}</td><td><input class="lp-in w2 num" type="number" min="0" data-co="${esc(d.id)}" value="${P.clash.overrides?.[d.id] ?? ""}" placeholder="–" ${dis}></td></tr>`; }).join("") || `<tr><td colspan="4" class="muted">No departments yet (Team → Settings).</td></tr>`}
+        </tbody></table>
+        <p class="muted small">Clashes are shown to HR only. Department heads aren't told.</p>
+      </section>
+      <section class="lp-card"><h3>Who approves</h3>
+        <ol class="lp-steps"><li><b>Department head</b> <span class="muted">(the lead set for each department in Team → Settings)</span></li><li><b>HR</b> <select class="lp-in" data-hr ${dis}>${LP.users.filter((u) => u.userType !== "Guest").sort((a, b) => lpNm(a).localeCompare(lpNm(b))).map((u) => opt(lpEmail(u), (P.approval.hr || "").toLowerCase(), lpNm(u))).join("")}</select></li></ol>
+        <label class="lp-chk"><input type="checkbox" data-self ${P.approval.skipHeadIfSelf ? "checked" : ""} ${dis}> If the head asks for leave, it goes straight to HR</label>
+        <table class="lp-mini"><thead><tr><th>Department</th><th>Head</th></tr></thead><tbody>${lpDepts().map((d) => `<tr><td>${esc(d.name)}</td><td>${d.lead ? esc(lpWho(d.lead.toLowerCase())) : `<span class="bad">No head set, goes straight to HR</span>`}</td></tr>`).join("")}</tbody></table>
+        <p class="muted small">Staff still apply only in Teams → Shifts. The head gets an approval card in Teams once the Power Automate flow is switched on.</p>
+      </section>
+      <section class="lp-card lp-wide"><h3>Company holidays ${yr.join(", ")}</h3>
+        <table class="lp-mini lp-hol"><thead><tr><th>Date</th><th>Holiday</th><th>Where</th><th>Type</th><th></th></tr></thead><tbody>
+        ${P.holidays.map((h, i) => `<tr><td><input class="lp-in" type="date" data-h="${i}" data-f="date" value="${h.date}" ${dis}><span class="muted small"> ${h.date ? lpDay(h.date, { weekday: "short" }) : ""}</span></td><td><input class="lp-in" data-h="${i}" data-f="name" value="${esc(h.name)}" ${dis}></td>
+          <td><select class="lp-in" data-h="${i}" data-f="loc" ${dis}>${Object.entries(LP_LOC).map(([k, l]) => opt(k, h.loc, l)).join("")}</select></td><td><select class="lp-in" data-h="${i}" data-f="type" ${dis}>${opt("fixed", h.type, "Fixed, everyone off")}${opt("optional", h.type, "Optional, uses an optional day")}</select></td><td>${hr ? `<button class="lp-x" data-hx="${i}" aria-label="Remove ${esc(h.name)}">×</button>` : ""}</td></tr>`).join("")}
+        </tbody></table>${hr ? `<button class="lp-add" data-ha>Add a holiday</button>` : ""}
+        <p class="muted small">India staff get India and “India &amp; UAE” holidays; UAE staff get UAE and “India &amp; UAE”. Eid and Islamic New Year dates follow the moon sighting, so change them here when they're announced.</p>
+      </section>
+      <section class="lp-card lp-wide"><h3>Where each person works</h3>
+        <div class="lp-locs">${(LP.staff || []).sort((a, b) => lpNm(a).localeCompare(lpNm(b))).map((u) => { const em = lpEmail(u), cur = P.locations?.[em] || ""; return `<label>${esc(lpNm(u))}<select class="lp-in" data-loc="${esc(em)}" ${dis}>${opt("", cur, `Auto (${LP_LOC[lpLocOf(em)]})`)}${opt("india", cur, "India")}${opt("uae", cur, "UAE")}</select></label>`; }).join("")}</div>
+      </section>
+    </div>
+    ${hr ? `<div class="lp-save ${LP.dirty ? "on" : ""}"><span>${LP.dirty ? "Unsaved changes" : "All saved"}${P.log?.length ? ` · last change by ${esc(P.log[P.log.length - 1].by.split("@")[0])}, ${whenTxt(Date.parse(P.log[P.log.length - 1].at))}` : ""}</span>${LP.dirty ? `<button class="lp-undo" data-lpundo>Discard</button>` : ""}<button class="primary" data-lpsave ${LP.dirty && !LP.saving ? "" : "disabled"}>${LP.saving ? "Saving…" : "Save rules"}</button></div>` : ""}`;
+}
+async function lpSave() {
+  const P = LP.edit; if (!P) return;
+  P.holidays = P.holidays.filter((h) => h.date && h.name.trim()).sort((a, b) => a.date.localeCompare(b.date));
+  P.log = [...(P.log || []), { at: new Date().toISOString(), by: (me().username || "").toLowerCase() }].slice(-50);
+  LP.saving = true; lpRender();
+  try {
+    const tk = await lpSpToken();
+    const r = await fetch(`https://graph.microsoft.com/v1.0/drives/${await lpDrive(tk)}/root:/${LP_FILE}:/content`, { method: "PUT", headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify(P, null, 1) });
+    if (!r.ok) throw new Error("SharePoint " + r.status);
+    LP.policy = lpMerge(P); LP.edit = null; LP.dirty = false;
+  } catch (e) { alert("Couldn't save the rules: " + e.message); }
+  LP.saving = false; lpRender();
+}
+
+/* ---------- mount inside the Leave tab ---------- */
+const LP_VIEWS = [["calendar", "Calendar"], ["balances", "Balances"], ["requests", "Requests"], ["rules", "Rules"]];
+function lpRender() {
+  const el = document.getElementById("lv"); if (!el) return;
+  let host = document.getElementById("lpHost"), orig = document.getElementById("lvOrig");
+  if (!host) return;
+  document.querySelectorAll("#lpSeg button").forEach((b) => b.classList.toggle("on", b.dataset.lpv === LP.view));
+  orig.hidden = LP.view !== "requests"; host.hidden = LP.view === "requests";
+  if (LP.view === "requests") return;
+  if (LP.err) { host.innerHTML = `<div class="err">Couldn't load the leave planner: ${esc(LP.err)}. <button data-lpretry>Try again</button></div>`; return; }
+  if (!LP.loaded) { host.innerHTML = `<div class="lp-loading">Loading leave, holidays and departments…</div>`; return; }
+  const y = window.scrollY;
+  host.innerHTML = LP.view === "calendar" ? lpCalendar() : LP.view === "balances" ? lpBalView() : lpRules();
+  window.scrollTo(0, y);
+}
+const _lpOrigRender = renderLeaveTab;
+renderLeaveTab = function () {
+  _lpOrigRender();
+  const el = document.getElementById("lv");
+  const wrap = document.createElement("div"); wrap.id = "lvOrig";
+  while (el.firstChild) wrap.appendChild(el.firstChild);
+  el.innerHTML = `<div class="lp-seg" id="lpSeg" role="tablist">${LP_VIEWS.filter(([k]) => k !== "rules" || isHR()).map(([k, l]) => `<button role="tab" data-lpv="${k}">${l}</button>`).join("")}</div><div id="lpHost"></div>`;
+  el.appendChild(wrap);
+  lpRender();
+  if (LP.view !== "requests") lpLoad();
+};
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-lpv],[data-lpm],[data-lpsave],[data-lpundo],[data-hx],[data-ha],[data-lpretry]"); if (!t || !t.closest("#lv")) return;
+  if (t.dataset.lpv) { LP.view = t.dataset.lpv; try { localStorage.setItem("pulse.lpview", LP.view); } catch {} lpRender(); if (LP.view !== "requests") lpLoad(); return; }
+  if (t.dataset.lpm !== undefined) { const today = dubaiDateKey(new Date()).slice(0, 7), cur = LP.month || today; if (t.dataset.lpm === "0") LP.month = today; else { const [y, m] = cur.split("-").map(Number), d = new Date(Date.UTC(y, m - 1 + +t.dataset.lpm, 1)); LP.month = d.toISOString().slice(0, 7); } lpRender(); return; }
+  if (t.dataset.lpretry !== undefined) return lpLoad(true);
+  if (t.dataset.lpsave !== undefined) return lpSave();
+  if (t.dataset.lpundo !== undefined) { LP.edit = null; LP.dirty = false; return lpRender(); }
+  if (t.dataset.hx !== undefined) { LP.edit.holidays.splice(+t.dataset.hx, 1); LP.dirty = true; return lpRender(); }
+  if (t.dataset.ha !== undefined) { LP.edit.holidays.push({ date: "", name: "", loc: "both", type: "fixed" }); LP.dirty = true; lpRender(); document.querySelector(`#lpHost [data-h="${LP.edit.holidays.length - 1}"][data-f="date"]`)?.focus(); }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target; if (!t.closest?.("#lpHost") || !LP.edit) return;
+  const P = LP.edit, v = t.type === "number" ? (t.value === "" ? "" : +t.value) : t.value;
+  if (t.dataset.b !== undefined) P.buckets[+t.dataset.b][t.dataset.f] = v;
+  else if (t.dataset.rm !== undefined) P.reasonMap[t.dataset.rm] = v;
+  else if (t.dataset.cm !== undefined) P.clash.min = v === "" ? 0 : v;
+  else if (t.dataset.co !== undefined) { if (v === "") delete P.clash.overrides[t.dataset.co]; else P.clash.overrides[t.dataset.co] = v; }
+  else if (t.dataset.hr !== undefined) P.approval.hr = v;
+  else if (t.dataset.self !== undefined) P.approval.skipHeadIfSelf = t.checked;
+  else if (t.dataset.h !== undefined) P.holidays[+t.dataset.h][t.dataset.f] = v;
+  else if (t.dataset.loc !== undefined) { if (v) P.locations[t.dataset.loc] = v; else delete P.locations[t.dataset.loc]; }
+  else return;
+  LP.dirty = true; lpRender();
+});
+try { const v = localStorage.getItem("pulse.lpview"); if (LP_VIEWS.some(([k]) => k === v)) LP.view = v; } catch {}
+
+</script>
 <script src="/pulse-nav.js"></script>
 </body>
 </html>
