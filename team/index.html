@@ -1370,7 +1370,9 @@ const CONTACTS = [
 const ROUTE = { Code: "cto", Security: "cto", System: "cto", Setup: "cto", Delivery: "pm", Deadline: "pm", People: "hr", Academy: "hr", Speed: "pm", Flow: "pm", Planning: "pm", Quality: "cto", Visibility: "pm", Attendance: "hr" };
 const contact = (k) => CONTACTS.find((c) => c.k === k);
 const MAILSCOPE = ["Mail.Send"];
-const fullLink = (l) => !l ? "https://pulse.avaibe.com/" : /^https?:/.test(l) ? l : "https://pulse.avaibe.com" + (l.startsWith("#") ? "/team/" + l : l);
+/* Emails only ever link to where the work lives (Jira or GitHub), never to Pulse itself */
+const workLink = (l) => { if (!l || !/^https:\/\//.test(l)) return null; try { const h = new URL(l).hostname, js = S.data.jira?.site ? new URL(S.data.jira.site).hostname : ""; return h === "github.com" || h.endsWith(".atlassian.net") || (js && h === js) ? l : null; } catch { return null; } };
+const workLinkLine = (l) => { const w = workLink(l); return w ? `\n${/github\.com/.test(w) ? "On GitHub" : "In Jira"}: ${w}\n` : ""; };
 
 function dueText(p) {
   const d = new Date(Date.now() + 4 * 3600e3); // Dubai date
@@ -1391,9 +1393,7 @@ ${src.title}.
 ${src.why}
 ${steps ? `\nWhat I'd like you to do:\n${steps}\n` : ""}
 Could you take this on and reply ${dueText(src.p)} with what you've done or a plan? If someone else should own it, please assign it and let me know who.
-
-Details: ${fullLink(src.link)}
-
+${workLinkLine(src.link)}
 Thanks,
 ${me}`;
   return { to: [c.email], cc: [], subject: subj, body, itemId: src.id || null, contactKey: c.k };
@@ -2051,7 +2051,7 @@ function fuUpdateDraft(t, f) {
   const first = (t.to || []).map(fuName).join(" and "), me = (pca.getActiveAccount()?.name || "").split(" ")[0];
   const where = f.now != null && t.base != null ? `It's at ${f.now} now (it was ${t.base}; the target is ${t.target}).` : `The target is: ${t.target}.`;
   const when = t.due ? (fuNow() > Date.parse(t.due) ? `It was due on ${fuDay(t.due)}.` : `It's due on ${fuDay(t.due)}.`) : "";
-  return { to: t.to || [], cc: [], subject: `Update please: ${t.title}`, body: `Hi ${first},\n\nChecking in on "${t.title}". ${where} ${when}\n\nCould you send me a quick update: what's been done, what's left, and anything blocking you?\n\nThanks,\n${me}`, itemId: null, taskId: t.id, kind: "reminder" };
+  return { to: t.to || [], cc: [], subject: `Update please: ${t.title}`, body: `Hi ${first},\n\nChecking in on "${t.title}". ${where} ${when}\n\nCould you send me a quick update: what's been done, what's left, and anything blocking you?\n${workLinkLine(t.link)}\nThanks,\n${me}`, itemId: null, taskId: t.id, kind: "reminder" };
 }
 
 /* ---------- saving ---------- */
@@ -2060,7 +2060,7 @@ function fuLog(t, e) { (t.log ||= []).push({ t: new Date().toISOString(), by: me
 function fuCreate(d, timeline, to) {
   const it = priorityItems().find((i) => i.id === d.itemId) || { id: d.itemId, title: d.subject, cat: "" };
   const t = { id: "t" + Date.now().toString(36), itemId: d.itemId, title: fuTitle(it.title), cat: it.cat, who: it.who || [], to, at: new Date().toISOString(), by: meName(),
-    due: timeline?.due || null, checkins: timeline?.checkins || [], target: timeline?.target || fuDefaultTarget(it).text, targetNum: timeline?.targetNum ?? fuDefaultTarget(it).num, base: fuNum(it.title), status: "open", log: [] };
+    due: timeline?.due || null, checkins: timeline?.checkins || [], target: timeline?.target || fuDefaultTarget(it).text, targetNum: timeline?.targetNum ?? fuDefaultTarget(it).num, base: fuNum(it.title), link: workLink(it.link), status: "open", log: [] };
   fuLog(t, { type: "sent", text: `You assigned it to ${to.map(fuName).join(", ")}${t.due ? ` · due ${fuDay(t.due)}` : ""}${t.checkins.length ? ` · check-in ${t.checkins.map(fuDay).join(", ")}` : ""}` });
   fuTasks().unshift(t); PR.state.tasks = fuTasks().slice(0, 300);
   return t;
