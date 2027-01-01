@@ -1035,7 +1035,7 @@ async function liveAttendance(force = false) {
     ]);
     PR.live = { req, shifts, cards, off, reasons }; PR.liveErr = null; PR.liveAt = Date.now();
   } catch (e) { PR.liveErr = e.message; PR.liveAt = Date.now(); }
-  if (S.view === "priorities") render();
+  if (S.view === "priorities" || S.view === "performance") render();
 }
 
 /* Build the list. Each item: id, p (1-3), cat, ic, title, why, who[], steps[], link, linkText, recurring */
