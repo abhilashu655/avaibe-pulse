@@ -382,6 +382,46 @@ td.wrap{white-space:normal;max-width:380px}
   .ws-box textarea:focus,.ws-box textarea:focus-visible{outline:none!important;box-shadow:none!important}
   @media (max-width:860px){.ws-item{grid-template-columns:18px 10px 1fr}.ws-act{grid-column:3;flex-wrap:wrap}.ws-hello h1{font-size:28px}.ws-me{max-width:90%}}
 
+
+  /* ---------- performance / PIP ---------- */
+  .pp{max-width:1040px} .pp-t{font-size:28px;letter-spacing:-.02em;margin:0 0 4px} .pp-lead{color:var(--muted);margin:0 0 16px;max-width:75ch}
+  .pp-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+  .pp-tabs button{border:0;background:none;padding:10px 14px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;width:auto!important}
+  .pp-tabs button.on{color:var(--ink);border-bottom-color:var(--p);font-weight:600} .pp-tabs b{background:#C93A32;color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;margin-left:4px}
+  .pp-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+  .pp-strip div{background:#fff;padding:12px 16px} .pp-strip b{display:block;font-size:24px;font-weight:600} .pp-strip span{color:var(--muted);font-size:13px}
+  .pp-h2{font-size:15px;margin:24px 0 10px;display:flex;align-items:center;gap:10px} .pp-link{border:0;background:none;color:var(--p);font:inherit;font-size:13px;cursor:pointer;width:auto!important;padding:0}
+  .pp-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px} .pp-card.v-bad{border-left:4px solid #C93A32} .pp-card.v-warn{border-left:4px solid #C17A12}
+  .pp-ch{display:flex;align-items:center;gap:12px;flex-wrap:wrap} .pp-nm{flex:1;min-width:180px} .pp-nm b{display:block;font-size:16px} .pp-nm small{color:var(--muted);font-size:13px}
+  .pp-v{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#EEF1F4;color:var(--ink2,#3A4252)} .pp-v.bad{background:#FCECEB;color:#A8281F} .pp-v.warn{background:#FDF3E1;color:#8A5608} .pp-v.ok{background:#E7F5EC;color:#1F7A44} .pp-v.gap{background:#EEF1F4}
+  .pp-conf{font-size:12.5px;color:var(--muted)}
+  .pp-sum{margin:12px 0 12px;font-size:15px;line-height:1.5}
+  .pp-sig{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .pp-sig div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#FCFCFD} .pp-sig span{font-size:12px;color:var(--muted);font-weight:600}
+  .pp-sig b{display:flex;align-items:center;gap:6px;font-size:13.5px;margin:3px 0 4px} .pp-sig b i{width:8px;height:8px;border-radius:50%;background:#9AA1B0}
+  .pp-sig .s-concern b i{background:#C93A32} .pp-sig .s-watch b i{background:#E0A030} .pp-sig .s-ok b i{background:#2E9E5B} .pp-sig .s-concern{border-color:#F2C9C5;background:#FFF8F7}
+  .pp-sig small{display:block;font-size:12.5px;line-height:1.45;color:var(--ink2,#3A4252)}
+  .pp-gap{font-size:13px;color:var(--muted);margin:10px 0 0} .pp-note{font-size:13.5px;color:var(--muted);margin:0 0 14px;max-width:85ch} .pp-empty{color:var(--muted);padding:8px 0}
+  .pp-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center} .pp-a .btn{width:auto!important;padding:7px 14px;font-size:13px} .pp-sp{flex:1}
+  .pp-bar{position:relative;height:8px;background:#EEF1F4;border-radius:99px;margin:14px 0 18px} .pp-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--p);border-radius:99px;opacity:.8}
+  .pp-bar em{position:absolute;top:-4px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:2px solid #C9CFD8} .pp-bar em.done{border-color:#2E9E5B;background:#2E9E5B} .pp-bar em.done.risk{border-color:#E0A030;background:#E0A030} .pp-bar em.done.off{border-color:#C93A32;background:#C93A32} .pp-bar em.due{border-color:#C93A32}
+  .pp-cols{display:grid;grid-template-columns:1.4fr 1fr;gap:24px} .pp-cols h3{font-size:13px;color:var(--muted);margin:0 0 8px}
+  .pp-goals{margin:0;padding-left:20px} .pp-goals li{margin:0 0 10px} .pp-goals small{display:block;font-size:12.5px;color:var(--muted)} .pp-goals small.ok{color:#1F7A44} .pp-goals small.bad{color:#A8281F}
+  .pp-cks{list-style:none;margin:0;padding:0} .pp-cks li{padding:6px 0;border-top:1px solid var(--line);font-size:13.5px} .pp-cks li:first-child{border-top:0} .pp-cks span{color:var(--muted)} .pp-cks li.due b{color:#C93A32} .pp-cks p{margin:4px 0 0;font-size:13px}
+  .pp-form{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;background:#FCFCFD} .pp-form h4{margin:0 0 10px} .pp-form label{display:block;font-size:13px;margin-top:10px}
+  .pp-form textarea{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:4px}
+  .pp-seg{display:flex;gap:16px} .pp-seg label{margin:0;display:flex;gap:6px;align-items:center;font-size:14px}
+  .pp-outs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .pp-outs label{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0;cursor:pointer;background:#fff} .pp-outs b{display:block;font-size:14px} .pp-outs span{font-size:12.5px;color:var(--muted)} .pp-outs input{float:right}
+  .pp-fa{display:flex;justify-content:flex-end;gap:8px;margin-top:12px} .pp-fa .btn{width:auto!important}
+  .pp-log{margin-top:14px;font-size:13px} .pp-log summary{cursor:pointer;color:var(--muted)} .pp-log div{padding:6px 0;border-top:1px solid var(--line)} .pp-log time{color:var(--muted);margin-right:6px} .pp-log em{color:var(--faint,#9AA1B0);font-style:normal} .pp-log p{margin:4px 0 0;white-space:pre-wrap;color:var(--ink2,#3A4252)}
+  .pp-mon{display:flex;gap:6px;margin-bottom:12px} .pp-mon button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;width:auto!important} .pp-mon button.on{border-color:var(--p);color:var(--p);font-weight:600}
+  .pp-rate table{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;border-collapse:separate;overflow:hidden} .pp-rate th{text-align:left;font-size:12.5px;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)} .pp-rate td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle} .pp-rate td small{display:block;color:var(--muted);font-size:12px;margin-left:36px}
+  .pp-stars{display:flex;gap:4px} .pp-stars input{position:absolute;opacity:0} .pp-stars span{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:8px;font-size:13px;cursor:pointer} .pp-stars input:checked+span{background:var(--p);border-color:var(--p);color:#fff} .pp-stars input:focus-visible+span{outline:2px solid var(--p);outline-offset:2px}
+  .pp-how{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;max-width:85ch;line-height:1.6} .pp-how th{text-align:left;vertical-align:top;padding:8px 16px 8px 0;white-space:nowrap} .pp-how td{padding:8px 0;border-top:1px solid var(--line)}
+  .pp-hist div{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:6px} .pp-hist small{grid-column:1/-1;color:var(--muted)}
+  .pp-modal{max-width:640px;max-height:90vh;overflow:auto} .pp-modal.sm{max-width:460px} .pp-modal label{display:block;font-size:13px;margin-top:10px} .pp-step{border-top:1px solid var(--line);padding-top:12px;margin-top:12px} .pp-step > b{font-size:14px} .pp-step p{margin:2px 0 6px}
+  .pp-grow{display:flex;align-items:center;gap:8px;margin-top:6px} .pp-grow .inp{flex:1} .pp-grow small{font-size:11.5px;color:#1F7A44;white-space:nowrap}
+  @media (max-width:900px){.pp-sig{grid-template-columns:1fr 1fr}.pp-cols{grid-template-columns:1fr}.pp-strip{grid-template-columns:1fr 1fr}.pp-outs{grid-template-columns:1fr}}
   /* ---------- workspace side panel ---------- */
   .ws-split{display:flex;align-items:flex-start;min-height:100vh}
   .ws-col{flex:1;min-width:0;container-type:inline-size}
@@ -523,7 +563,7 @@ async function load() {
     if (!data) return fail("No data yet. The collector hasn't run, or hasn't written its first report.", "info");
     S.data = data; build();
     await Promise.all([loadPriState(token), loadImpState(token)]);
-    render(); liveAttendance(); loadHomeExtras();
+    render(); liveAttendance(); loadHomeExtras(); if (typeof pipLoad === "function") pipLoad();
   } catch (e) {
     if (e.status === 403 || e.status === 404) return fail("You don't have access to Team Insights. It's limited to Avaibe managers.");
     fail("Couldn't load data: " + e.message);
@@ -640,7 +680,7 @@ const av = (p) => `<span class="av" style="--h:${hueOf(p.name)}">${esc(ini(p.nam
 function delta(a, b, goodUp = true) { const d = pctDelta(a, b); if (d == null || d === 0 || !isFinite(d)) return ""; const up = d > 0; return `<span class="dlt ${up === goodUp ? "up" : "down"}">${up ? "▲" : "▼"}${Math.abs(d)}%</span>`; }
 
 function render() {
-  const v = ["priorities", "followups", "improve", "overview", "people", "projects", "code", "settings"].includes(location.hash.slice(1)) ? location.hash.slice(1) : IS_HOME ? "home" : ONPULSE ? "overview" : "priorities"; S.view = v;
+  const v = ["priorities", "followups", "improve", "overview", "people", "projects", "code", "settings", "performance"].includes(location.hash.slice(1)) ? location.hash.slice(1) : IS_HOME ? "home" : ONPULSE ? "overview" : "priorities"; S.view = v;
   const AC = typeof pulseAccess === "function" && pca.getActiveAccount() ? pulseAccess() : null, secOf = (x) => ["followups", "improve", "settings", "home"].includes(x) ? x : "team";
   if (AC && !AC.can(secOf(v))) { const alt = ["priorities", "followups", "improve", "overview", "settings"].find((x) => AC.can(secOf(x))); if (alt && alt !== v) { location.hash = alt; return; } }
   document.querySelectorAll("#tabs a").forEach((a) => { a.classList.toggle("on", a.dataset.v === v); a.hidden = AC ? !AC.can(secOf(a.dataset.v)) : false; });
@@ -649,13 +689,13 @@ function render() {
   $("upd").className = "upd" + (ago > 180 ? " stale" : ""); $("upd").innerHTML = `<i></i>Data ${ago < 1 ? "just now" : ago < 60 ? ago + " min ago" : Math.round(ago / 60) + " h ago"}`;
   const projects = [...new Set((d.jira?.issues || []).map((i) => i.project))].filter(Boolean).sort();
   const srcState = (k, label) => { const e = d.errors?.[k], st = d.stale?.[k]; const cls = e && !d[k] ? "bad" : st ? "stale" : d[k] ? "" : "off"; return `<span class="src ${cls}" title="${esc(e || (st ? "Showing data from " + new Date(st).toLocaleString() : ""))}"><i></i>${label}</span>`; };
-  const bar = v === "settings" || v === "priorities" || v === "improve" || v === "followups" || v === "home" ? "" : `<div class="bar">
+  const bar = v === "settings" || v === "priorities" || v === "improve" || v === "followups" || v === "home" || v === "performance" ? "" : `<div class="bar">
     <div class="seg" id="per">${[7, 30, 90].map((n) => `<button data-p="${n}" class="${S.period === n ? "on" : ""}">${n === 7 ? "7 days" : n === 30 ? "30 days" : "90 days"}</button>`).join("")}</div>
     <select class="sel" id="proj"><option value="">All Jira projects</option>${projects.map((k) => `<option ${S.project === k ? "selected" : ""} value="${esc(k)}">${esc(k)} · ${esc((d.jira.issues.find((i) => i.project === k) || {}).projectName || "")}</option>`).join("")}</select>
     <label class="small muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sub" ${S.subtasks ? "checked" : ""}> Count subtasks</label>
     <div class="sources">${srcState("jira", "Jira")}${srcState("github", "GitHub")}${srcState("shifts", "Shifts")}${srcState("m365", "Microsoft 365")}</div></div>
     ${Object.entries(d.errors || {}).filter(([k]) => !d[k] || !d.stale?.[k]).map(([k, e]) => `<div class="warnbox"><b>${esc(k)}:</b> ${esc(e)}</div>`).join("")}`;
-  const body = v === "home" ? (wsIsUser() ? workspaceView() : homeView()) : v === "followups" ? followupsView() : v === "priorities" ? prioritiesView() : v === "improve" ? improveView() : v === "people" ? peopleView() : v === "projects" ? projectsView() : v === "code" ? codeView() : v === "settings" ? settingsView() : overviewView();
+  const body = v === "home" ? (wsIsUser() ? workspaceView() : homeView()) : v === "performance" ? performanceView() : v === "followups" ? followupsView() : v === "priorities" ? prioritiesView() : v === "improve" ? improveView() : v === "people" ? peopleView() : v === "projects" ? projectsView() : v === "code" ? codeView() : v === "settings" ? settingsView() : overviewView();
   $("app").innerHTML = bar + `<div class="enter">${body}</div>`;
   document.querySelectorAll("#per button").forEach((b) => b.onclick = () => { S.period = +b.dataset.p; try { localStorage.setItem("ti.period", S.period); } catch {} render(); });
   const pj = $("proj"); if (pj) pj.onchange = () => { S.project = pj.value; render(); };
@@ -1116,7 +1156,7 @@ function priorityItems() {
     if (n > lead) continue;
     add({ id: "watch-" + w.id, p: n <= 3 ? 1 : n <= 7 ? 2 : 3, cat: "Deadline", ic: "📅", title: w.title, why: `${n < 0 ? "Overdue since" : n === 0 ? "Due today," : `Due in ${n} day${n > 1 ? "s" : ""},`} ${new Date(w.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}. ${w.why}`, steps: w.steps, link: w.link, linkText: w.linkText });
   }
-  return learnAdjust(items.concat(typeof crossItems === "function" ? crossItems() : [], typeof taskItems === "function" ? taskItems(items) : []).map((x) => ({ ...x, link: ONPULSE ? homeLink(x.link) : x.link })));
+  return learnAdjust(items.concat(typeof crossItems === "function" ? crossItems() : [], typeof taskItems === "function" ? taskItems(items) : [], typeof pipItems === "function" ? pipItems() : []).map((x) => ({ ...x, link: ONPULSE ? homeLink(x.link) : x.link })));
 }
 function priState(it) {
   const s = PR.state.items[it.id]; if (!s) return "open";
@@ -1493,7 +1533,7 @@ async function sendMailMsg(tk, { to, cc, subject, html }, thread) {
   await mg(tk, `/me/messages/${encodeURIComponent(d.id)}/send`, { method: "POST" });
   return { cid: d.conversationId || thread?.conversationId || null, imid: d.internetMessageId || null, subject: d.subject || subject, at: new Date().toISOString() };
 }
-const threadTaskOf = (d) => typeof fuTasks === "function" ? fuTasks().find((t) => t.id === (d.taskId || (d.corrects?.length === 1 ? d.corrects[0] : null))) || null : null;
+const threadTaskOf = (d) => d.threadRef ? d.threadRef : typeof fuTasks === "function" ? fuTasks().find((t) => t.id === (d.taskId || (d.corrects?.length === 1 ? d.corrects[0] : null))) || null : null;
 /* Emails only ever link to where the work lives (Jira or GitHub), never to Pulse itself */
 const workLink = (l) => { if (!l || !/^https:\/\//.test(l)) return null; try { const h = new URL(l).hostname, js = S.data.jira?.site ? new URL(S.data.jira.site).hostname : ""; return h === "github.com" || h.endsWith(".atlassian.net") || (js && h === js) ? l : null; } catch { return null; } };
 const workLinkLine = (l) => { const w = workLink(l); return w ? `\n${/github\.com/.test(w) ? "On GitHub" : "In Jira"}: ${w}\n` : ""; };
@@ -1601,6 +1641,7 @@ function openCompose(d) {
       }
       const ref = await sendMailMsg(tk, { to, cc, subject: f.subject.value, html }, orig);
       const inThread = orig ? ` (in the thread “${orig.subject}”)` : "";
+      if (typeof d.onSent === "function") { try { await d.onSent(ref, orig, { to, cc, subject: orig ? "RE: " + orig.subject.replace(/^RE:\s*/i, "") : f.subject.value, body: f.body.value }); } catch (e3) { console.warn("onSent", e3); } }
       if (f.track.checked) { const tl = typeof fuTimelineRead === "function" ? fuTimelineRead(el) : null; if (d.itemId && typeof fuCreate === "function") { const nt = fuCreate(d, tl, to); if (nt) nt.mail = ref; } await trackSent(d.itemId, to, "sent"); }
       if (d.taskId) { const t = fuTasks().find((x) => x.id === d.taskId); if (t) { fuLog(t, { type: "reminder", text: `Asked ${to.map(fuName).join(", ")} for an update${inThread}`, data: { cid: ref.cid } }); render(); savePriState().catch(() => {}); } }
       if (d.corrects && typeof fuCorrected === "function") { try { await fuCorrected(d.corrects, { to, subject: orig ? "RE: " + orig.subject.replace(/^RE:\s*/i, "") : f.subject.value, body: f.body.value, via: "sent", thread: !!orig }); render(); } catch (e2) { toast("Sent, but couldn't save the record: " + e2.message); } }
@@ -2801,6 +2842,467 @@ document.addEventListener("submit", async (e) => {
   try { await savePriState(); toast("Note saved"); } catch (err) { alert("Couldn't save to SharePoint: " + err.message); }
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.view === "home" && wspTop() && !document.querySelector(".mail-bg,.nt-bg,.drawer,.wsp-menu")) wspClose(); });
+
+/* ===== PERFORMANCE: who may need a PIP and why, and running 30-day PIPs. Admins only (Abhilash, Sujit, Anoop). =====
+   Pulse suggests; a person decides. Every suggestion shows its evidence, what it adjusted for and what it couldn't see. */
+const PIP_FILE = "pip-state.json";
+const PIPX = { state: { pips: [], ratings: {}, dismissed: {}, log: [] }, loaded: false, loading: false, err: null, tab: "suggest", open: null, rmonth: null, showFine: false };
+const pipAllowed = () => { const a = typeof pulseAccess === "function" ? pulseAccess() : null; return a ? a.role === "admin" : CONFIG.managers.includes(meName().toLowerCase()); };
+const PIP_DAYS = 30, PIP_WIN = 45 * DAY;
+const pipFirst = (n) => fuNice(n || "").split(" ")[0];
+const pipMail = (p) => [...p.emails][0];
+const pipD = (t) => new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Dubai" });
+const pipKey = (t) => new Date(t + 4 * 3600e3).toISOString().slice(0, 10);
+const pipMed = (a) => { const s = a.filter((x) => x != null && isFinite(x)).sort((x, y) => x - y); if (!s.length) return null; const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const pipPct = (x) => Math.round(x * 100) + "%";
+
+/* ---------- storage (SharePoint Insights library; only the three admins can open that site) ---------- */
+async function pipLoad() {
+  if (!pipAllowed() || PIPX.loaded || PIPX.loading || !S.driveId) return;
+  PIPX.loading = true;
+  try { const tk = await getToken(); const s = await G(`/drives/${S.driveId}/root:/${PIP_FILE}:/content`, tk); if (s && s.pips) PIPX.state = { ratings: {}, dismissed: {}, log: [], ...s }; PIPX.loaded = true; }
+  catch (e) { if (e.status === 404) PIPX.loaded = true; else PIPX.err = e.message; }
+  PIPX.loading = false; PIPX.loadedPips = PIPX.state.pips.length; render();
+}
+async function pipSave(msg) {
+  if (!PIPX.loaded) throw new Error("PIP data hasn't loaded yet, so nothing was saved. Refresh and try again.");
+  if (PIPX.state.pips.length < (PIPX.loadedPips || 0)) throw new Error("This save would have removed a PIP record, so it was blocked. Refresh and try again.");
+  PIPX.cache = null;
+  const tk = await getToken(); PIPX.state.savedAt = new Date().toISOString(); PIPX.state.savedBy = meName();
+  await G(`/drives/${S.driveId}/root:/${PIP_FILE}:/content`, tk, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(PIPX.state) });
+  PIPX.loadedPips = PIPX.state.pips.length; if (msg) toast(msg);
+}
+const pipSaveUI = (msg) => { PIPX.cache = null; render(); return pipSave(msg).then(render).catch((e) => alert("Couldn't save to SharePoint: " + e.message)); };
+const pipLog = (pip, text, extra) => (pip.log ||= []).push({ t: new Date().toISOString(), by: meName(), text, ...(extra || {}) });
+
+/* ---------- who is assessed ---------- */
+function pipStaff() {
+  const skip = new Set([...CONFIG.managers, ...(S.map.exclude || [])].map((x) => x.toLowerCase()));
+  return P.filter((p) => p.ms && ![...p.emails].some((e) => skip.has(e)));
+}
+function pipPeers(p) { const d = deptOf(p); return pipStaff().filter((q) => q !== p && (d ? deptOf(q)?.id === d.id : !deptOf(q))); }
+const pipWin = () => { const n = Date.now(); return { A: [n - PIP_WIN, n], B: [n - 2 * PIP_WIN, n - PIP_WIN] }; };
+const pipActive = (email) => PIPX.state.pips.find((x) => x.email === email && x.status === "active");
+
+/* ---------- signal 1: delivery, against people in the same department ---------- */
+function pipUses(p) { const d = deptOf(p); const j = (d ? !!d.m?.jira : true) && p.jira.size > 0, g = (d ? !!d.m?.github : true) && p.gh.size > 0; return { j, g, unit: j ? "tickets done" : "commits" }; }
+const pipOut = (p, m) => { const u = pipUses(p); return u.j ? m.done : u.g ? m.commits : 0; };
+const pipRate = (p, m) => m.days >= 8 ? pipOut(p, m) / m.days : null;
+function pipDelivery(p) {
+  const u = pipUses(p), d = deptOf(p), dn = d ? d.name : "the team";
+  const base = { k: "delivery", label: "Delivery" };
+  if (!u.j && !u.g) return { ...base, st: "na", why: d ? `${d.name} isn't measured on Jira or GitHub, so delivery needs the head's rating.` : "No Jira or GitHub account linked to this person." };
+  const W = pipWin(), mA = metricsFor(p, W.A), mB = metricsFor(p, W.B), rA = pipRate(p, mA), rB = pipRate(p, mB);
+  if (rA == null) return { ...base, st: "low", why: `Only ${mA.days} days on the clock in the last 45 days, too few to judge delivery.` };
+  const peers = pipPeers(p).filter((q) => pipUses(q).unit === u.unit);
+  const pA = pipMed(peers.map((q) => pipRate(q, metricsFor(q, W.A)))), pB = pipMed(peers.map((q) => pipRate(q, metricsFor(q, W.B))));
+  const nPeers = peers.filter((q) => pipRate(q, metricsFor(q, W.A)) != null).length;
+  const extra = [mA.overdue ? `${mA.overdue} overdue` : "", mA.stuck ? `${mA.stuck} untouched for a week` : ""].filter(Boolean).join(", ");
+  const tail = extra ? ` Open work: ${extra}.` : "";
+  if (nPeers >= 2 && pA > 0) {
+    const xA = rA / pA, xB = rB != null && pB > 0 ? rB / pB : null;
+    const why = `${fmt1(rA)} ${u.unit} per day worked in the last 45 days; others in ${dn} do ${fmt1(pA)} (${pipPct(xA)} of them).${xB != null ? ` The 45 days before: ${pipPct(xB)}.` : ""}${tail}`;
+    const out = { ...base, rA, pA, unit: u.unit, dept: dn, why };
+    if (xA < 0.5 && xB != null && xB < 0.5) return { ...out, st: "concern", sustained: true, short: `delivery has been under half of ${dn}'s for 90 days` };
+    if (xA < 0.5) return { ...out, st: "watch", short: `delivery dropped to ${pipPct(xA)} of ${dn}'s recently` };
+    if (xA < 0.7 && xB != null && xB < 0.7) return { ...out, st: "watch", short: `delivery has stayed below 70% of ${dn}'s` };
+    return { ...out, st: "ok" };
+  }
+  const why = `${fmt1(rA)} ${u.unit} per day worked in the last 45 days${rB != null ? `, ${fmt1(rB)} the 45 days before` : ""}. Not enough people in ${dn} to compare with, so this is compared with their own earlier work.${tail}`;
+  if (rB != null && rB > 0 && rA < 0.5 * rB) return { ...base, rA, pA: rB, unit: u.unit, dept: dn, st: "watch", short: "delivery fell by more than half", why };
+  return { ...base, rA, pA: rB, unit: u.unit, dept: dn, st: "ok", why };
+}
+
+/* ---------- signal 2: attendance (Teams Shifts) ---------- */
+function pipLive(p, since) {
+  const L = PR.live; if (!L) return null;
+  const uid = (S.data.people || []).find((x) => p.emails.has((x.email || "").toLowerCase()))?.id; if (!uid) return null;
+  const now = Date.now(), cards = L.cards.filter((c) => c.userId === uid);
+  let rost = 0; const missed = [], late = [];
+  for (const s of L.shifts.filter((x) => x.userId === uid)) {
+    const st = Date.parse(s.sharedShift?.startDateTime), en = Date.parse(s.sharedShift?.endDateTime);
+    if (isNaN(st) || en > now || (since && st < since)) continue;
+    if (L.off.some((o) => o.userId === uid && o.sharedTimeOff && Date.parse(o.sharedTimeOff.startDateTime) < en && Date.parse(o.sharedTimeOff.endDateTime) > st)) continue;
+    rost++;
+    const c = cards.map((c) => Date.parse(c.clockInEvent?.dateTime)).filter((t) => t > st - 3 * 3600e3 && t < en).sort((a, b) => a - b)[0];
+    if (!c) missed.push(st); else if (c > st + 15 * 60e3) late.push(st);
+  }
+  return { rost, missed, late, never: rost >= 5 && missed.length === rost };
+}
+function pipAttendance(p) {
+  const base = { k: "attendance", label: "Attendance" }, W = pipWin();
+  const mA = metricsFor(p, W.A), mB = metricsFor(p, W.B), peers = pipPeers(p);
+  const hA = mA.perDay, hB = mB.perDay, pA = pipMed(peers.map((q) => metricsFor(q, W.A).perDay)), pB = pipMed(peers.map((q) => metricsFor(q, W.B).perDay));
+  const lv = pipLive(p);
+  if (lv?.never) return { ...base, st: "gap", why: `On the roster for ${lv.rost} shifts in the last two weeks but never used the time clock. Fix the clocking first; attendance can't be judged fairly until then.` };
+  const parts = [], lvl = [];
+  if (lv) {
+    if (lv.missed.length) { parts.push(`${plural(lv.missed.length, "shift")} missed without leave in the last two weeks (${lv.missed.map(pipD).join(", ")})`); lvl.push(lv.missed.length >= 2 ? 2 : 1); }
+    if (lv.late.length) { parts.push(`${lv.late.length} late start${lv.late.length > 1 ? "s" : ""} (over 15 minutes) out of ${lv.rost - lv.missed.length}`); lvl.push(lv.late.length >= 4 ? 2 : lv.late.length >= 2 ? 1 : 0); }
+  }
+  let hSus = false;
+  if (hA != null && pA) {
+    const xA = hA / pA, xB = hB != null && pB ? hB / pB : null;
+    if (xA < 0.8) { parts.push(`${fmt1(hA)} hours on the clock per day worked vs ${fmt1(pA)} for peers`); hSus = xB != null && xB < 0.8; lvl.push(hSus ? 2 : 1); }
+  }
+  if (!lv && hA == null) return { ...base, st: "low", why: "No clock or roster data for this person yet." };
+  const worst = lvl.length ? Math.max(...lvl) : 0;
+  if (!parts.length) return { ...base, st: "ok", why: `${lv ? `Clocked in for all ${lv.rost} rostered shifts in the last two weeks, on time. ` : ""}${hA != null ? `${fmt1(hA)} hours on the clock per day worked.` : ""}`.trim(), lv, hA };
+  const why = parts.join("; ") + ".";
+  return { ...base, st: worst === 2 ? "concern" : worst === 1 ? "watch" : "ok", sustained: hSus, why, lv, hA, pHours: pA, short: worst === 2 ? (lv?.missed.length >= 2 ? `${lv.missed.length} absences without leave` : lv?.late.length >= 4 ? `${lv.late.length} late starts in two weeks` : "short hours for 90 days") : "attendance slipping" };
+}
+
+/* ---------- signal 3: follow-ups about them ---------- */
+function pipTasksAbout(p) {
+  return (typeof fuTasks === "function" ? fuTasks() : []).filter((t) => t.status !== "withdrawn" && ((t.who || []).some((n) => n === p.name || fuNice(n) === fuNice(p.name)) || (t.itemId || "").includes(p.key) || (!(t.who || []).length && (t.to || []).some((e) => p.emails.has((e || "").toLowerCase())))));
+}
+function pipFollow(p, since) {
+  const base = { k: "followups", label: "Follow-ups" }, now = Date.now(), from = since || now - 90 * DAY;
+  const ts = pipTasksAbout(p).filter((t) => Date.parse(t.at) >= from || t.status === "open");
+  const over = ts.filter((t) => t.status === "open" && fuState(t).s.k === "overdue"), nd = ts.filter((t) => !["open", "closed", "withdrawn"].includes(t.status) && Date.parse(t.closedAt || 0) >= from);
+  const n = over.length + nd.length;
+  if (!ts.length) return { ...base, st: "ok", n: 0, why: "No follow-ups about them in the last 90 days." };
+  const why = `${ts.length} tracked in the last 90 days: ${over.length} overdue, ${nd.length} closed as not finished.${n ? " " + [...over, ...nd].slice(0, 3).map((t) => `“${t.title}”`).join(", ") : ""}`;
+  return { ...base, n, st: n >= 2 ? "concern" : n === 1 ? "watch" : "ok", why, short: `${n} follow-up${n > 1 ? "s" : ""} missed` };
+}
+
+/* ---------- signal 4: the head's monthly rating ---------- */
+const PIP_SCALE = ["", "Well below", "Below", "Meets", "Above", "Well above"];
+const pipRatingsOf = (p) => ((PIPX.state.ratings || {})[pipMail(p)] || []).slice().sort((a, b) => b.month.localeCompare(a.month));
+const pipMonthName = (m) => new Date(m + "-15T12:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+function pipRating(p) {
+  const base = { k: "rating", label: "Head's rating" }, r = pipRatingsOf(p);
+  if (!r.length) return { ...base, st: "na", why: "Not rated yet. Add a rating on the Head ratings tab." };
+  const [a, b] = r, txt = `${a.score}/5 (${PIP_SCALE[a.score].toLowerCase()}) for ${pipMonthName(a.month)}${a.note ? `: “${a.note}”` : ""}${b ? `. ${pipMonthName(b.month)}: ${b.score}/5` : ""}.`;
+  if (a.score <= 2 && b && b.score <= 2) return { ...base, st: "concern", sustained: true, why: txt, short: "the head rated them below expectations two months running" };
+  if (a.score <= 2) return { ...base, st: "watch", why: txt, short: "the head rated them below expectations" };
+  return { ...base, st: "ok", why: txt };
+}
+
+/* ---------- the decision ---------- */
+/* assessments are cached for a short while: they compare everyone with their peers, which is a lot of counting */
+const pipAssess = (p) => { const k = pipMail(p), c = PIPX.cache; if (c && Date.now() - c.t < 20000 && c.live === !!PR.live && c.m[k]) return c.m[k]; if (!c || Date.now() - c.t >= 20000 || c.live !== !!PR.live) PIPX.cache = { t: Date.now(), live: !!PR.live, m: {} }; return (PIPX.cache.m[k] = pipAssessNow(p)); };
+function pipAssessNow(p) {
+  const sig = [pipDelivery(p), pipAttendance(p), pipFollow(p), pipRating(p)];
+  const gaps = sig.filter((s) => ["na", "gap", "low"].includes(s.st)), avail = sig.length - gaps.length;
+  const con = sig.filter((s) => s.st === "concern"), wat = sig.filter((s) => s.st === "watch");
+  const conf = avail >= 4 ? "High" : avail === 3 ? "Medium" : "Low";
+  let v = avail < 2 ? "nodata" : con.length >= 2 && (con.some((s) => s.sustained) || con.some((s) => s.k === "rating")) ? "pip" : con.length || wat.length >= 2 ? "watch" : "ok";
+  if (v === "pip" && conf === "Low") v = "watch";
+  const lst = (a) => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0] || "";
+  const sum = v === "pip" ? `Consider a PIP: ${lst(con.map((s) => s.short))}.`
+    : v === "watch" ? `Keep an eye on this: ${lst([...con, ...wat].map((s) => s.short))}. Not enough yet for a PIP; talk to them first.`
+    : v === "nodata" ? `Pulse can see too little to judge (${gaps.map((g) => g.label.toLowerCase()).join(", ")} missing). Add a head's rating to cover it.`
+    : "Nothing points to a performance problem.";
+  return { p, sig, v, conf, con, wat, gaps, sum };
+}
+const PIP_V = { pip: ["Consider a PIP", "bad"], watch: ["Watch", "warn"], nodata: ["Not enough data", "gap"], ok: ["Fine", "ok"] };
+const PIP_ST = { concern: "Concern", watch: "Watch", ok: "Fine", na: "Not measured", gap: "Data problem", low: "Too little data" };
+
+/* ---------- goals that follow from the evidence ---------- */
+function pipGoals(a) {
+  const g = [], f = (k) => a.sig.find((s) => s.k === k);
+  const d = f("delivery"); if (d && ["concern", "watch"].includes(d.st) && d.pA) g.push({ text: `Reach at least ${fmt1(d.pA * 0.7)} ${d.unit} per day worked (${d.dept} does ${fmt1(d.pA)})`, auto: "delivery", target: +(d.pA * 0.7).toFixed(2) });
+  const t = f("attendance");
+  if (t && ["concern", "watch"].includes(t.st)) {
+    if (t.lv?.missed.length) g.push({ text: "No absences without leave: request leave in Teams before the day", auto: "absence", target: 0 });
+    if (t.lv?.late.length >= 2) g.push({ text: "Clock in within 15 minutes of the shift start on at least 9 of every 10 shifts", auto: "late", target: 0.9 });
+    if (t.pHours && t.hA < t.pHours * 0.8) g.push({ text: `Average at least ${fmt1(t.pHours * 0.9)} hours on the clock per day worked`, auto: "hours", target: +(t.pHours * 0.9).toFixed(1) });
+  }
+  const u = f("followups"); if (u && ["concern", "watch"].includes(u.st)) g.push({ text: "Finish every assigned follow-up by its due date, or ask for more time before it's due", auto: "followups", target: 0 });
+  const r = f("rating"); if (r && ["concern", "watch"].includes(r.st)) g.push({ text: "Head's rating of 3 (meets expectations) or better at the end of the plan", auto: "rating", target: 3 });
+  g.push({ text: "", auto: null, target: null });
+  return g;
+}
+function pipMeasure(pip, goal) {
+  const p = P.find((x) => x.emails.has(pip.email)); if (!p || !goal.auto) return null;
+  const since = Date.parse(pip.start), now = Date.now();
+  if (goal.auto === "delivery") { const m = metricsFor(p, [since, now]); const r = m.days ? pipOut(p, m) / m.days : null; return r == null ? { txt: "No days on the clock yet" } : { txt: `${fmt1(r)} per day so far`, ok: r >= goal.target }; }
+  if (goal.auto === "hours") { const m = metricsFor(p, [since, now]); return m.perDay == null ? { txt: "No days on the clock yet" } : { txt: `${fmt1(m.perDay)} h per day so far`, ok: m.perDay >= goal.target }; }
+  const lv = pipLive(p, since);
+  if (goal.auto === "absence") return lv ? { txt: lv.missed.length ? `${lv.missed.length} missed since the start` : "None since the start", ok: !lv.missed.length } : { txt: "Attendance loading" };
+  if (goal.auto === "late") { if (!lv) return { txt: "Attendance loading" }; const n = lv.rost - lv.missed.length; if (!n) return { txt: "No shifts yet" }; const x = 1 - lv.late.length / n; return { txt: `${Math.round(x * 100)}% on time (${n} shifts)`, ok: x >= goal.target }; }
+  if (goal.auto === "followups") { const f = pipFollow(p, since); return { txt: f.n ? `${f.n} missed since the start` : "None missed", ok: !f.n }; }
+  if (goal.auto === "rating") { const r = pipRatingsOf(p).find((x) => x.month >= pip.start.slice(0, 7) && (x.at || "") > pip.createdAt); return r ? { txt: `${r.score}/5 for ${pipMonthName(r.month)}`, ok: r.score >= 3 } : { txt: "No rating since the start" }; }
+  return null;
+}
+
+/* ---------- to-dos for the Workspace and Today list ---------- */
+function pipItems() {
+  if (!pipAllowed() || !PIPX.loaded) return [];
+  const out = [], now = Date.now(), today = todayKey();
+  for (const x of PIPX.state.pips.filter((x) => x.status === "active")) {
+    const n = pipFirst(x.name), due = (x.checkins || []).find((c) => !c.at && c.due <= today);
+    if (!x.letter?.at && now - Date.parse(x.createdAt) > 2 * DAY) out.push({ id: `pip-letter-${x.id}`, p: 2, cat: "People", ic: "✉", title: `Send ${n} the PIP letter`, why: `The plan started ${pipD(x.start)} but the letter hasn't gone out from Pulse, so there's no written record of the goals yet.`, steps: ["Open Performance → On a PIP", "Draft the letter, check it and send"], link: "#performance", linkText: "Open Performance", route: "hr" });
+    if (due) out.push({ id: `pip-ck-${x.id}-${due.due}`, p: 1, cat: "People", ic: "◷", title: `PIP check-in with ${n} (week ${due.week})`, why: `Due ${pipD(due.due)}. Log how week ${due.week} went so the record is complete.`, steps: ["Meet or call for 15 minutes", "Log the check-in in Performance"], link: "#performance", linkText: "Log the check-in", route: "hr" });
+    if (x.end <= new Date(now + 3 * DAY).toISOString().slice(0, 10)) out.push({ id: `pip-end-${x.id}-${x.end}`, p: 1, cat: "People", ic: "⚑", title: `Decide the outcome of ${n}'s PIP`, why: `The plan ${x.end < today ? "ended" : "ends"} ${pipD(x.end)}. Record whether it passed, needs extending, or ends in an exit.`, steps: ["Review the goals and check-ins", "Record the outcome in Performance"], link: "#performance", linkText: "Record outcome", route: "hr" });
+  }
+  for (const a of pipStaff().map(pipAssess).filter((a) => a.v === "pip" && !pipActive(pipMail(a.p)))) {
+    const dm = PIPX.state.dismissed[pipMail(a.p)]; if (dm && Date.parse(dm.until) > now) continue;
+    out.push({ id: `pip-sug-${pipMail(a.p)}-${today.slice(0, 7)}`, p: 2, cat: "People", ic: "!", title: `Review ${fuNice(a.p.name)} for a performance plan`, why: a.sum, who: [a.p.name], steps: ["Read the evidence in Performance", "Talk to their head", "Start a PIP or mark it not now, with a reason"], link: "#performance", linkText: "See the evidence", route: "hr" });
+  }
+  const d = new Date(now + 4 * 3600e3);
+  if (d.getUTCDate() <= 7) {
+    const pm = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 15)).toISOString().slice(0, 7);
+    const miss = pipStaff().filter((p) => !pipRatingsOf(p).some((r) => r.month === pm));
+    if (miss.length) out.push({ id: `pip-rate-${pm}`, p: 2, cat: "People", ic: "★", title: `Add head ratings for ${pipMonthName(pm)}`, why: `${plural(miss.length, "person")} not rated yet. Ratings cover roles Jira and GitHub can't measure.`, steps: ["Ask each head for a 1–5 rating and one line", "Enter them on the Head ratings tab"], link: "#performance", linkText: "Add ratings", route: "hr" });
+  }
+  return out;
+}
+
+/* ---------- view ---------- */
+function performanceView() {
+  if (!pipAllowed()) return `<section class="pp"><h1 class="pp-t">Performance</h1><p class="pp-lead">Only Abhilash, Sujit and Anoop can open this page.</p></section>`;
+  if (!PIPX.loaded) { pipLoad(); return `<section class="pp"><h1 class="pp-t">Performance</h1><p class="pp-lead">${PIPX.err ? "Couldn't load PIP records: " + esc(PIPX.err) : "Loading…"}</p></section>`; }
+  const all = pipStaff().map(pipAssess), act = PIPX.state.pips.filter((x) => x.status === "active");
+  const now = Date.now(), dis = (a) => { const d = PIPX.state.dismissed[pipMail(a.p)]; return d && Date.parse(d.until) > now ? d : null; };
+  const sug = all.filter((a) => !pipActive(pipMail(a.p)));
+  const nPip = sug.filter((a) => a.v === "pip" && !dis(a)).length;
+  const tabs = [["suggest", `Suggestions${nPip ? ` <b>${nPip}</b>` : ""}`], ["active", `On a PIP${act.length ? ` <b>${act.length}</b>` : ""}`], ["ratings", "Head ratings"], ["history", "Past plans"], ["how", "How Pulse decides"]];
+  const body = PIPX.tab === "active" ? pipActiveTab(act) : PIPX.tab === "ratings" ? pipRatingsTab() : PIPX.tab === "history" ? pipHistoryTab() : PIPX.tab === "how" ? pipHowTab() : pipSuggestTab(sug, dis);
+  return `<section class="pp">
+    <div class="pp-head"><div><h1 class="pp-t">Performance</h1><p class="pp-lead">Who may need a performance plan, and why. Pulse suggests; you decide. Only you, Sujit and Anoop can see this page.</p></div></div>
+    <div class="pp-tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" class="${PIPX.tab === k ? "on" : ""}" data-piptab="${k}">${l}</button>`).join("")}</div>
+    ${body}
+  </section>${PIPX.modal ? PIPX.modal() : ""}`;
+}
+function pipSigGrid(a) {
+  return `<div class="pp-sig">${a.sig.map((s) => `<div class="s-${s.st}"><span>${esc(s.label)}</span><b><i></i>${PIP_ST[s.st]}</b><small>${esc(s.why)}</small></div>`).join("")}</div>`;
+}
+function pipCard(a, d) {
+  const p = a.p, [vl, vc] = PIP_V[a.v], dept = deptOf(p)?.name;
+  return `<article class="pp-card v-${vc}">
+    <div class="pp-ch">${av(p)}<div class="pp-nm"><b>${esc(fuNice(p.name))}</b><small>${esc([dept, p.title].filter(Boolean).join(" · "))}</small></div>
+      <span class="pp-v ${vc}">${vl}</span><span class="pp-conf" title="How much of the picture Pulse can see">Confidence: ${a.conf}</span></div>
+    <p class="pp-sum">${esc(a.sum)}</p>
+    ${pipSigGrid(a)}
+    ${a.gaps.length ? `<p class="pp-gap"><b>What Pulse couldn't see:</b> ${a.gaps.map((g) => esc(g.label.toLowerCase() + " (" + PIP_ST[g.st].toLowerCase() + ")")).join(", ")}. Weigh that before deciding.</p>` : ""}
+    ${d ? `<p class="pp-gap">Marked “not now” by ${esc(fuName(d.by))} on ${pipD(d.at)}: ${esc(d.reason)}. Back on ${pipD(d.until)}.</p>` : ""}
+    <div class="pp-a">${a.v === "pip" || a.v === "watch" ? `<button class="btn go" data-pipstart="${esc(pipMail(p))}">Start a PIP…</button>` : ""}${!d && (a.v === "pip" || a.v === "watch") ? `<button class="btn ghost" data-pipnot="${esc(pipMail(p))}">Not now…</button>` : ""}<button class="btn ghost" data-piprate="${esc(pipMail(p))}">Add a rating</button></div>
+  </article>`;
+}
+function pipSuggestTab(sug, dis) {
+  const by = (v, withD) => sug.filter((a) => a.v === v && (withD == null || !!dis(a) === withD));
+  const pip = by("pip", false), watch = by("watch", false), parked = sug.filter((a) => (a.v === "pip" || a.v === "watch") && dis(a)), nod = by("nodata"), ok = by("ok");
+  const live = PR.live ? "" : `<p class="pp-note">Attendance from Teams Shifts is still loading; absences and late starts will appear when it does.</p>`;
+  return `${live}
+    <div class="pp-strip"><div><b>${pip.length}</b><span>Consider a PIP</span></div><div><b>${watch.length}</b><span>Watch</span></div><div><b>${nod.length}</b><span>Not enough data</span></div><div><b>${ok.length}</b><span>Fine</span></div></div>
+    ${pip.length ? `<h2 class="pp-h2">Consider a PIP</h2>${pip.map((a) => pipCard(a)).join("")}` : `<p class="pp-empty">Nobody meets the bar for a PIP right now. That needs two concerns, at least one lasting 90 days or confirmed by the head's rating.</p>`}
+    ${watch.length ? `<h2 class="pp-h2">Watch</h2>${watch.map((a) => pipCard(a)).join("")}` : ""}
+    ${nod.length ? `<h2 class="pp-h2">Not enough data</h2>${nod.map((a) => pipCard(a)).join("")}` : ""}
+    ${parked.length ? `<h2 class="pp-h2">Reviewed, not now</h2>${parked.map((a) => pipCard(a, dis(a))).join("")}` : ""}
+    ${ok.length ? `<h2 class="pp-h2">Fine <button class="pp-link" data-pipfine>${PIPX.showFine ? "Hide" : "Show " + ok.length}</button></h2>${PIPX.showFine ? ok.map((a) => pipCard(a)).join("") : ""}` : ""}`;
+}
+function pipBar(x) {
+  const s = Date.parse(x.start), e = Date.parse(x.end + "T23:59:59+04:00"), n = Date.now(), pct = Math.max(0, Math.min(100, (n - s) / (e - s) * 100));
+  return `<div class="pp-bar"><i style="width:${pct}%"></i>${(x.checkins || []).map((c) => { const l = (Date.parse(c.due + "T12:00:00+04:00") - s) / (e - s) * 100; return `<em class="${c.at ? "done " + (c.status || "") : c.due <= todayKey() ? "due" : ""}" style="left:${l}%" title="Week ${c.week}: ${c.at ? c.status : "due " + pipD(c.due)}"></em>`; }).join("")}</div>`;
+}
+function pipActiveTab(act) {
+  if (!act.length) return `<p class="pp-empty">Nobody is on a performance plan.</p>`;
+  return act.map((x) => {
+    const day = Math.max(1, Math.ceil((Date.now() - Date.parse(x.start)) / DAY)), tot = Math.round((Date.parse(x.end) - Date.parse(x.start)) / DAY) + 1;
+    const last = [...(x.checkins || [])].reverse().find((c) => c.at), next = (x.checkins || []).find((c) => !c.at);
+    const p = P.find((q) => q.emails.has(x.email));
+    return `<article class="pp-card pp-run">
+      <div class="pp-ch">${p ? av(p) : ""}<div class="pp-nm"><b>${esc(fuNice(x.name))}</b><small>${esc([x.dept, "head: " + fuName(x.head)].filter(Boolean).join(" · "))}</small></div>
+        <span class="pp-v ${last?.status === "off" ? "bad" : last?.status === "risk" ? "warn" : "ok"}">${last ? { on: "On track", risk: "At risk", off: "Off track" }[last.status] : "Just started"}</span><span class="pp-conf">Day ${Math.min(day, tot)} of ${tot} · ends ${pipD(x.end)}</span></div>
+      ${pipBar(x)}
+      <div class="pp-cols">
+        <div><h3>Goals</h3><ol class="pp-goals">${x.goals.map((g) => { const m = pipMeasure(x, g); return `<li><span>${esc(g.text)}</span>${m ? `<small class="${m.ok === true ? "ok" : m.ok === false ? "bad" : ""}">Now: ${esc(m.txt)}</small>` : `<small>Checked at each check-in</small>`}</li>`; }).join("")}</ol></div>
+        <div><h3>Check-ins</h3><ul class="pp-cks">${(x.checkins || []).map((c) => `<li class="${c.at ? "done" : c.due <= todayKey() ? "due" : ""}"><b>Week ${c.week}</b> <span>${c.at ? `${{ on: "On track", risk: "At risk", off: "Off track" }[c.status]} · ${pipD(c.at)}` : `due ${pipD(c.due)}`}</span>${c.note ? `<p>${esc(c.note)}</p>` : ""}</li>`).join("")}</ul></div>
+      </div>
+      ${PIPX.open === x.id + ":ck" ? pipCheckinForm(x, next) : ""}${PIPX.open === x.id + ":out" ? pipOutcomeForm(x) : ""}
+      <div class="pp-a">
+        ${next ? `<button class="btn go" data-pipck="${x.id}">Log week ${next.week} check-in</button>` : ""}
+        ${x.letter?.at ? `<button class="btn ghost" data-pipsum="${x.id}">Email a check-in summary</button>` : `<button class="btn go" data-pipletter="${x.id}">Draft the PIP letter</button>`}
+        <span class="pp-sp"></span><button class="btn ghost" data-pipout="${x.id}">Record outcome…</button>
+      </div>
+      <details class="pp-log"><summary>Record (${(x.log || []).length})</summary>${(x.log || []).slice().reverse().map((l) => `<div><time>${fuDT ? fuDT(l.t) : l.t}</time> ${esc(l.text)} <em>${esc(fuName(l.by))}</em>${l.note ? `<p>${esc(l.note)}</p>` : ""}</div>`).join("")}
+        ${x.from ? `<div><time>Evidence at the start</time> ${esc(x.from.sum)}<p>${x.from.sig.map((s) => `${esc(s.label)}: ${esc(s.why)}`).join("<br>")}</p></div>` : ""}</details>
+    </article>`; }).join("");
+}
+function pipCheckinForm(x, c) {
+  return `<form class="pp-form" data-pipckform="${x.id}"><h4>Week ${c.week} check-in</h4>
+    <div class="seg pp-seg">${[["on", "On track"], ["risk", "At risk"], ["off", "Off track"]].map(([k, l]) => `<label><input type="radio" name="status" value="${k}" required> ${l}</label>`).join("")}</div>
+    <label>What was discussed, what's improving, what isn't<textarea name="note" rows="3" required></textarea></label>
+    <div class="pp-fa"><button type="button" class="btn ghost" data-pipcancel>Cancel</button><button class="btn go">Save check-in</button></div></form>`;
+}
+function pipOutcomeForm(x) {
+  return `<form class="pp-form" data-pipoutform="${x.id}"><h4>Outcome</h4>
+    <div class="pp-outs">${[["passed", "Passed", "Goals met; the plan closes"], ["extend", "Extend 14 days", "Real progress, not there yet; adds two weekly check-ins"], ["exit", "Exit", "No real improvement; the plan ends and employment ends"]].map(([k, l, d]) => `<label><input type="radio" name="res" value="${k}" required><b>${l}</b><span>${d}</span></label>`).join("")}</div>
+    <label>Reason, in a sentence or two<textarea name="note" rows="2" required></textarea></label>
+    <label class="chk pp-exitck" hidden><input type="checkbox" name="proc"> The employee was heard, and the exit follows our HR process and their contract. Pulse only records it; HR handles the paperwork.</label>
+    <div class="pp-fa"><button type="button" class="btn ghost" data-pipcancel>Cancel</button><button class="btn go">Save outcome</button></div></form>`;
+}
+function pipHistoryTab() {
+  const done = PIPX.state.pips.filter((x) => x.status !== "active").sort((a, b) => (b.outcome?.at || "").localeCompare(a.outcome?.at || ""));
+  if (!done.length) return `<p class="pp-empty">No finished plans yet.</p>`;
+  return `<div class="pp-hist">${done.map((x) => `<div><b>${esc(fuNice(x.name))}</b><span>${pipD(x.start)} – ${pipD(x.end)}</span><span class="pp-v ${x.status === "passed" ? "ok" : "bad"}">${x.status === "passed" ? "Passed" : "Exit"}</span><small>${esc(x.outcome?.note || "")}</small></div>`).join("")}</div>`;
+}
+function pipRatingsTab() {
+  const d = new Date(Date.now() + 4 * 3600e3), months = [0, 1, 2].map((n) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - n, 15)).toISOString().slice(0, 7));
+  const m = PIPX.rmonth || (d.getUTCDate() <= 10 ? months[1] : months[0]);
+  const rows = pipStaff().map((p) => ({ p, dept: deptOf(p), r: pipRatingsOf(p).find((x) => x.month === m) })).sort((a, b) => (a.dept?.name || "zz").localeCompare(b.dept?.name || "zz") || a.p.name.localeCompare(b.p.name));
+  return `<p class="pp-note">Once a month, ask each head for a 1–5 rating and one line. It covers roles Jira and GitHub can't measure (QA, HR, sales) and lets the head correct what the numbers miss. Heads who can't open Pulse: enter theirs here.</p>
+    <div class="pp-mon">${months.map((x) => `<button class="${x === m ? "on" : ""}" data-pipmon="${x}">${pipMonthName(x)}</button>`).join("")}</div>
+    <form class="pp-rate" data-piprateform="${m}"><table><thead><tr><th>Person</th><th>Head</th><th>Rating</th><th>One line from the head</th></tr></thead><tbody>
+    ${rows.map(({ p, dept, r }) => { const e = pipMail(p), lead = dept?.lead; return `<tr data-e="${esc(e)}"><td>${av(p)} <b>${esc(fuNice(p.name))}</b><small>${esc(dept?.name || "No department")}</small></td><td>${esc(lead ? fuName(lead) : "—")}</td>
+      <td><div class="pp-stars">${[1, 2, 3, 4, 5].map((n) => `<label title="${PIP_SCALE[n]}"><input type="radio" name="r-${esc(e)}" value="${n}" ${r?.score === n ? "checked" : ""}><span>${n}</span></label>`).join("")}</div></td>
+      <td><input class="inp" name="n-${esc(e)}" value="${esc(r?.note || "")}" placeholder="e.g. Strong on delivery, needs to communicate delays earlier"></td></tr>`; }).join("")}
+    </tbody></table><p class="pp-note">1 well below · 2 below · 3 meets · 4 above · 5 well above expectations</p><div class="pp-fa"><button class="btn go">Save ratings for ${pipMonthName(m)}</button></div></form>`;
+}
+function pipHowTab() {
+  return `<div class="pp-how">
+    <p>Pulse looks at four signals for everyone except you, Sujit and Anoop, and compares each person with people in the same department, over two 45-day windows. It suggests; it never starts a plan on its own.</p>
+    <table><tbody>
+      <tr><th>Delivery</th><td>Tickets done (or commits, where a department isn't on Jira) per day on the clock. <b>Concern</b>: under half of the department median in both windows. <b>Watch</b>: under half recently, or under 70% in both. Only counts work that really moved: Testing and Review don't count as being worked on.</td></tr>
+      <tr><th>Attendance</th><td>From Teams Shifts, last two weeks: shifts missed without leave (<b>concern</b> at 2), late starts over 15 minutes (<b>concern</b> at 4), and hours on the clock per day against peers (<b>concern</b> under 80% in both windows). Someone who never clocks in is flagged as a data problem, not an absence.</td></tr>
+      <tr><th>Follow-ups</th><td>Follow-ups about them that went overdue or closed as not finished in 90 days (<b>concern</b> at 2). Withdrawn ones, like the wrong-count emails, are ignored.</td></tr>
+      <tr><th>Head's rating</th><td>A monthly 1–5 from their head. <b>Concern</b>: 2 or lower two months running.</td></tr>
+    </tbody></table>
+    <p><b>Consider a PIP</b> needs two concerns, with at least one lasting the full 90 days or confirmed by the head. <b>Confidence</b> is how many of the four signals Pulse can see; with only two, it never says more than Watch.</p>
+    <p><b>What this can't know:</b> illness, family matters, a hard project, being pulled onto other work, or tickets that are bigger than others. That's why every card shows its evidence and its blind spots, and why the plan starts with a meeting.</p>
+    <p><b>About the AI:</b> today this is rules and statistics you can check line by line. When an AI model is connected, it will write the summaries and the first draft of the letter, but these same rules will decide who is flagged, so the reasons stay explainable.</p></div>`;
+}
+
+/* ---------- modals ---------- */
+function pipStartModal(email) {
+  const p = P.find((q) => q.emails.has(email)); if (!p) return;
+  const a = pipAssess(p), d = deptOf(p), head = d?.lead && d.lead !== email ? d.lead : meName(), goals = pipGoals(a);
+  const start = todayKey(), end = new Date(Date.parse(start + "T12:00:00+04:00") + (PIP_DAYS - 1) * DAY).toISOString().slice(0, 10);
+  const people = [meName(), head, "sujit@avaibe.com"].filter((x, i, s) => x && s.indexOf(x) === i).map(fuName).join(", ");
+  PIPX.modal = () => `<div class="nt-bg pp-bg"><form class="nt-card pp-modal" data-pipstartform="${esc(email)}" autocomplete="off">
+    <h3>Start a PIP for ${esc(fuNice(p.name))}</h3><p class="small muted">${esc(a.sum)}</p>
+    <div class="pp-step"><b>1. The meeting</b><p class="small muted">Tell them in person first. The letter comes after.</p>
+      <div class="fu-g"><label>Meeting held on<input type="date" class="inp" name="met" value="${start}" required></label><label>Who was there<input class="inp" name="with" value="${esc(people)}" required></label></div>
+      <label>What they said <span class="muted">(optional)</span><textarea class="inp" name="said" rows="2" placeholder="Their side: workload, personal circumstances, what they think is fair"></textarea></label></div>
+    <div class="pp-step"><b>2. Goals for the next 30 days</b><p class="small muted">Suggested from the evidence. Edit them; keep each one measurable.</p>
+      ${goals.map((g, i) => `<div class="pp-grow"><input class="inp" name="g${i}" value="${esc(g.text)}" placeholder="Another goal (optional)"><input type="hidden" name="a${i}" value="${g.auto || ""}"><input type="hidden" name="t${i}" value="${g.target ?? ""}">${g.auto ? `<small>Pulse measures this</small>` : ""}</div>`).join("")}</div>
+    <div class="pp-step"><b>3. Dates and owner</b>
+      <div class="fu-g"><label>Starts<input type="date" class="inp" name="start" value="${start}" required></label><label>Their head runs the check-ins<select class="inp" name="head">${[...new Set([head, "director@avaibe.com", "gayathri@avaibe.com", "sujit@avaibe.com", "abhilash@avaibe.com"])].map((e) => `<option value="${e}" ${e === head ? "selected" : ""}>${esc(fuName(e))}</option>`).join("")}</select></label></div>
+      <p class="small muted">Ends ${pipD(Date.parse(end + "T12:00:00+04:00"))}, with check-ins every week. The evidence above is saved with the plan.</p></div>
+    <div class="nt-act"><button type="button" class="btn ghost" data-pipclose>Cancel</button><button class="btn go">Start the plan</button></div></form></div>`;
+  render();
+}
+function pipNotModal(email) {
+  const p = P.find((q) => q.emails.has(email)); if (!p) return;
+  PIPX.modal = () => `<div class="nt-bg pp-bg"><form class="nt-card pp-modal sm" data-pipnotform="${esc(email)}">
+    <h3>Not now: ${esc(fuNice(p.name))}</h3><p class="small muted">The reason is kept, and the suggestion comes back if the numbers still say so.</p>
+    <label>Why<select class="inp" name="why">${["The numbers don't show the full picture", "There's a reason (leave, illness, personal matters)", "They were moved to other work", "Talked to them; giving it a month", "Other"].map((r) => `<option>${r}</option>`).join("")}</select></label>
+    <label>Note <span class="muted">(optional)</span><input class="inp" name="note"></label>
+    <label>Look again in<select class="inp" name="days"><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option></select></label>
+    <div class="nt-act"><button type="button" class="btn ghost" data-pipclose>Cancel</button><button class="btn go">Save</button></div></form></div>`;
+  render();
+}
+function pipLetter(x) {
+  const me = (pca.getActiveAccount()?.name || "").split(" ")[0], first = pipFirst(x.name);
+  const why = (x.from?.sig || []).filter((s) => s.st === "concern" || s.st === "watch").map((s) => `- ${s.label}: ${s.why}`).join("\n");
+  const cks = (x.checkins || []).map((c) => pipD(Date.parse(c.due + "T12:00:00+04:00"))).join(", ");
+  return {
+    to: [x.email], cc: [x.head, "sujit@avaibe.com"].filter((e, i, s) => e && e !== meName() && s.indexOf(e) === i), subject: `Your performance improvement plan: ${pipD(x.start)} to ${pipD(x.end)}`,
+    body: `Hi ${first},
+
+Thank you for meeting with ${x.meeting?.with || "us"} on ${pipD(Date.parse(x.meeting?.on + "T12:00:00+04:00"))}. As we discussed, we're putting a ${Math.round((Date.parse(x.end) - Date.parse(x.start)) / DAY) + 1}-day performance improvement plan in place, from ${pipD(x.start)} to ${pipD(x.end)}.
+
+Why:
+${why || "- As discussed in our meeting."}
+
+What we need to see by ${pipD(x.end)}:
+${x.goals.map((g, i) => `${i + 1}. ${g.text}`).join("\n")}
+
+How we'll support you: ${fuName(x.head)} will check in with you every week (${cks}). If something is getting in the way, such as workload, tools or personal circumstances, tell us early so we can help.
+
+At the end we'll review progress together. If the goals are met, the plan closes. If there's real progress but not all the way, we may extend it. If there's no real improvement, we'll discuss next steps, which may include ending your employment.
+
+If you see any of this differently, reply to this email or talk to ${fuName(x.head).split(" ")[0]} or Sujit. Your view will be kept with the plan.
+
+Thanks,
+${me}`,
+    itemId: null, track: false,
+    onSent: async (ref, orig, sent) => { x.letter = { at: new Date().toISOString(), subject: sent.subject }; x.mail = ref; pipLog(x, `Letter sent to ${fuName(x.email)}: “${sent.subject}”`, { note: sent.body }); await pipSave("Letter saved with the plan"); render(); },
+  };
+}
+function pipSummary(x) {
+  const me = (pca.getActiveAccount()?.name || "").split(" ")[0], last = [...(x.checkins || [])].reverse().find((c) => c.at);
+  return {
+    to: [x.email], cc: [x.head, "sujit@avaibe.com"].filter((e, i, s) => e && e !== meName() && s.indexOf(e) === i), subject: "",
+    body: `Hi ${pipFirst(x.name)},
+
+A short summary of ${last ? `our week ${last.week} check-in` : "where the plan stands"}.
+
+${x.goals.map((g, i) => { const m = pipMeasure(x, g); return `${i + 1}. ${g.text}${m ? `\n   Now: ${m.txt}` : ""}`; }).join("\n")}
+${last?.note ? `\n${last.note}\n` : ""}
+Next check-in: ${(x.checkins || []).find((c) => !c.at) ? pipD(Date.parse((x.checkins || []).find((c) => !c.at).due + "T12:00:00+04:00")) : "the final review"}.
+
+Thanks,
+${me}`,
+    itemId: null, track: false, threadRef: x.mail ? { mail: x.mail, at: x.letter.at, to: [x.email], title: x.letter.subject } : null,
+    onSent: async (ref, orig, sent) => { pipLog(x, `Check-in summary sent${orig ? " in the letter's thread" : ""}`, { note: sent.body }); await pipSave(); render(); },
+  };
+}
+
+/* ---------- interactions ---------- */
+document.addEventListener("click", (e) => {
+  if (S.view !== "performance") return;
+  const g = (s) => e.target.closest(s); let b;
+  if ((b = g("[data-piptab]"))) { PIPX.tab = b.dataset.piptab; PIPX.open = null; render(); }
+  else if ((b = g("[data-pipfine]"))) { PIPX.showFine = !PIPX.showFine; render(); }
+  else if ((b = g("[data-pipstart]"))) pipStartModal(b.dataset.pipstart);
+  else if ((b = g("[data-pipnot]"))) pipNotModal(b.dataset.pipnot);
+  else if ((b = g("[data-piprate]"))) { PIPX.tab = "ratings"; render(); requestAnimationFrame(() => document.querySelector(`tr[data-e="${CSS.escape(b.dataset.piprate)}"]`)?.scrollIntoView({ block: "center" })); }
+  else if ((b = g("[data-pipclose]")) || (e.target.classList?.contains("pp-bg"))) { PIPX.modal = null; render(); }
+  else if ((b = g("[data-pipmon]"))) { PIPX.rmonth = b.dataset.pipmon; render(); }
+  else if ((b = g("[data-pipck]"))) { PIPX.open = b.dataset.pipck + ":ck"; render(); }
+  else if ((b = g("[data-pipout]"))) { PIPX.open = b.dataset.pipout + ":out"; render(); }
+  else if ((b = g("[data-pipcancel]"))) { PIPX.open = null; render(); }
+  else if ((b = g("[data-pipletter]"))) { const x = PIPX.state.pips.find((y) => y.id === b.dataset.pipletter); if (x) openCompose(pipLetter(x)); }
+  else if ((b = g("[data-pipsum]"))) { const x = PIPX.state.pips.find((y) => y.id === b.dataset.pipsum); if (x) openCompose(pipSummary(x)); }
+});
+document.addEventListener("change", (e) => { const f = e.target.closest?.("[data-pipoutform]"); if (f && e.target.name === "res") { const ex = f.querySelector(".pp-exitck"); ex.hidden = e.target.value !== "exit"; ex.querySelector("input").required = e.target.value === "exit"; } });
+document.addEventListener("submit", (e) => {
+  const f = e.target; if (!f.closest?.(".pp, .pp-bg")) return; e.preventDefault();
+  const fd = Object.fromEntries(new FormData(f).entries()), now = new Date().toISOString();
+  if (f.dataset.pipstartform) {
+    const email = f.dataset.pipstartform, p = P.find((q) => q.emails.has(email)), a = pipAssess(p);
+    const goals = []; for (let i = 0; fd["g" + i] !== undefined; i++) if (fd["g" + i].trim()) goals.push({ text: fd["g" + i].trim(), auto: fd["a" + i] || null, target: fd["t" + i] === "" ? null : +fd["t" + i] });
+    if (!goals.length) return alert("Add at least one goal.");
+    const s = Date.parse(fd.start + "T12:00:00+04:00"), end = new Date(s + (PIP_DAYS - 1) * DAY).toISOString().slice(0, 10);
+    const x = { id: "pip" + Date.now().toString(36), email, name: p.name, dept: deptOf(p)?.name || "", head: fd.head, start: fd.start, end, status: "active", createdAt: now, by: meName(),
+      meeting: { on: fd.met, with: fd.with, said: fd.said || "" }, goals, checkins: [1, 2, 3, 4].map((w) => ({ week: w, due: new Date(s + w * 7 * DAY).toISOString().slice(0, 10) })).filter((c) => c.due <= end || c.week === 4).map((c) => c.due > end ? { ...c, due: end } : c),
+      from: { v: a.v, conf: a.conf, sum: a.sum, sig: a.sig.map((x) => ({ k: x.k, label: x.label, st: x.st, why: x.why })) }, log: [] };
+    pipLog(x, `Plan started after a meeting on ${pipD(Date.parse(fd.met + "T12:00:00+04:00"))} with ${fd.with}`, fd.said ? { note: "Their side: " + fd.said } : null);
+    PIPX.state.pips.push(x); PIPX.modal = null; PIPX.tab = "active";
+    pipSave("Plan started").then(() => { render(); if (confirmLetter()) openCompose(pipLetter(x)); }).catch((err) => alert("Couldn't save to SharePoint: " + err.message));
+    render();
+  } else if (f.dataset.pipnotform) {
+    PIPX.state.dismissed[f.dataset.pipnotform] = { until: new Date(Date.now() + +fd.days * DAY).toISOString(), reason: fd.why + (fd.note ? `: ${fd.note}` : ""), by: meName(), at: now };
+    (PIPX.state.log ||= []).push({ t: now, by: meName(), text: `Not now for ${fuName(f.dataset.pipnotform)}: ${fd.why}${fd.note ? " (" + fd.note + ")" : ""}` });
+    PIPX.modal = null; pipSaveUI("Saved. It'll come back if the numbers still say so.");
+  } else if (f.dataset.pipckform) {
+    const x = PIPX.state.pips.find((y) => y.id === f.dataset.pipckform), c = (x.checkins || []).find((c) => !c.at); if (!c) return;
+    Object.assign(c, { at: now, status: fd.status, note: fd.note, by: meName(), measured: x.goals.map((g) => pipMeasure(x, g)?.txt || null) });
+    pipLog(x, `Week ${c.week} check-in: ${{ on: "on track", risk: "at risk", off: "off track" }[fd.status]}`, { note: fd.note });
+    PIPX.open = null; pipSaveUI("Check-in saved");
+  } else if (f.dataset.pipoutform) {
+    const x = PIPX.state.pips.find((y) => y.id === f.dataset.pipoutform);
+    if (fd.res === "extend") {
+      const s = Date.parse(x.end + "T12:00:00+04:00"), nw = x.checkins.length;
+      x.end = new Date(s + 14 * DAY).toISOString().slice(0, 10); x.checkins.push({ week: nw + 1, due: new Date(s + 7 * DAY).toISOString().slice(0, 10) }, { week: nw + 2, due: x.end });
+      pipLog(x, `Extended by 14 days to ${pipD(Date.parse(x.end + "T12:00:00+04:00"))}`, { note: fd.note });
+    } else {
+      x.status = fd.res === "passed" ? "passed" : "exit"; x.outcome = { result: x.status, at: now, note: fd.note, by: meName() };
+      pipLog(x, fd.res === "passed" ? "Outcome: passed, plan closed" : "Outcome: exit", { note: fd.note });
+    }
+    PIPX.open = null; pipSaveUI("Outcome saved");
+  } else if (f.dataset.piprateform) {
+    const m = f.dataset.piprateform; let n = 0;
+    for (const p of pipStaff()) { const e = pipMail(p), sc = fd["r-" + e]; if (!sc) continue;
+      const arr = ((PIPX.state.ratings ||= {})[e] ||= []), i = arr.findIndex((r) => r.month === m), rec = { month: m, score: +sc, note: (fd["n-" + e] || "").trim(), by: meName(), at: now };
+      if (i >= 0) arr[i] = rec; else arr.push(rec); n++; }
+    pipSaveUI(`${plural(n, "rating")} saved for ${pipMonthName(m)}`);
+  }
+});
+function confirmLetter() { return true; } /* the email window opens for review; nothing is sent until you press Send */
 
 /* ===== START ===== */
 let started = false;
