@@ -913,12 +913,18 @@ const jql = (q) => `${S.data.jira?.site || ""}/issues/?jql=${encodeURIComponent(
 const meName = () => (pca.getActiveAccount() || {}).username || "";
 
 async function loadPriState(token) {
-  try { const s = await G(`/drives/${S.driveId}/root:/${PRI_FILE}:/content`, token); if (s && s.items) PR.state = s; } catch (e) { if (e.status !== 404) console.warn("priorities state", e); }
+  try { const s = await G(`/drives/${S.driveId}/root:/${PRI_FILE}:/content`, token); if (s && s.items) PR.state = s; PR.loaded = true; }
+  catch (e) { if (e.status === 404) PR.loaded = true; else { PR.loadErr = e; console.warn("priorities state", e); } }
+  PR.loadedTasks = (PR.state.tasks || []).length; PR.loadedSent = (PR.state.sent || []).length;
 }
 async function savePriState() {
+  /* never write before the real file has loaded, and never write a file that lost tasks or sent records */
+  if (!PR.loaded) throw new Error("Your follow-up data hasn't loaded yet, so nothing was saved. Refresh and try again.");
+  if ((PR.state.tasks || []).length < (PR.loadedTasks || 0) || (PR.state.sent || []).length < (PR.loadedSent || 0)) throw new Error("This save would have removed follow-ups, so it was blocked. Refresh and try again.");
   const token = await getToken();
   PR.state.savedAt = new Date().toISOString(); PR.state.savedBy = meName();
   await G(`/drives/${S.driveId}/root:/${PRI_FILE}:/content`, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(PR.state) });
+  PR.loadedTasks = (PR.state.tasks || []).length; PR.loadedSent = (PR.state.sent || []).length;
 }
 async function liveAttendance(force = false) {
   if (!force && PR.liveAt && Date.now() - PR.liveAt < 5 * 60e3) return;
@@ -1292,11 +1298,14 @@ function rankedActions(a) {
 
 /* ---- persistence ---- */
 async function loadImpState(token) {
-  try { const s = await G(`/drives/${S.driveId}/root:/${IMP_FILE}:/content`, token); if (s && s.snapshots) IMP.state = { snapshots: [], areas: {}, actions: {}, log: [], ...s }; } catch (e) { if (e.status !== 404) console.warn("improve state", e); }
-  IMP.loaded = true;
+  try { const s = await G(`/drives/${S.driveId}/root:/${IMP_FILE}:/content`, token); if (s && s.snapshots) IMP.state = { snapshots: [], areas: {}, actions: {}, log: [], ...s }; IMP.loaded = true; }
+  catch (e) { if (e.status === 404) IMP.loaded = true; else { console.warn("improve state", e); return; } }
+  IMP.loadedSnaps = (IMP.state.snapshots || []).length;
   if (learn()) saveImp().catch((e) => console.warn("save improve", e));
 }
 async function saveImp() {
+  if (!IMP.loaded) throw new Error("Improvement data hasn't loaded yet, so nothing was saved.");
+  if ((IMP.state.snapshots || []).length < (IMP.loadedSnaps || 0)) throw new Error("This save would have removed history, so it was blocked.");
   const token = await getToken();
   IMP.state.savedAt = new Date().toISOString(); IMP.state.savedBy = meName();
   await G(`/drives/${S.driveId}/root:/${IMP_FILE}:/content`, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(IMP.state) });
@@ -1995,7 +2004,7 @@ function fuDefaultTarget(it) {
 const fuTitle = (x) => { const m = (x || "").match(/^Ask (.+?) to (.+)$/); return m ? `${m[1]}: ${m[2]}` : (x || ""); };
 /* migrate the emails sent before tasks existed */
 function fuMigrate() {
-  const st = PR.state; if (st.tasksMigrated) return false;
+  const st = PR.state; if (!PR.loaded || st.tasksMigrated) return false;
   const items = Object.fromEntries(priorityItems().map((i) => [i.id, i]));
   for (const s of st.sent || []) {
     if (fuTasks().some((t) => t.itemId === s.id && t.at === s.at)) continue;
