@@ -1419,9 +1419,15 @@ async function findThread(tk, t) {
   const rcpOk = (x) => !want.length || want.every((w) => (x.toRecipients || []).some((y) => (y.emailAddress?.address || "").toLowerCase() === w));
   const near = (x) => Math.abs(Date.parse(x.sentDateTime) - at);
   const pool = (r?.value || []).filter(rcpOk).sort((a, b) => near(a) - near(b));
-  const bySubj = pool.filter((x) => title && mNorm(x.subject).includes(title));
-  if (bySubj.length) return bySubj[0];
-  return want.length && pool.length === 1 ? pool[0] : null;
+  /* Pulse records a task the moment its email is sent, so the right email is the one sent within a minute or two of it */
+  const close2 = pool.filter((x) => near(x) <= 120e3);
+  if (close2.length === 1) return close2[0];
+  /* otherwise pick the email whose subject shares the most words with the task (e.g. "Ask X to clean up 259…" vs "X: clean up 260…") */
+  const words = new Set(mNorm(t.title).split(" ").filter((w) => w.length > 2 && !/^\d+$/.test(w)));
+  const score = (x) => mNorm(x.subject).split(" ").filter((w) => words.has(w)).length;
+  const ranked = (close2.length ? close2 : pool).map((x) => [score(x), x]).sort((a, b) => b[0] - a[0] || near(a[1]) - near(b[1]));
+  if (ranked.length && ranked[0][0] >= Math.max(2, Math.ceil(words.size * 0.6)) && (ranked.length === 1 || ranked[0][0] > ranked[1][0])) return ranked[0][1];
+  return null;
 }
 /* Sends from your own mailbox. With a thread, it is Reply all on that email, so the earlier messages stay underneath. */
 async function sendMailMsg(tk, { to, cc, subject, html }, thread) {
