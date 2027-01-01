@@ -197,7 +197,8 @@ td.wrap{white-space:normal;max-width:380px}
   .mail .chk{flex-direction:row;align-items:center;gap:7px;font-weight:500;font-size:12.5px;color:#4c4558}
   .mail-err{background:#ffe9e7;color:#c22d25;border-radius:10px;padding:9px 12px;font-size:13px}
 .fu-fix{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 18px;padding:12px 16px;border-radius:12px;background:#fff6e6;border:1px solid #f3d7a4;color:#6b4a00;font-size:13.5px}.fu-fix-b{display:flex;gap:8px;flex-wrap:wrap}.fu-ev.ev-correction time{color:#b45309}
-.mail .mail-hold{display:flex;flex-direction:row;gap:10px;align-items:flex-start;margin:4px 0 8px;padding:10px 12px;border-radius:10px;background:#fff6e6;border:1px solid #f3d7a4;font-size:13px;color:#6b4a00}.mail .mail-hold input{margin-top:3px;width:auto;flex:none}.mail-hold a{color:inherit;text-decoration:underline}
+.mail .mail-tag{margin:4px 0 0;font-size:13px;color:var(--muted)} .mail .mail-thread{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-left:3px solid var(--p);background:color-mix(in srgb,var(--p) 7%,transparent);border-radius:6px;margin:8px 0 2px;font-size:13px} .mail .mail-thread span{color:var(--muted)} .mail .mail-asnew{margin-top:6px} .mail input[readonly]{opacity:.75}
+  .mail .mail-hold{display:flex;flex-direction:row;gap:10px;align-items:flex-start;margin:4px 0 8px;padding:10px 12px;border-radius:10px;background:#fff6e6;border:1px solid #f3d7a4;font-size:13px;color:#6b4a00}.mail .mail-hold input{margin-top:3px;width:auto;flex:none}.mail-hold a{color:inherit;text-decoration:underline}
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#15121c;color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:3000;transition:all .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .toast.in{transform:translate(-50%,0);opacity:1}
   .ht .mbtn{font-size:11.5px;padding:4px 9px;border-radius:8px;white-space:nowrap}
@@ -380,6 +381,57 @@ td.wrap{white-space:normal;max-width:380px}
   .ws-dock{position:sticky;bottom:0;z-index:5;padding:16px 0 18px;margin-top:24px;background:linear-gradient(transparent,var(--bg) 28%)}
   .ws-box textarea:focus,.ws-box textarea:focus-visible{outline:none!important;box-shadow:none!important}
   @media (max-width:860px){.ws-item{grid-template-columns:18px 10px 1fr}.ws-act{grid-column:3;flex-wrap:wrap}.ws-hello h1{font-size:28px}.ws-me{max-width:90%}}
+
+  /* ---------- workspace side panel ---------- */
+  .ws-split{display:flex;align-items:flex-start;min-height:100vh}
+  .ws-col{flex:1;min-width:0;container-type:inline-size}
+  .ws-split.open .ws-col{padding:0 calc(var(--wspw,540px) + 28px) 0 28px}
+  .ws-split.drag{user-select:none;cursor:col-resize}
+  .ws-split.open{animation:none!important;transform:none!important;filter:none!important}
+  .wsp{position:fixed;top:0;right:0;bottom:0;z-index:40;width:var(--wspw,540px);background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;animation:wspIn .18s ease-out}
+  @keyframes wspIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.wsp{animation:none}}
+  .wsp-grip{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2} .wsp-grip:hover,.ws-split.drag .wsp-grip{background:linear-gradient(90deg,transparent 4px,var(--p) 4px,var(--p) 6px,transparent 6px)}
+  .wsp-h{display:flex;align-items:center;gap:6px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600}
+  .wsp-crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wsp-crumb small{font-weight:400;color:var(--muted);font-size:13px}
+  .wsp-ic{border:0;background:none;width:30px!important;height:30px;border-radius:8px;font-size:17px;color:var(--muted);cursor:pointer;display:grid;place-items:center;flex:none;padding:0} .wsp-ic:hover{background:#F1F3F6;color:var(--ink)}
+  .wsp-b{flex:1;overflow:auto;padding:20px 22px 28px;font-size:14.5px;line-height:1.55}
+  .wsp-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);background:#fff}
+  .wsp-f .btn{width:auto!important;padding:7px 13px;font-size:13px;white-space:nowrap;text-decoration:none} .wsp-sp{flex:1}
+  .wsp-kick{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:500}
+  .wsp-b h2{font-size:21px;line-height:1.3;letter-spacing:-.015em;margin:8px 0 8px}
+  .wsp-why{color:var(--ink2,#3A4252);margin:0 0 12px}
+  .wsp-state{display:inline-block;background:#F4F1FB;color:#4A2A8F;border-radius:8px;padding:6px 10px;font-size:13px;margin:2px 0 6px}
+  .wsp-sec{font-size:12.5px;font-weight:600;color:var(--muted);margin:22px 0 8px;display:flex;gap:6px} .wsp-sec span{color:var(--faint,#9AA1B0);font-weight:500}
+  .wsp-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .wsp-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;width:auto!important} .wsp-chip:hover{border-color:var(--p);color:var(--p)} .wsp-chip.off{cursor:default;color:var(--muted)}
+  .wsp-steps{margin:0;padding-left:20px} .wsp-steps li{margin:4px 0}
+  .wsp-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0 4px}
+  .wsp-facts div{background:#fff;padding:10px 12px} .wsp-facts b{display:block;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums} .wsp-facts span{font-size:12.5px;color:var(--muted)}
+  .wsp-note{color:var(--muted);font-size:13px;margin:6px 0 0}
+  .wsp-tk{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .wsp-tk a{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:13.5px} .wsp-tk a:first-child{border-top:0} .wsp-tk a:hover{background:#FAFAFC}
+  .wsp-tk b{font-weight:600;color:var(--p);font-size:12.5px} .wsp-tk span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wsp-tk em{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap}
+  .wsp-more{display:inline-block;margin-top:8px;font-size:13px;color:var(--p);text-decoration:none}
+  .wsp-pcard,.wsp-row{display:flex;align-items:center;gap:12px;width:100%!important;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px;font:inherit;color:inherit;cursor:pointer}
+  .wsp-row{border:0;border-top:1px solid var(--line);border-radius:0;margin:0} div.wsp-row{cursor:default}
+  .wsp-list{border:1px solid var(--line);border-radius:10px;overflow:hidden} .wsp-list .wsp-row:first-child{border-top:0}
+  .wsp-pcard:hover,button.wsp-row:hover{background:#FAFAFC} .wsp-pcard > i,.wsp-row > i:last-child{font-style:normal;color:var(--faint,#9AA1B0);margin-left:auto;font-size:18px}
+  .wsp-pcard span,.wsp-row span{flex:1;min-width:0} .wsp-pcard b,.wsp-row b{display:block;font-weight:600;font-size:14px} .wsp-pcard small,.wsp-row small{display:block;color:var(--muted);font-size:12.5px}
+  .wsp-notes{display:flex;flex-direction:column;gap:8px}
+  .wsp-nt{background:#FFFBEA;border:1px solid #F1E6B8;border-radius:10px;padding:8px 12px} .wsp-nt p{margin:0;white-space:pre-wrap} .wsp-nt small{color:#8A7A3A;font-size:12px}
+  .wsp-add{display:flex;flex-direction:column;gap:6px} .wsp-add textarea{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical} .wsp-add .btn{align-self:flex-start;width:auto!important;padding:6px 12px;font-size:13px}
+  .wsp-who{display:flex;gap:12px;align-items:center} .wsp-who h2{margin:0} .wsp-who p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+  .wsp-empty{color:var(--muted)}
+  .wsp-later{position:relative}
+  .wsp-menu{position:absolute;bottom:calc(100% + 6px);left:0;width:270px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px -12px rgba(24,32,46,.3);padding:6px;z-index:20}
+  .wsp-menu button{display:block;width:100%!important;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer} .wsp-menu button:hover{background:#F4F1FB} .wsp-menu b{display:block;font-size:13.5px} .wsp-menu span{font-size:12.5px;color:var(--muted)}
+  .wsp-fu .fu-dr{position:static;width:auto;box-shadow:none;border:0;padding:0;overflow:visible;z-index:auto} .wsp-fu .fu-dr-top{display:none} .wsp-fu .fu-dr h2{margin-top:0}
+  .ws-row[data-wsp],.ws-it{cursor:pointer} .ws-row[data-wsp]:hover{background:#FAFAFC}
+  .ws-item.on,.ws-row.on{background:#F4F1FB;box-shadow:inset 3px 0 0 var(--p)}
+  @container (max-width:640px){.ws-item{grid-template-columns:18px 10px 1fr}.ws-act{grid-column:3;flex-wrap:wrap}}
+  @media (max-width:1000px){.wsp{width:min(100vw,560px);z-index:60;box-shadow:-20px 0 60px -30px rgba(24,32,46,.45)}.wsp-grip{display:none}.ws-split.open .ws-col{padding:0}}
+  html.pm-home main:has(.ws-split.open){padding-right:0!important}
   /* ---------- pulse home (calm ledger) ---------- */
   html.pm-home body > header{display:none!important}
   html.pm-home main{padding-top:44px!important}
@@ -818,6 +870,7 @@ async function saveMapNow() {
   const body = { ...S.map, savedAt: new Date().toISOString(), savedBy: meName() };
   await G(`/drives/${S.driveId}/root:/${CONFIG.mapFile}:/content`, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   S.map = body; build();
+  if (typeof syncLeaveRouting === "function") syncLeaveRouting().then((x) => { if (x?.changed) toast(`Leave approvals updated: ${x.changes.join("; ")}`); });
 }
 const deptMembers = (id) => (S.data.people || []).filter((u) => deptOf({ email: u.email, dept: u.dept })?.id === id);
 function deptEditor() {
@@ -1395,7 +1448,52 @@ const CONTACTS = [
 ];
 const ROUTE = { Code: "cto", Security: "cto", System: "cto", Setup: "cto", Delivery: "pm", Deadline: "pm", People: "hr", Academy: "hr", Speed: "pm", Flow: "pm", Planning: "pm", Quality: "cto", Visibility: "pm", Attendance: "hr" };
 const contact = (k) => CONTACTS.find((c) => c.k === k);
-const MAILSCOPE = ["Mail.Send"];
+const MAILSCOPE = ["Mail.Send", "Mail.ReadWrite"];
+/* ===== email threads: a follow-up, reminder or correction is sent as Reply all to the email that started it ===== */
+async function mailToken() { const account = pca.getActiveAccount(); try { return (await pca.acquireTokenSilent({ scopes: MAILSCOPE, account })).accessToken; } catch (x) { return (await pca.acquireTokenPopup({ scopes: MAILSCOPE, account })).accessToken; } }
+async function mg(tk, path, opt = {}) {
+  const r = await fetch(GRAPH + path, { ...opt, headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" } });
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.error?.message || r.statusText), { status: r.status }); }
+  return r.status === 202 || r.status === 204 ? null : r.json().catch(() => null);
+}
+const MSEL = "id,subject,sentDateTime,conversationId,internetMessageId,toRecipients,webLink";
+const mRcp = (l) => l.map((a) => ({ emailAddress: { address: a } }));
+const mNorm = (s) => String(s || "").toLowerCase().replace(/^(re|fw|fwd):\s*/g, "").replace(/\[[^\]]*\]\s*/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+/* Finds the email a task started with in your own mailbox. Reads only subject, recipients and time, never the message text. */
+async function findThread(tk, t) {
+  const m = t.mail || {};
+  if (m.imid) { const r = await mg(tk, `/me/messages?$filter=internetMessageId eq '${encodeURIComponent(m.imid.replace(/'/g, "''"))}'&$select=${MSEL}&$top=1`); if (r?.value?.[0]) return r.value[0]; }
+  const at = Date.parse(m.at || t.at); if (!at) return null;
+  const from = new Date(at - 20 * 60e3).toISOString().replace(/\.\d+Z$/, "Z"), to = new Date(at + 20 * 60e3).toISOString().replace(/\.\d+Z$/, "Z");
+  const r = await mg(tk, `/me/mailFolders/sentitems/messages?$filter=sentDateTime ge ${from} and sentDateTime le ${to}&$select=${MSEL}&$top=50`);
+  const want = (t.to || []).filter((x) => x.includes("@")).map((x) => x.toLowerCase()), title = mNorm(t.title).slice(0, 40);
+  const rcpOk = (x) => !want.length || want.every((w) => (x.toRecipients || []).some((y) => (y.emailAddress?.address || "").toLowerCase() === w));
+  const near = (x) => Math.abs(Date.parse(x.sentDateTime) - at);
+  const pool = (r?.value || []).filter(rcpOk).sort((a, b) => near(a) - near(b));
+  /* Pulse records a task the moment its email is sent, so the right email is the one sent within a minute or two of it */
+  const close2 = pool.filter((x) => near(x) <= 120e3);
+  if (close2.length === 1) return close2[0];
+  /* otherwise pick the email whose subject shares the most words with the task (e.g. "Ask X to clean up 259…" vs "X: clean up 260…") */
+  const words = new Set(mNorm(t.title).split(" ").filter((w) => w.length > 2 && !/^\d+$/.test(w)));
+  const score = (x) => mNorm(x.subject).split(" ").filter((w) => words.has(w)).length;
+  const ranked = (close2.length ? close2 : pool).map((x) => [score(x), x]).sort((a, b) => b[0] - a[0] || near(a[1]) - near(b[1]));
+  if (ranked.length && ranked[0][0] >= Math.max(2, Math.ceil(words.size * 0.6)) && (ranked.length === 1 || ranked[0][0] > ranked[1][0])) return ranked[0][1];
+  return null;
+}
+/* Sends from your own mailbox. With a thread, it is Reply all on that email, so the earlier messages stay underneath. */
+async function sendMailMsg(tk, { to, cc, subject, html }, thread) {
+  let d;
+  if (thread) {
+    d = await mg(tk, `/me/messages/${encodeURIComponent(thread.id)}/createReplyAll`, { method: "POST", body: "{}" });
+    const q = d?.body?.content || "", content = /<body[^>]*>/i.test(q) ? q.replace(/<body[^>]*>/i, (b) => b + html + "<br>") : html + "<br>" + q;
+    await mg(tk, `/me/messages/${encodeURIComponent(d.id)}`, { method: "PATCH", body: JSON.stringify({ body: { contentType: "HTML", content }, toRecipients: mRcp(to), ccRecipients: mRcp(cc) }) });
+  } else {
+    d = await mg(tk, "/me/messages", { method: "POST", body: JSON.stringify({ subject, body: { contentType: "HTML", content: html }, toRecipients: mRcp(to), ccRecipients: mRcp(cc) }) });
+  }
+  await mg(tk, `/me/messages/${encodeURIComponent(d.id)}/send`, { method: "POST" });
+  return { cid: d.conversationId || thread?.conversationId || null, imid: d.internetMessageId || null, subject: d.subject || subject, at: new Date().toISOString() };
+}
+const threadTaskOf = (d) => typeof fuTasks === "function" ? fuTasks().find((t) => t.id === (d.taskId || (d.corrects?.length === 1 ? d.corrects[0] : null))) || null : null;
 /* Emails only ever link to where the work lives (Jira or GitHub), never to Pulse itself */
 const workLink = (l) => { if (!l || !/^https:\/\//.test(l)) return null; try { const h = new URL(l).hostname, js = S.data.jira?.site ? new URL(S.data.jira.site).hostname : ""; return h === "github.com" || h.endsWith(".atlassian.net") || (js && h === js) ? l : null; } catch { return null; } };
 const workLinkLine = (l) => { const w = workLink(l); return w ? `\n${/github\.com/.test(w) ? "On GitHub" : "In Jira"}: ${w}\n` : ""; };
@@ -1410,7 +1508,8 @@ function draftFor(src) {
   if (src.draft) return src.draft;
   const lead = src.leadEmail && src.leadEmail !== meName() ? (S.data.people || []).find((u) => u.email === src.leadEmail) : null;
   const c = lead ? { k: "lead", first: lead.name.split(" ")[0], email: lead.email } : contact(src.route || ROUTE[src.cat] || "pm"), me = (pca.getActiveAccount()?.name || "Abhilash").split(" ")[0];
-  const subj = `${src.p === 1 ? "[Action today] " : src.p === 2 ? "[This week] " : ""}${src.title}`;
+  const subj = src.title; /* no [Action today] / [This week] tag unless you tick it in the email window */
+  const tag = src.p === 1 ? "[Action today]" : src.p === 2 ? "[This week]" : null;
   const steps = (src.steps || []).map((s, i) => `${i + 1}. ${s}`).join("\n");
   const body = `Hi ${c.first},
 
@@ -1422,12 +1521,13 @@ Could you take this on and reply ${dueText(src.p)} with what you've done or a pl
 ${workLinkLine(src.link)}
 Thanks,
 ${me}`;
-  return { to: [c.email], cc: [], subject: subj, body, itemId: src.id || null, contactKey: c.k, hold: src.hold || null, link: src.link || null };
+  return { to: [c.email], cc: [], subject: subj, body, itemId: src.id || null, contactKey: c.k, hold: src.hold || null, link: src.link || null, tag };
 }
 
 function openCompose(d) {
   document.querySelector(".mail-bg")?.remove();
   const people = (S.data.people || []).filter((u) => u.email && u.email.endsWith("@avaibe.com")).sort((a, b) => a.name.localeCompare(b.name));
+  const tt = threadTaskOf(d);
   const el = document.createElement("div");
   el.className = "mail-bg";
   el.innerHTML = `
@@ -1437,7 +1537,9 @@ function openCompose(d) {
     <label>To<input name="to" value="${esc(d.to.join(", "))}" list="mail-ppl" required></label>
     <label>Cc<input name="cc" value="${esc(d.cc.join(", "))}" list="mail-ppl" placeholder="optional"></label>
     <datalist id="mail-ppl">${people.map((u) => `<option value="${esc(u.email)}">${esc(u.name)}</option>`).join("")}</datalist>
-    <label>Subject<input name="subject" value="${esc(d.subject)}" required></label>
+    ${tt ? `<div class="mail-thread"><b>↩ Reply all in the original email</b><span>Goes into the thread you sent ${esc(fuDay(tt.mail?.at || tt.at))}${tt.mail?.subject ? ` (“${esc(tt.mail.subject)}”)` : ""}, so everyone sees the history.</span></div>` : ""}
+    <label>Subject<input name="subject" value="${esc(tt ? (tt.mail?.subject ? "RE: " + tt.mail.subject.replace(/^RE:\s*/i, "") : "RE: the original email") : d.subject)}" ${tt ? "readonly title=\"Replies keep the original subject\"" : ""} required></label>
+    ${d.tag && !tt ? `<label class="chk mail-tag"><input type="checkbox" name="tag"> Add “${esc(d.tag)}” to the subject</label>` : ""}
     ${d.hold ? `<label class="mail-hold"><input type="checkbox" name="verified" required> <span><b>Check before sending.</b> ${esc(d.hold)} Open <a href="${esc(d.link || "#")}" target="_blank" rel="noopener">the list in Jira</a> and tick this once the numbers look right.</span></label>` : ""}
     ${d.itemId && !d.taskId && typeof fuTimelineBox === "function" ? fuTimelineBox(d) : ""}
     <label>Message<textarea name="body" rows="13" required>${esc(d.body)}</textarea></label>
@@ -1451,6 +1553,7 @@ function openCompose(d) {
   </form>`;
   document.body.appendChild(el);
   if (typeof fuTimelineBind === "function") fuTimelineBind(el);
+  el.querySelector("[name=tag]")?.addEventListener("change", (ev) => { const s = el.querySelector("[name=subject]"), base = s.value.replace(/^\[(Action today|This week)\]\s*/, ""); s.value = ev.target.checked ? `${d.tag} ${base}` : base; });
   const f = el.querySelector("form"), err = el.querySelector(".mail-err"), close = () => el.remove();
   const list = (v) => v.split(/[;,\s]+/).map((x) => x.trim()).filter(Boolean);
   el.querySelector("[data-mx]").onclick = close;
@@ -1462,8 +1565,17 @@ function openCompose(d) {
     const firsts = CONTACTS.filter((c) => list(f.to.value).includes(c.email)).map((c) => c.first);
     if (firsts.length) f.body.value = f.body.value.replace(/^Hi [^,\n]+,/, `Hi ${firsts.join(" and ")},`);
   });
-  el.querySelector("[data-mo]").onclick = () => {
+  el.querySelector("[data-mo]").onclick = async () => {
     if (f.verified && !f.verified.checked) { err.hidden = false; err.textContent = "Tick “Check before sending” first."; return; }
+    if (tt && !f.asnew?.checked) {
+      const w = window.open("about:blank", "_blank");
+      try { const orig = await findThread(await mailToken(), tt); if (!orig?.webLink) throw new Error("not found"); if (w) w.location = orig.webLink; else location.href = orig.webLink;
+        navigator.clipboard?.writeText(f.body.value).catch(() => {}); toast("Opened the original email in Outlook. Use Reply all there; your message is copied, just paste it."); }
+      catch (x) { w?.close(); err.hidden = false; err.textContent = "Couldn't find the original email in your mailbox, so Outlook can't reply in the thread. Use Send here, or tick “Send as a new email”."; showAsNew(); return; }
+      if (d.taskId) { const t = fuTasks().find((x) => x.id === d.taskId); if (t) { fuLog(t, { type: "reminder", text: `Asked ${list(f.to.value).map(fuName).join(", ")} for an update (Outlook, in the thread)` }); savePriState().catch(() => {}); } }
+      if (d.corrects && typeof fuCorrected === "function") fuCorrected(d.corrects, { to: list(f.to.value), subject: f.subject.value, body: f.body.value, via: "outlook" }).then(render).catch(() => {});
+      close(); return;
+    }
     const q = new URLSearchParams({ subject: f.subject.value, body: f.body.value }); if (f.cc.value.trim()) q.set("cc", list(f.cc.value).join(","));
     location.href = `mailto:${list(f.to.value).join(",")}?${q.toString().replace(/\+/g, "%20")}`;
     if (f.track.checked) { const tl = typeof fuTimelineRead === "function" ? fuTimelineRead(el) : null; if (d.itemId && typeof fuCreate === "function") fuCreate(d, tl, list(f.to.value)); trackSent(d.itemId, list(f.to.value), "outlook"); }
@@ -1471,6 +1583,7 @@ function openCompose(d) {
     if (d.corrects && typeof fuCorrected === "function") fuCorrected(d.corrects, { to: list(f.to.value), subject: f.subject.value, body: f.body.value, via: "outlook" }).then(render).catch(() => {});
     close();
   };
+  function showAsNew() { if (f.asnew) return; const l = document.createElement("label"); l.className = "chk mail-asnew"; l.innerHTML = '<input type="checkbox" name="asnew"> Send as a new email (it won\'t join the earlier thread)'; err.after(l); l.querySelector("input").onchange = (ev) => { f.subject.readOnly = !ev.target.checked; if (ev.target.checked && /^RE: the original/.test(f.subject.value)) f.subject.value = d.subject; }; }
   f.onsubmit = async (e) => {
     e.preventDefault();
     const to = list(f.to.value), cc = list(f.cc.value);
@@ -1478,22 +1591,24 @@ function openCompose(d) {
     if (!to.length || bad.length) { err.hidden = false; err.textContent = bad.length ? "Check these addresses: " + bad.join(", ") : "Add at least one recipient."; return; }
     const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending…"; err.hidden = true;
     try {
-      const account = pca.getActiveAccount(); let tk;
-      try { tk = (await pca.acquireTokenSilent({ scopes: MAILSCOPE, account })).accessToken; }
-      catch (x) { tk = (await pca.acquireTokenPopup({ scopes: MAILSCOPE, account })).accessToken; }
-      const html = esc(f.body.value).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace(/\n/g, "<br>");
-      const r = await fetch(GRAPH + "/me/sendMail", { method: "POST", headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" },
-        body: JSON.stringify({ message: { subject: f.subject.value, body: { contentType: "HTML", content: `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.5">${html}</div>` },
-          toRecipients: to.map((a) => ({ emailAddress: { address: a } })), ccRecipients: cc.map((a) => ({ emailAddress: { address: a } })) }, saveToSentItems: true }) });
-      if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.error?.message || r.statusText), { status: r.status }); }
-      if (f.track.checked) { const tl = typeof fuTimelineRead === "function" ? fuTimelineRead(el) : null; if (d.itemId && typeof fuCreate === "function") fuCreate(d, tl, to); await trackSent(d.itemId, to, "sent"); }
-      if (d.taskId) { const t = fuTasks().find((x) => x.id === d.taskId); if (t) { fuLog(t, { type: "reminder", text: `Asked ${to.map(fuName).join(", ")} for an update` }); render(); savePriState().catch(() => {}); } }
-      if (d.corrects && typeof fuCorrected === "function") { try { await fuCorrected(d.corrects, { to, subject: f.subject.value, body: f.body.value, via: "sent" }); render(); } catch (e2) { toast("Sent, but couldn't save the record: " + e2.message); } }
-      close(); toast(`✓ Sent to ${to.map((a) => CONTACTS.find((c) => c.email === a)?.first || a).join(", ")}. It's in your Sent Items.`);
+      const tk = await mailToken();
+      const html = `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.5">${esc(f.body.value).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace(/\n/g, "<br>")}</div>`;
+      let orig = null;
+      if (tt && !f.asnew?.checked) {
+        orig = await findThread(tk, tt);
+        if (!orig) { err.hidden = false; err.textContent = "Couldn't find the original email in your mailbox (it may have been deleted), so this can't go into the same thread. Nothing was sent."; showAsNew(); btn.disabled = false; btn.textContent = "Send"; return; }
+        if (!tt.mail?.imid) tt.mail = { cid: orig.conversationId, imid: orig.internetMessageId, subject: orig.subject, at: orig.sentDateTime };
+      }
+      const ref = await sendMailMsg(tk, { to, cc, subject: f.subject.value, html }, orig);
+      const inThread = orig ? ` (in the thread “${orig.subject}”)` : "";
+      if (f.track.checked) { const tl = typeof fuTimelineRead === "function" ? fuTimelineRead(el) : null; if (d.itemId && typeof fuCreate === "function") { const nt = fuCreate(d, tl, to); if (nt) nt.mail = ref; } await trackSent(d.itemId, to, "sent"); }
+      if (d.taskId) { const t = fuTasks().find((x) => x.id === d.taskId); if (t) { fuLog(t, { type: "reminder", text: `Asked ${to.map(fuName).join(", ")} for an update${inThread}`, data: { cid: ref.cid } }); render(); savePriState().catch(() => {}); } }
+      if (d.corrects && typeof fuCorrected === "function") { try { await fuCorrected(d.corrects, { to, subject: orig ? "RE: " + orig.subject.replace(/^RE:\s*/i, "") : f.subject.value, body: f.body.value, via: "sent", thread: !!orig }); render(); } catch (e2) { toast("Sent, but couldn't save the record: " + e2.message); } }
+      close(); toast(`✓ Sent to ${to.map((a) => CONTACTS.find((c) => c.email === a)?.first || a).join(", ")}${orig ? " as a reply in the original thread" : ""}. It's in your Sent Items.`);
     } catch (x) {
       err.hidden = false;
       err.innerHTML = /consent|AADSTS65001|interaction_required|invalid_grant/i.test(x.message) || x.status === 403
-        ? "Sending from the portal hasn't been allowed yet (Mail.Send permission). Use <b>Open in Outlook instead</b> for now."
+        ? "Sending from Pulse needs your OK once in Microsoft's permission window (send mail and find your earlier emails). Try Send again, or use <b>Open in Outlook instead</b>."
         : "Couldn't send: " + esc(x.message) + ". You can use <b>Open in Outlook instead</b>.";
       btn.disabled = false; btn.textContent = "Send";
     }
@@ -1772,6 +1887,7 @@ const WSA = {
       <li><b>Security</b> · <b>Course progress</b> · <b>Why do things slip?</b></li>
       <li><b>How is Development doing?</b> Any department you've set up in Settings</li>
       <li><b>Email Gayathri about …</b> Opens a draft; you press Send</li>
+      <li><b>Open 2</b> Read item 2 on the right, next to the chat. Clicking an item or a person does the same</li>
       <li><b>Done 2</b> · <b>Not today 1</b> Act on a numbered item from my last answer</li>
       <li><b>Feedback: …</b> Sends your idea or correction to ${esc(WS_FEEDBACK_TO)}</li></ul>` };
   },
@@ -1793,7 +1909,7 @@ const WSA = {
     if (!rows.length) return { text: "You're not waiting on anyone right now." };
     return { text: `You're waiting on ${plural(rows.length, "thing")}:`, html: `<div class="ws-list">${rows.map((r) => {
       const days = Math.floor((Date.now() - Date.parse(r.at)) / DAY), late = r.until && Date.parse(r.until) < Date.now();
-      return `<div class="ws-row"><i class="dot ${late ? "p1" : "p2"}"></i><div><b>${esc(r.title)}</b><small>${r.kind === "assigned" ? `Emailed ${esc(r.to || "someone")}` : `Waiting${r.note ? ": " + esc(r.note) : ""}`} · ${days ? plural(days, "day") + " ago" : "today"}${late ? " · <span class='ws-late'>reply overdue</span>" : ""}</small></div></div>`; }).join("")}</div>` };
+      return `<div class="ws-row" data-wsp="item:${esc(r.id)}"><i class="dot ${late ? "p1" : "p2"}"></i><div><b>${esc(r.title)}</b><small>${r.kind === "assigned" ? `Emailed ${esc(r.to || "someone")}` : `Waiting${r.note ? ": " + esc(r.note) : ""}`} · ${days ? plural(days, "day") + " ago" : "today"}${late ? " · <span class='ws-late'>reply overdue</span>" : ""}</small></div></div>`; }).join("")}</div>` };
   },
   working() {
     const L = PR.live; if (!L) return { text: PR.liveErr ? `I can't reach Teams Shifts right now: ${PR.liveErr}` : "Attendance is still loading. Ask me again in a few seconds." };
@@ -1801,7 +1917,7 @@ const WSA = {
     const cards = L.cards.filter((c) => ids.has(c.userId) && Date.parse(c.clockInEvent?.dateTime) > dayS);
     const on = cards.filter((c) => c.state !== "clockedOut"), brk = on.filter((c) => c.state === "onBreak"), out = cards.filter((c) => c.state === "clockedOut");
     if (!cards.length) return { text: "Nobody has clocked in yet today." };
-    const line = (c, extra) => `<div class="ws-row"><i class="dot ${c.state === "onBreak" ? "p2" : c.state === "clockedOut" ? "p3" : "ok"}"></i><div><b>${esc(wsName(c.userId))}</b><small>${extra}</small></div></div>`;
+    const line = (c, extra) => `<div class="ws-row" ${wspPIdxByUid(c.userId) >= 0 ? `data-wsp="person:${wspPIdxByUid(c.userId)}"` : ""}><i class="dot ${c.state === "onBreak" ? "p2" : c.state === "clockedOut" ? "p3" : "ok"}"></i><div><b>${esc(wsName(c.userId))}</b><small>${extra}</small></div></div>`;
     return { text: `${plural(on.length, "person")} on shift${brk.length ? `, ${brk.length} on break` : ""}${out.length ? `, ${out.length} clocked out` : ""}.`,
       html: `<div class="ws-list">${on.map((c) => line(c, (c.state === "onBreak" ? "On break · " : "Working · ") + "in at " + wsTime(c.clockInEvent.dateTime))).join("")}${out.map((c) => line(c, "Clocked out")).join("")}</div><a class="ws-link" href="${MOD("attendance", "#live")}">Open attendance</a>` };
   },
@@ -1811,7 +1927,7 @@ const WSA = {
     const inIds = new Set(L.cards.filter((c) => Date.parse(c.clockInEvent?.dateTime) > dayS).map((c) => c.userId));
     const lateOnes = L.shifts.filter((s) => ids.has(s.userId)).filter((s) => { const st = Date.parse(s.sharedShift?.startDateTime); return st < now - 15 * 60e3 && st > now - 14 * 3600e3 && !inIds.has(s.userId); });
     if (!lateOnes.length) return { text: "Nobody is late. Everyone with a shift that has started has clocked in." };
-    return { text: `${plural(lateOnes.length, "person")} with a started shift ${lateOnes.length === 1 ? "hasn't" : "haven't"} clocked in:`, html: `<div class="ws-list">${lateOnes.map((s) => `<div class="ws-row"><i class="dot p1"></i><div><b>${esc(wsName(s.userId))}</b><small>Shift started ${wsTime(s.sharedShift.startDateTime)}</small></div></div>`).join("")}</div>` };
+    return { text: `${plural(lateOnes.length, "person")} with a started shift ${lateOnes.length === 1 ? "hasn't" : "haven't"} clocked in:`, html: `<div class="ws-list">${lateOnes.map((s) => `<div class="ws-row" ${wspPIdxByUid(s.userId) >= 0 ? `data-wsp="person:${wspPIdxByUid(s.userId)}"` : ""}><i class="dot p1"></i><div><b>${esc(wsName(s.userId))}</b><small>Shift started ${wsTime(s.sharedShift.startDateTime)}</small></div></div>`).join("")}</div>` };
   },
   leave() {
     const L = PR.live; if (!L) return WSA.working();
@@ -1819,9 +1935,9 @@ const WSA = {
     const off = (L.off || []).filter((o) => Date.parse(o.sharedTimeOff?.endDateTime) > now && Date.parse(o.sharedTimeOff?.startDateTime) < soon);
     const pend = L.req.filter((r) => r.state === "pending");
     if (!off.length && !pend.length) return { text: "Nobody is on leave in the next 7 days, and no requests are waiting." };
-    const row = (n, t, cls) => `<div class="ws-row"><i class="dot ${cls}"></i><div><b>${esc(n)}</b><small>${t}</small></div></div>`;
+    const row = (n, t, cls, uid) => `<div class="ws-row" ${uid && wspPIdxByUid(uid) >= 0 ? `data-wsp="person:${wspPIdxByUid(uid)}"` : ""}><i class="dot ${cls}"></i><div><b>${esc(n)}</b><small>${t}</small></div></div>`;
     return { text: `${off.length ? plural(off.length, "leave") + " in the next 7 days" : "No leave in the next 7 days"}${pend.length ? `, ${plural(pend.length, "request")} waiting for a decision` : ""}.`,
-      html: `<div class="ws-list">${pend.map((r) => row(wsName(r.senderUserId), `Waiting for decision · ${wsDay(r.startDateTime)} – ${wsDay(r.endDateTime)}`, "p2")).join("")}${off.map((o) => row(wsName(o.userId), `${wsDay(o.sharedTimeOff.startDateTime)} – ${wsDay(o.sharedTimeOff.endDateTime)}`, "p3")).join("")}</div><a class="ws-link" href="${MOD("attendance", "#leave")}">Open leave</a>` };
+      html: `<div class="ws-list">${pend.map((r) => row(wsName(r.senderUserId), `Waiting for decision · ${wsDay(r.startDateTime)} – ${wsDay(r.endDateTime)}`, "p2", r.senderUserId)).join("")}${off.map((o) => row(wsName(o.userId), `${wsDay(o.sharedTimeOff.startDateTime)} – ${wsDay(o.sharedTimeOff.endDateTime)}`, "p3", o.userId)).join("")}</div><a class="ws-link" href="${MOD("attendance", "#leave")}">Open leave</a>` };
   },
   health() {
     if (!IMP.loaded) return { text: "The health data is still loading. Ask me again in a moment." };
@@ -1862,7 +1978,7 @@ const WSA = {
     const by = (k) => open.filter((r) => r.f.s.k === k), ck = open.filter((r) => r.f.ckDue.length);
     const list = [...by("overdue"), ...ck.filter((r) => r.f.s.k !== "overdue"), ...by("risk").filter((r) => !r.f.ckDue.length), ...by("fixed"), ...by("nodate")].slice(0, 6);
     return { text: `${plural(open.length, "open follow-up")}: ${by("track").length} on track, ${by("risk").length} behind, ${by("overdue").length} overdue${by("fixed").length ? `, ${by("fixed").length} look done` : ""}${by("nodate").length ? `, ${by("nodate").length} without a timeline` : ""}.`,
-      html: `${list.length ? `<div class="ws-list">${list.map((r) => `<div class="ws-row"><i class="dot ${r.f.s.c === "bad" ? "p1" : r.f.s.c === "warn" ? "p2" : "p3"}"></i><div><b>${esc(r.t.title)}</b><small>${esc(r.f.s.l)} · ${esc((r.t.to || []).map(fuName).join(", "))}${r.t.due ? " · due " + fuDay(r.t.due) : ""}${r.f.ckDue.length ? " · check-in due" : ""}</small></div></div>`).join("")}</div>` : ""}<a class="ws-link" href="${MOD("team", "#followups")}">Open Follow-ups</a>` };
+      html: `${list.length ? `<div class="ws-list">${list.map((r) => `<div class="ws-row" data-wsp="followup:${r.t.id}"><i class="dot ${r.f.s.c === "bad" ? "p1" : r.f.s.c === "warn" ? "p2" : "p3"}"></i><div><b>${esc(r.t.title)}</b><small>${esc(r.f.s.l)} · ${esc((r.t.to || []).map(fuName).join(", "))}${r.t.due ? " · due " + fuDay(r.t.due) : ""}${r.f.ckDue.length ? " · check-in due" : ""}</small></div></div>`).join("")}</div>` : ""}<a class="ws-link" href="${MOD("team", "#followups")}">Open Follow-ups</a>` };
   },
   slip() {
     const rec = skips(30); if (!rec.length) return { text: "You haven't put anything off with “Not today” in the last 30 days, so there's no pattern yet." };
@@ -1886,6 +2002,7 @@ function wsUnderstand(text) {
   if ((m = l.match(/^(feedback|improve|suggestion|idea|bug)\s*[:\-]?\s*(.+)/s)) || (m = l.match(/^(this (?:is|looks) wrong|please add|can you add|change)\b(.*)/s))) return { do: "feedback", text: t.replace(/^(feedback|improve|suggestion|idea|bug)\s*[:\-]?\s*/i, "") };
   if ((m = l.match(/^(?:mark\s+)?(?:done|complete|finished?)\s*#?(\d+)$/)) || (m = l.match(/^#?(\d+)\s+(?:is\s+)?done$/))) return { do: "done", n: +m[1] };
   if ((m = l.match(/^(?:not today|later|skip|snooze)\s*#?(\d+)$/))) return { do: "notoday", n: +m[1] };
+  if ((m = l.match(/^(?:open|show|read|details?|more on)\s*#?(\d+)$/))) return { do: "open", n: +m[1] };
   if ((m = t.match(/^(?:email|mail|write to|message)\s+([a-z]+)(?:\s+(?:about|re|regarding|on)\s+(.+))?$/is))) return { do: "email", who: m[1], about: (m[2] || "").trim() };
   const has = (...w) => w.some((x) => l.includes(x));
   const dm = depts().find((d) => l.includes(d.name.toLowerCase()) || l.includes(d.name.toLowerCase().split(/[ \/&]/)[0]));
@@ -1909,7 +2026,7 @@ function wsUnderstand(text) {
 function wsItemsHtml(items, more) {
   WS.last = items.map((x) => x.id);
   return `<div class="ws-items">${items.map((x, i) => `<div class="ws-item"><span class="ws-n">${i + 1}</span><i class="dot p${x.p}"></i>
-    <a class="ws-it" href="${esc(homeLink(x.link))}" ${/^https?:/.test(x.link || "") && !x.link.includes("avaibe.com") ? 'target="_blank" rel="noopener"' : ""}><b>${esc(x.title)}</b><small>${esc(x.why.length > 130 ? x.why.slice(0, 128).replace(/\s\S*$/, "") + "…" : x.why)}</small></a>
+    <a class="ws-it" data-wsp="item:${esc(x.id)}" href="${esc(homeLink(x.link))}" ${/^https?:/.test(x.link || "") && !x.link.includes("avaibe.com") ? 'target="_blank" rel="noopener"' : ""}><b>${esc(x.title)}</b><small>${esc(x.why.length > 130 ? x.why.slice(0, 128).replace(/\s\S*$/, "") + "…" : x.why)}</small></a>
     <span class="ws-act">${mailBtn(x, "btn mail")}<button class="btn ghost" data-notoday="${esc(x.id)}">Not today</button><button class="btn ok" data-done="${esc(x.id)}" data-rec="${x.recurring ? 1 : 0}">Done</button></span></div>`).join("")}</div>${more ? `<p class="ws-sub">and ${more} more. <a href="${MOD("team", "#priorities")}">Open the full list</a></p>` : ""}`;
 }
 function wsAnswer(r) { return `<p>${esc(r.text)}</p>${r.items ? wsItemsHtml(r.items, r.more) : ""}${r.html || ""}`; }
@@ -1927,6 +2044,10 @@ function wsHandle(text) {
     if (!id) wsSay("ai", `<p>I don't have an item ${u.n} from my last answer. Ask “what needs me today?” first.</p>`);
     else if (u.do === "done") { const it = priorityItems().find((x) => x.id === id); setPri(id, "done", it?.recurring ? new Date(Date.now() + 7 * DAY).toISOString() : null); wsSay("ai", `<p>Marked done: <b>${esc(it?.title || id)}</b>.</p>`); }
     else { openNotToday(id); wsSay("ai", `<p>Pick a reason in the window that just opened.</p>`); }
+  } else if (u.do === "open") {
+    const id = WS.last[u.n - 1];
+    if (!id) wsSay("ai", `<p>I don't have an item ${u.n} from my last answer. Ask “what needs me today?” first.</p>`);
+    else { wsSay("ai", `<p>Opened <b>${esc(wspItemOf(id)?.title || id)}</b> on the right.</p>`); WSP.stack = [{ kind: "item", id }]; wspKeep(); }
   } else if (u.do === "email") {
     const c = wsContact(u.who);
     if (!c) wsSay("ai", `<p>I couldn't find “${esc(u.who)}”. Try Anoop, Gayathri, Sujit, or a staff first name.</p>`);
@@ -1952,16 +2073,16 @@ function workspaceView() {
   window.PULSE_BADGES = { home: t1 || "", leave: (PR.live ? PR.live.req.filter((r) => r.state === "pending").length : 0) || "", security: HX.sec?.high || "" }; setTimeout(() => window.pulseRedraw && window.pulseRedraw(), 0);
   const composer = `<form class="ws-box" id="wsForm" autocomplete="off"><textarea id="wsIn" rows="1" placeholder="Ask about your team, or type “help”" aria-label="Message"></textarea>
     <button class="ws-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>`;
-  if (!WS.msgs.length) return `<div class="ws ws-empty">
+  if (!WS.msgs.length) return wspFrame(`<div class="ws ws-empty">
     <div class="ws-hello"><span class="ws-mark"></span><h1>${greet}${first ? ", " + esc(first) : ""}</h1>
       <p>${t1 ? `${t1 === 1 ? "One thing needs" : plural(t1, "thing") + " need"} you today.` : "Nothing urgent today."} What would you like to look at?</p></div>
     ${composer}
     <div class="ws-sugs">${WS_SUGS.map((s) => `<button class="ws-sug" data-ws="${esc(s)}">${esc(s)}</button>`).join("")}</div>
-    <p class="ws-foot">Guided mode: I understand the questions under “help”. Type <b>feedback:</b> followed by an idea to send it to ${esc(WS_FEEDBACK_TO)}.</p></div>`;
-  return `<div class="ws ws-chat">
+    <p class="ws-foot">Guided mode: I understand the questions under “help”. Click any item or person to open it on the right. Type <b>feedback:</b> followed by an idea to send it to ${esc(WS_FEEDBACK_TO)}.</p></div>`);
+  return wspFrame(`<div class="ws ws-chat">
     <div class="ws-top"><span>Workspace</span><button class="btn ghost" data-wsclear>New conversation</button></div>
     <div class="ws-thread" id="wsThread">${WS.msgs.map((m) => m.role === "me" ? `<div class="ws-me">${m.html}</div>` : `<div class="ws-ai"><span class="ws-mark sm"></span><div class="ws-body">${m.html}</div></div>`).join("")}</div>
-    <div class="ws-dock">${composer}<div class="ws-sugs sm">${WS_SUGS.slice(0, 4).map((s) => `<button class="ws-sug" data-ws="${esc(s)}">${esc(s)}</button>`).join("")}</div></div></div>`;
+    <div class="ws-dock">${composer}<div class="ws-sugs sm">${WS_SUGS.slice(0, 4).map((s) => `<button class="ws-sug" data-ws="${esc(s)}">${esc(s)}</button>`).join("")}</div></div></div>`);
 }
 function bindWorkspace() {
   const f = document.getElementById("wsForm"), i = document.getElementById("wsIn");
@@ -1971,7 +2092,8 @@ function bindWorkspace() {
   i.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
   f.onsubmit = (e) => { e.preventDefault(); const v = i.value; i.value = ""; wsHandle(v); };
   const th = document.getElementById("wsThread"); if (th) { window.scrollTo(0, document.body.scrollHeight); }
-  if (!("ontouchstart" in window)) i.focus();
+  bindWsPanel();
+  if (!("ontouchstart" in window) && !wspTop()) i.focus();
 }
 document.addEventListener("click", (e) => {
   const s = e.target.closest("[data-ws]"), fb = e.target.closest("[data-wsfb]"), c = e.target.closest("[data-wsclear]");
@@ -2290,9 +2412,9 @@ const FU_WRONG_REASON = "Sent with a wrong ticket count (Jira's status category 
 const fuNeedsCorrection = (t) => t.status === "open" && /^(wip-|stuck$)/.test(t.itemId || "") && Date.parse(t.at) < Date.parse("2027-01-01T14:00:00Z");
 function fuFixBanner(all) {
   const wrong = all.filter(fuNeedsCorrection); if (!wrong.length) return "";
-  const g = {}; for (const t of wrong) (g[(t.to || []).join(",")] ||= []).push(t);
-  return `<div class="fu-fix"><div><b>${fuPl(wrong.length, "follow-up")} went out with a wrong ticket count.</b> Send the correction from here, so it's saved on each task with what was sent and when.</div>
-    <div class="fu-fix-b">${Object.values(g).map((ts) => `<button class="btn go" data-fucorr="${ts.map((t) => t.id).join(",")}">Correct to ${esc(fuName((ts[0].to || [])[0] || "").split(" ")[0])} (${ts.length})</button>`).join("")}</div></div>`;
+  const who = (t) => { const p = P.find((x) => "wip-" + x.key === t.itemId); return p ? fuNice(p.name).split(" ")[0] + "'s count" : t.title; };
+  return `<div class="fu-fix"><div><b>${fuPl(wrong.length, "follow-up")} went out with a wrong ticket count.</b> Each correction goes as Reply all on the email it corrects, so it stays in the same thread, and it's saved on the task.</div>
+    <div class="fu-fix-b">${wrong.map((t) => `<button class="btn go" data-fucorr="${t.id}">Correct ${esc(who(t))} (to ${esc(fuName((t.to || [])[0] || "").split(" ")[0])})</button>`).join("")}</div></div>`;
 }
 const fuNice = (n) => n && n === n.toUpperCase() ? n.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : n;
 function fuCorrectionDraft(tasks) {
@@ -2324,7 +2446,7 @@ ${me}`;
 }
 async function fuCorrected(ids, info) {
   for (const id of ids) { const t = fuTasks().find((x) => x.id === id); if (!t) continue;
-    fuLog(t, { type: "correction", text: `Correction ${info.via === "outlook" ? "opened in Outlook" : "sent"} to ${info.to.map(fuName).join(", ")}: “${info.subject}”`, note: info.body, data: { to: info.to, subject: info.subject, via: info.via } });
+    fuLog(t, { type: "correction", text: `Correction ${info.via === "outlook" ? "opened in Outlook" : info.thread ? "sent as a reply in the original thread" : "sent"} to ${info.to.map(fuName).join(", ")}: “${info.subject}”`, note: info.body, data: { to: info.to, subject: info.subject, via: info.via, thread: !!info.thread } });
     t.status = "withdrawn"; t.closedAt = new Date().toISOString(); t.reason = FU_WRONG_REASON; }
   FU.ic = null; await savePriState();
 }
@@ -2465,6 +2587,220 @@ document.addEventListener("click", async (e) => {
   try { await saveMapNow(); const m2 = document.getElementById("stMsg"); if (m2) m2.textContent = "Saved."; }
   catch (err) { const m2 = document.getElementById("stMsg"); if (m2) m2.textContent = "Couldn't save: " + err.message; }
 });
+
+/* ----- keep the leave approval flow's routing file in step with Team → Settings -----
+   leave-routing.json says who approves whom. It is written in full by Attendance → Leave; here we only
+   update the department and head of people already in it, the moment departments are saved. */
+async function syncLeaveRouting() {
+  try {
+    const token = await getToken(), path = `/drives/${S.driveId}/root:/leave-routing.json:/content`;
+    let r; try { r = await G(path, token); } catch (e) { return { skipped: "no routing file yet" }; }
+    if (!r || !r.byUser) return { skipped: "empty routing file" };
+    let pol = null; try { pol = await G(`/drives/${S.driveId}/root:/leave-policy.json:/content`, token); } catch {}
+    const ap = { steps: ["head", "hr"], skipHeadIfSelf: true, ...(pol?.approval || {}) };
+    const nm = (e) => (S.data.people || []).find((u) => (u.email || "").toLowerCase() === e)?.name || r.byUser && Object.values(r.byUser).find((u) => u.email === e)?.name || e;
+    const changes = [];
+    for (const u of Object.values(r.byUser)) {
+      const id = S.map?.people?.[u.email]?.dept, d = id && id !== "none" ? (S.map.departments || []).find((x) => x.id === id) : null;
+      const lead = (d?.lead || "").toLowerCase();
+      const head = ap.steps.includes("head") && lead && !(ap.skipHeadIfSelf && lead === u.email) ? { email: lead, name: nm(lead) } : null;
+      const dept = d?.name || "";
+      if (u.dept !== dept || (u.head?.email || "") !== (head?.email || "")) { changes.push(`${u.name}: ${u.head?.name || "HR"} → ${head?.name || "HR"}`); u.dept = dept; u.head = head; }
+    }
+    if (!changes.length) return { changed: 0 };
+    r.updated = new Date().toISOString(); r.updatedFrom = "Team settings";
+    await G(path, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(r, null, 1) });
+    return { changed: changes.length, changes };
+  } catch (e) { console.warn("leave routing sync", e); return { error: e.message }; }
+}
+
+/* ===== WORKSPACE SIDE PANEL: read, act or park an item without leaving the chat ===== */
+const WSP = { stack: [], w: 540 };
+try { const s = JSON.parse(sessionStorage.getItem("wsp.stack") || "[]"); if (Array.isArray(s)) WSP.stack = s.slice(-10); } catch {}
+try { const w = +localStorage.getItem("wsp.w"); if (w >= 380 && w <= 1100) WSP.w = w; } catch {}
+const wspKeep = () => { try { sessionStorage.setItem("wsp.stack", JSON.stringify(WSP.stack)); } catch {} };
+const wspTop = () => WSP.stack[WSP.stack.length - 1] || null;
+function wspOpen(kind, id) {
+  const top = wspTop();
+  if (top && top.kind === kind && String(top.id) === String(id)) return;
+  WSP.stack.push({ kind, id: String(id) }); WSP.stack = WSP.stack.slice(-10); wspKeep();
+  if (kind === "followup") { FU.open = String(id); FU.mode = null; } else { FU.open = null; FU.mode = null; }
+  render();
+  requestAnimationFrame(() => document.querySelector(".wsp-b")?.scrollTo(0, 0));
+}
+function wspBack() { WSP.stack.pop(); const t = wspTop(); if (t?.kind === "followup") { FU.open = t.id; FU.mode = null; } else FU.open = null; wspKeep(); render(); }
+function wspClose() { WSP.stack = []; FU.open = null; FU.mode = null; wspKeep(); render(); }
+
+/* ---------- lookups ---------- */
+const wspItemOf = (id) => priorityItems().find((x) => x.id === id) || null;
+const wspPIdxByName = (n) => P.findIndex((p) => p.name === n || fuNice(p.name) === n);
+const wspPIdxByEmail = (e) => P.findIndex((p) => p.emails?.has?.((e || "").toLowerCase()));
+const wspPIdxByUid = (uid) => { const u = (S.data.people || []).find((x) => x.id === uid); return u ? wspPIdxByEmail(u.email) : -1; };
+const wspPri = (p) => p === 1 ? ["Today", "p1"] : p === 2 ? ["This week", "p2"] : ["This month", "p3"];
+const wspExt = (l) => /^https?:/.test(l || "") && !/avaibe\.com/.test(l);
+
+/* ---------- the data behind an item ---------- */
+function wspTickets(list, title, link) {
+  if (!list.length) return "";
+  const j = S.data.jira?.site || "", now = Date.now();
+  const rows = list.slice().sort((a, b) => Date.parse(a.upd || a.created || 0) - Date.parse(b.upd || b.created || 0)).slice(0, 8);
+  return `<div class="wsp-sec">${esc(title)} <span>${list.length}</span></div>
+    <div class="wsp-tk">${rows.map((i) => { const d = Math.floor((now - Date.parse(stTouched(i) || now)) / DAY);
+      return `<a href="${esc(j)}/browse/${esc(i.key)}" target="_blank" rel="noopener"><b>${esc(i.key)}</b><span>${esc(i.summary || "")}</span><em>${esc(i.status)}${d ? ` · ${d}d` : ""}</em></a>`; }).join("")}</div>
+    ${list.length > rows.length && link ? `<a class="wsp-more" href="${esc(link)}" target="_blank" rel="noopener">All ${list.length} in Jira ↗</a>` : ""}`;
+}
+function wspEvidence(it) {
+  const iss = S.data.jira?.issues || [];
+  const open = (p) => iss.filter((i) => i.cat !== "done" && i.a && p.jira.has(i.a) && (S.subtasks || !i.sub));
+  let m;
+  if ((m = it.id.match(/^wip-(.+)$/))) {
+    const p = P.find((x) => x.key === m[1]); if (!p) return "";
+    const o = open(p), work = o.filter(isWork), wait = o.filter(isWait);
+    return `<div class="wsp-facts"><div><b>${work.length}</b><span>Being worked on</span></div><div><b>${wait.length}</b><span>Waiting in testing or review</span></div><div><b>${wipLimit(p)}</b><span>Limit</span></div></div>
+      ${work.length ? `<p class="wsp-note">${esc(stBreakdown(work))}</p>` : ""}${wspTickets(work, "Oldest tickets being worked on", it.link)}`;
+  }
+  if (it.id === "waitq") { const w = iss.filter((i) => i.cat !== "done" && isWait(i) && (S.subtasks || !i.sub)); return `<p class="wsp-note">${esc(stBreakdown(w))}</p>${wspTickets(w, "Oldest in the queue", it.link)}`; }
+  if (it.id === "stuck") { const cut = Date.now() - 14 * DAY, s = iss.filter((i) => i.cat !== "done" && isWork(i) && Date.parse(stTouched(i) || 0) < cut && (S.subtasks || !i.sub)); return wspTickets(s, "Not touched for 2 weeks or more", it.link); }
+  const ppl = (it.who || []).map(wspPIdxByName).filter((i) => i >= 0).slice(0, 3);
+  if (!ppl.length) return "";
+  return `<div class="wsp-sec">Their numbers, last ${S.period} days</div>${ppl.map((i) => { const p = P[i], x = metricsFor(p, range()), o = open(p);
+    return `<button class="wsp-pcard" data-wsp="person:${i}">${av(p)}<span><b>${esc(fuNice(p.name))}</b><small>${x.done} done · ${o.filter(isWork).length} being worked on · ${o.filter(isWait).length} waiting · ${fmt0(x.clockH)} h on the clock</small></span><i>›</i></button>`; }).join("")}`;
+}
+
+/* ---------- history and notes on an item ---------- */
+function wspHistory(id) {
+  const tasks = (typeof fuTasks === "function" ? fuTasks() : []).filter((t) => t.itemId === id);
+  const sk = (PR.state.skips || []).filter((s) => s.id === id).slice(-5).reverse();
+  const notes = ((PR.state.notes || {})[id] || []).slice().reverse();
+  const rows = [
+    ...tasks.map((t) => { const f = fuState(t); return `<button class="wsp-row" data-wsp="followup:${t.id}"><i class="dot ${f.s.c === "bad" ? "p1" : f.s.c === "warn" ? "p2" : "ok"}"></i><span><b>Follow-up to ${esc((t.to || []).map(fuName).join(", "))}</b><small>${esc(f.s.l)} · sent ${fuDay(t.at)}${t.due ? " · due " + fuDay(t.due) : ""}</small></span><i>›</i></button>`; }),
+    ...sk.map((s) => `<div class="wsp-row"><i class="dot p3"></i><span><b>Put off: ${esc(ntLabel(s.reason))}</b><small>${fuDay(s.at)}${s.note ? " · " + esc(s.note) : ""}</small></span></div>`),
+  ];
+  return `<div class="wsp-sec">Notes to self</div>
+    <div class="wsp-notes">${notes.map((n) => `<div class="wsp-nt"><p>${esc(n.text)}</p><small>${fuDay(n.at)}</small></div>`).join("")}
+      <form class="wsp-add" data-wspnote="${esc(id)}"><textarea name="t" rows="2" placeholder="What you found out, what you still need to decide…"></textarea><button class="btn ghost" type="submit">Save note</button></form></div>
+    ${rows.length ? `<div class="wsp-sec">History</div><div class="wsp-list">${rows.join("")}</div>` : ""}`;
+}
+
+/* ---------- views ---------- */
+function wspItemView(id) {
+  const it = wspItemOf(id);
+  if (!it) return { title: "Item", body: `<p class="wsp-empty">This item isn't on your list any more. It may have been fixed.</p>` };
+  const st = priState(it), s = PR.state.items[it.id], [pl, pc] = wspPri(it.p);
+  const who = (it.who || []).map((n) => { const i = wspPIdxByName(n); return i >= 0 ? `<button class="wsp-chip" data-wsp="person:${i}">${esc(fuNice(n))}</button>` : `<span class="wsp-chip off">${esc(n)}</span>`; }).join("");
+  const state = st === "done" ? `<div class="wsp-state">Marked done ${fuDay(s.at)}.</div>` : st === "snoozed" ? `<div class="wsp-state">Parked until ${fuDay(s.until)}${s.note ? ": " + esc(s.note) : ""}.</div>` : st === "assigned" ? `<div class="wsp-state">Emailed ${esc((s.to || []).join(", "))} ${fuDay(s.at)}, waiting on a reply.</div>` : "";
+  const body = `<div class="wsp-kick"><i class="dot ${pc}"></i>${pl}${it.cat ? " · " + esc(it.cat) : ""}</div>
+    <h2>${esc(it.title)}</h2><p class="wsp-why">${esc(it.why)}</p>${state}
+    ${who ? `<div class="wsp-sec">Who's involved</div><div class="wsp-chips">${who}</div>` : ""}
+    ${it.steps?.length ? `<div class="wsp-sec">What to do</div><ol class="wsp-steps">${it.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+    ${wspEvidence(it)}
+    ${wspHistory(it.id)}`;
+  const link = it.link ? (wspExt(it.link) ? `<a class="btn ghost" href="${esc(it.link)}" target="_blank" rel="noopener">${/github/.test(it.link) ? "GitHub" : "Jira"} ↗</a>` : `<a class="btn ghost" href="${esc(homeLink(it.link))}" title="Leave the Workspace and open this section">${esc(it.linkText || "Go to section")}</a>`) : "";
+  const foot = st === "open" ? `${mailBtn(it, "btn mail")}<span class="wsp-later"><button class="btn ghost" data-wsplater="${esc(it.id)}">Later ▾</button></span><button class="btn ok" data-done="${esc(it.id)}" data-rec="${it.recurring ? 1 : 0}">Done</button><span class="wsp-sp"></span>${link}`
+    : `<button class="btn ghost" data-wspreopen="${esc(it.id)}">Bring it back</button><span class="wsp-sp"></span>${link}`;
+  return { title: it.cat || "Item", body, foot };
+}
+function wspPersonView(i) {
+  const p = P[+i]; if (!p) return { title: "Person", body: `<p class="wsp-empty">I can't find this person.</p>` };
+  const x = metricsFor(p, range()), iss = (S.data.jira?.issues || []).filter((t) => t.cat !== "done" && t.a && p.jira.has(t.a) && (S.subtasks || !t.sub));
+  const work = iss.filter(isWork), wait = iss.filter(isWait), d = deptOf(p);
+  let today = "Not clocked in today";
+  const L = PR.live, uid = (S.data.people || []).find((u) => p.emails.has((u.email || "").toLowerCase()))?.id;
+  if (L && uid) {
+    const c = L.cards.find((c) => c.userId === uid && Date.parse(c.clockInEvent?.dateTime) > Date.now() - 16 * 3600e3);
+    const off = (L.off || []).find((o) => o.userId === uid && Date.parse(o.sharedTimeOff?.startDateTime) < Date.now() && Date.parse(o.sharedTimeOff?.endDateTime) > Date.now());
+    today = off ? "On leave today" : c ? (c.state === "clockedOut" ? "Clocked out" : c.state === "onBreak" ? "On a break" : "Working") + ` · in at ${wsTime(c.clockInEvent.dateTime)}` : today;
+  } else if (!L) today = "Attendance is loading";
+  const items = wsOpen().filter((it) => (it.who || []).some((n) => wspPIdxByName(n) === +i));
+  const tasks = (typeof fuTasks === "function" ? fuTasks() : []).filter((t) => t.status === "open" && ((t.who || []).includes(p.name) || (t.itemId || "").includes(p.key)));
+  const jl = work.length ? jql(`assignee in (${[...p.jira].map((a) => `"${a}"`).join(", ")}) AND ${jqlStatusIn([...new Set(work.map((t) => t.status))])} AND ${jqlWindow()} ORDER BY updated ASC`) : null;
+  const body = `<div class="wsp-who">${av(p)}<div><h2>${esc(fuNice(p.name))}</h2><p>${esc([d?.name, p.title].filter(Boolean).join(" · ") || p.email || "")}</p></div></div>
+    <div class="wsp-state">${esc(today)}</div>
+    <div class="wsp-facts"><div><b>${x.done}</b><span>Done, ${S.period} days</span></div><div><b>${work.length}</b><span>Being worked on</span></div><div><b>${wait.length}</b><span>In testing or review</span></div><div><b>${fmt0(x.clockH)}</b><span>Hours on the clock</span></div></div>
+    ${items.length ? `<div class="wsp-sec">On your list</div><div class="wsp-list">${items.map((it) => `<button class="wsp-row" data-wsp="item:${esc(it.id)}"><i class="dot p${it.p}"></i><span><b>${esc(it.title)}</b><small>${esc(wspPri(it.p)[0])}</small></span><i>›</i></button>`).join("")}</div>` : ""}
+    ${tasks.length ? `<div class="wsp-sec">Follow-ups</div><div class="wsp-list">${tasks.map((t) => `<button class="wsp-row" data-wsp="followup:${t.id}"><i class="dot p2"></i><span><b>${esc(t.title)}</b><small>${esc(fuState(t).s.l)} · to ${esc((t.to || []).map(fuName).join(", "))}</small></span><i>›</i></button>`).join("")}</div>` : ""}
+    ${wspTickets(work, "Oldest tickets being worked on", jl)}`;
+  const em = [...p.emails][0];
+  const foot = `${em ? `<button class="btn mail" data-wspmail="${esc(em)}">✉ Email ${esc(fuNice(p.name).split(" ")[0])}</button>` : ""}<span class="wsp-sp"></span><button class="btn ghost" data-wspfull="${+i}">Full profile</button>${jl ? `<a class="btn ghost" href="${esc(jl)}" target="_blank" rel="noopener">Jira ↗</a>` : ""}`;
+  return { title: "Person", body, foot };
+}
+function wspFollowupView(id) {
+  const t = (typeof fuTasks === "function" ? fuTasks() : []).find((x) => x.id === id);
+  if (!t) return { title: "Follow-up", body: `<p class="wsp-empty">This follow-up has been removed.</p>` };
+  if (FU.open !== id) FU.open = id;
+  return { title: "Follow-up", body: `<div class="wsp-fu">${fuDrawer(t)}</div>`, foot: t.status === "open" ? `<button class="btn mail" data-fuask="${t.id}">✉ Ask for an update</button><span class="wsp-sp"></span><a class="btn ghost" href="#followups" title="Leave the Workspace and open Follow-ups">All follow-ups</a>` : "" };
+}
+
+/* ---------- frame ---------- */
+function wspFrame(inner) {
+  let top = wspTop();
+  if (top?.kind === "followup" && FU.open !== top.id) { if (FU.open == null) { WSP.stack.pop(); wspKeep(); top = wspTop(); if (top?.kind === "followup") FU.open = top.id; } }
+  if (!top) return `<div class="ws-split"><div class="ws-col">${inner}</div></div>`;
+  const v = top.kind === "item" ? wspItemView(top.id) : top.kind === "person" ? wspPersonView(top.id) : wspFollowupView(top.id);
+  const prev = WSP.stack.length > 1 ? WSP.stack[WSP.stack.length - 2] : null;
+  const prevName = prev ? (prev.kind === "item" ? (wspItemOf(prev.id)?.title || "item") : prev.kind === "person" ? fuNice(P[+prev.id]?.name || "person") : "follow-up") : "";
+  return `<div class="ws-split open" style="--wspw:${WSP.w}px"><div class="ws-col">${inner}</div>
+    <aside class="wsp" aria-label="Details">
+      <div class="wsp-grip" title="Drag to resize"></div>
+      <div class="wsp-h">${prev ? `<button class="wsp-ic" data-wspback title="Back to ${esc(prevName)}">←</button>` : ""}<span class="wsp-crumb">${prev ? `<small>${esc(prevName.length > 34 ? prevName.slice(0, 32) + "…" : prevName)}</small> / ` : ""}${esc(v.title)}</span>
+        <button class="wsp-ic" data-wspwide title="${WSP.w > 700 ? "Narrower" : "Wider"}">${WSP.w > 700 ? "⇥" : "⇤"}</button><button class="wsp-ic" data-wspclose title="Close (Esc)">×</button></div>
+      <div class="wsp-b">${v.body}</div>
+      ${v.foot ? `<div class="wsp-f">${v.foot}</div>` : ""}
+    </aside></div>`;
+}
+function bindWsPanel() {
+  const g = document.querySelector(".wsp-grip"), sp = document.querySelector(".ws-split.open"); if (!g || !sp) return;
+  g.onpointerdown = (e) => {
+    e.preventDefault(); g.setPointerCapture(e.pointerId); sp.classList.add("drag");
+    const move = (ev) => { WSP.w = Math.max(380, Math.min(1100, window.innerWidth - ev.clientX)); sp.style.setProperty("--wspw", WSP.w + "px"); };
+    const up = () => { g.removeEventListener("pointermove", move); sp.classList.remove("drag"); try { localStorage.setItem("wsp.w", WSP.w); } catch {} };
+    g.addEventListener("pointermove", move); g.addEventListener("pointerup", up, { once: true });
+  };
+  const top = wspTop();
+  document.querySelectorAll(".ws-item,.ws-row[data-wsp]").forEach((el) => {
+    const k = el.dataset.wsp || el.querySelector("[data-wsp]")?.dataset.wsp || "";
+    el.classList.toggle("on", !!top && k === `${top.kind}:${top.id}`);
+  });
+}
+
+/* ---------- actions ---------- */
+function wspLater(btn, id) {
+  document.querySelector(".wsp-menu")?.remove();
+  const m = document.createElement("div"); m.className = "wsp-menu";
+  m.innerHTML = `<button data-l="1"><b>Tomorrow</b><span>Back on your list first thing</span></button><button data-l="7"><b>Next week</b><span>Back in 7 days</span></button><button data-l="why"><b>With a reason…</b><span>Waiting on someone, missing info, not a real problem</span></button>`;
+  btn.parentElement.appendChild(m);
+  const off = (e) => { if (!m.contains(e.target) && e.target !== btn) { m.remove(); document.removeEventListener("click", off, true); } };
+  setTimeout(() => document.addEventListener("click", off, true), 0);
+  m.onclick = async (e) => {
+    const b = e.target.closest("[data-l]"); if (!b) return; m.remove();
+    if (b.dataset.l === "why") return openNotToday(id);
+    const x = wspItemOf(id), until = backDate(b.dataset.l).toISOString(), at = new Date().toISOString(), note = "Parked from the Workspace to read later";
+    PR.state.items[id] = { state: "snoozed", until, by: meName(), at, reason: "time", note };
+    (PR.state.skips ||= []).push({ id, rule: ruleOf(id), cat: x?.cat, title: x?.title, reason: "time", note, at, by: meName(), back: b.dataset.l }); PR.state.skips = PR.state.skips.slice(-500);
+    render(); toast(`Parked until ${new Date(until).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" })}. Your notes stay with it.`);
+    try { await savePriState(); } catch (err) { alert("Couldn't save to SharePoint: " + err.message); }
+  };
+}
+document.addEventListener("click", (e) => {
+  if (S.view !== "home") return;
+  const g = (s) => e.target.closest(s); let b;
+  if ((b = g("[data-wsp]")) && !e.metaKey && !e.ctrlKey && !g("button:not([data-wsp]),.btn")) { e.preventDefault(); const [k, ...r] = b.dataset.wsp.split(":"); if (!b.closest(".wsp")) { WSP.stack = []; } wspOpen(k, r.join(":")); }
+  else if ((b = g("[data-wspback]"))) wspBack();
+  else if ((b = g("[data-wspclose]"))) wspClose();
+  else if ((b = g("[data-wspwide]"))) { WSP.w = WSP.w > 700 ? 540 : Math.min(980, Math.round(window.innerWidth * 0.6)); try { localStorage.setItem("wsp.w", WSP.w); } catch {} render(); }
+  else if ((b = g("[data-wsplater]"))) wspLater(b, b.dataset.wsplater);
+  else if ((b = g("[data-wspreopen]"))) { delete PR.state.items[b.dataset.wspreopen]; render(); savePriState().catch((err) => alert("Couldn't save to SharePoint: " + err.message)); }
+  else if ((b = g("[data-wspfull]"))) openPerson(+b.dataset.wspfull);
+  else if ((b = g("[data-wspmail]"))) { const em = b.dataset.wspmail, n = fuName(em).split(" ")[0]; openCompose({ to: [em], cc: [], subject: "", body: `Hi ${n},\n\n\n\nThanks,\n${(pca.getActiveAccount()?.name || "").split(" ")[0]}`, itemId: null }); }
+});
+document.addEventListener("submit", async (e) => {
+  const f = e.target.closest?.("[data-wspnote]"); if (!f) return; e.preventDefault();
+  const text = f.t.value.trim(); if (!text) return;
+  ((PR.state.notes ||= {})[f.dataset.wspnote] ||= []).push({ text, at: new Date().toISOString(), by: meName() });
+  render();
+  try { await savePriState(); toast("Note saved"); } catch (err) { alert("Couldn't save to SharePoint: " + err.message); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.view === "home" && wspTop() && !document.querySelector(".mail-bg,.nt-bg,.drawer,.wsp-menu")) wspClose(); });
 
 /* ===== START ===== */
 let started = false;
