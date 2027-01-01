@@ -114,3 +114,12 @@ html.pulse .toast, html.pulse .mail-bg, html.pulse .modal-bg{animation:none!impo
   html.pulse body > header, html.pulse body > .top{top:56px!important;padding:0 16px!important}
   html.pulse main{padding-left:16px!important;padding-right:16px!important}
 }
+
+/* ---- no access ---- */
+#pulse-noaccess{position:fixed;inset:0;z-index:5000;background:var(--mist);display:grid;place-items:center;padding:24px;font-family:var(--pf)}
+#pulse-noaccess > div{max-width:440px;text-align:center}
+#pulse-noaccess i{display:inline-block;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--violet);position:relative}
+#pulse-noaccess i::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--violet)}
+#pulse-noaccess h1{font-size:28px;letter-spacing:-.02em;margin:16px 0 8px;color:var(--ink-x)}
+#pulse-noaccess p{color:var(--slate);font-size:15px;line-height:1.55;margin:0 0 20px}
+#pulse-noaccess button{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}

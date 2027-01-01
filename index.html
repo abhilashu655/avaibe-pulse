@@ -275,6 +275,16 @@ td.wrap{white-space:normal;max-width:380px}
   .dp-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px} .dp-foot .btn{width:auto!important;padding:8px 14px}
 
 
+  /* ---------- access ---------- */
+  .ax{margin-bottom:10px} .ax-lead{color:var(--muted);font-size:14.5px;margin:0 0 14px;max-width:90ch} .ax-lead b{color:var(--ink)}
+  .ax-roles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px} .ax-roles div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px} .ax-roles b{font-size:13.5px} .ax-roles em{float:right;font-style:normal;color:var(--faint,#9AA1B0);font-size:12.5px} .ax-roles p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
+  .ax-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px} .ax-def{display:inline-block;width:auto;margin-left:6px}
+  .ax-add{display:flex;gap:8px} .ax-add .inp{width:280px} .ax-add .btn,.ax-save .btn,.ax-t .btn{width:auto!important;padding:6px 12px;font-size:13px}
+  .ax-t th.c,.ax-t td.c{text-align:center} .ax-t td{vertical-align:middle} .ax-t .ax-role{width:auto;min-width:110px;font-weight:600} .ax-role.r-admin{color:var(--p);background:var(--p-soft)} .ax-role.r-none{color:#C93A32}
+  .ax-ck{width:16px;height:16px;accent-color:var(--ink)} .ax-rm{border:0;background:none;font-size:18px;color:var(--faint,#9AA1B0);cursor:pointer;width:auto!important;padding:0 6px} .ax-rm:hover{color:#C93A32} .ax-t th,.ax-t td{padding-left:8px;padding-right:8px}
+  .ax-save{display:flex;gap:10px;align-items:center;margin-top:12px}
+  .ax-log{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:13.5px} .ax-log h3{margin:0 0 6px;font-size:14px} .ax-log div{padding:5px 0;border-top:1px solid var(--line2)} .ax-log div:first-of-type{border-top:0} .ax-log time{color:var(--muted);font-size:12px;margin-right:8px}
+
   /* ---------- follow-ups ---------- */
   .fu-page{padding-top:8px} .fu-h1{font-size:40px;line-height:1.1;letter-spacing:-.025em;font-weight:600;margin:6px 0 8px} .fu-sub{color:var(--muted);font-size:16px;margin:0 0 24px;max-width:78ch} .fu-sub b{color:var(--ink);font-weight:600}
   .fu-strip{display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border:1px solid var(--line);border-radius:10px} .fu-strip div{padding:14px 16px;border-left:1px solid var(--line)} .fu-strip div:first-child{border-left:0}
@@ -577,7 +587,9 @@ function delta(a, b, goodUp = true) { const d = pctDelta(a, b); if (d == null ||
 
 function render() {
   const v = ["priorities", "followups", "improve", "overview", "people", "projects", "code", "settings"].includes(location.hash.slice(1)) ? location.hash.slice(1) : IS_HOME ? "home" : ONPULSE ? "overview" : "priorities"; S.view = v;
-  document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.v === v));
+  const AC = typeof pulseAccess === "function" && pca.getActiveAccount() ? pulseAccess() : null, secOf = (x) => ["followups", "improve", "settings", "home"].includes(x) ? x : "team";
+  if (AC && !AC.can(secOf(v))) { const alt = ["priorities", "followups", "improve", "overview", "settings"].find((x) => AC.can(secOf(x))); if (alt && alt !== v) { location.hash = alt; return; } }
+  document.querySelectorAll("#tabs a").forEach((a) => { a.classList.toggle("on", a.dataset.v === v); a.hidden = AC ? !AC.can(secOf(a.dataset.v)) : false; });
   S.charts.forEach((c) => c.destroy()); S.charts = [];
   const d = S.data, ago = Math.round((Date.now() - Date.parse(d.generatedAt)) / 60000);
   $("upd").className = "upd" + (ago > 180 ? " stale" : ""); $("upd").innerHTML = `<i></i>Data ${ago < 1 ? "just now" : ago < 60 ? ago + " min ago" : Math.round(ago / 60) + " h ago"}`;
@@ -785,7 +797,7 @@ function settingsView() {
   const ju = {}; for (const i of d.jira?.issues || []) if (i.a) ju[i.a] = i.an; for (const w of d.jira?.worklogs || []) if (w.a) ju[w.a] = w.an;
   const gh = [...new Set((d.github?.commits || []).map(ghKey).concat((d.github?.prs || []).map((x) => (x.login || "").toLowerCase())).filter(Boolean))].sort();
   const ms = d.people || [], excl = new Set(S.map.exclude || []);
-  return `${deptEditor()}
+  return `${typeof accessEditor === "function" ? accessEditor() : ""}${deptEditor()}
     <h2 class="sec" style="margin-top:34px">People and accounts</h2>
     <div class="info">Match each person's Jira and GitHub accounts to their Microsoft account. The dashboard guesses from names; anything you set here overrides the guess. Only managers can see or change this.</div>
     <div class="tablewrap"><table id="mapT"><thead><tr><th>Microsoft account</th><th>Department</th><th>Jira account(s)</th><th>GitHub login(s)</th><th>Show</th></tr></thead><tbody>${ms.map((u) => { const p = P.find((x) => x.key === u.email);
@@ -866,6 +878,7 @@ function bindDepts() {
   };
 }
 function bindSettings() {
+  if (typeof bindAccess === "function") bindAccess();
   bindDepts();
   $("saveMap").onclick = async () => {
     const people = {}, exclude = [];
@@ -1704,7 +1717,7 @@ function homeLink(l) { if (!l) return MOD("team", "#priorities"); if (l.startsWi
 const WS_USERS = ["abhilash@avaibe.com", "director@avaibe.com"];
 const WS_FEEDBACK_TO = "abhilash@avaibe.com";
 const WS = { msgs: [], last: [], busy: false };
-const wsIsUser = () => WS_USERS.includes(((pca.getActiveAccount() || {}).username || "").toLowerCase());
+const wsIsUser = () => { const a = typeof pulseAccess === "function" ? pulseAccess() : null; return a ? a.can("home") && (a.role === "admin" || a.role === "manager" || a.role === "custom") : WS_USERS.includes(((pca.getActiveAccount() || {}).username || "").toLowerCase()); };
 try { const s = JSON.parse(sessionStorage.getItem("ws.msgs") || "[]"); if (Array.isArray(s)) WS.msgs = s.slice(-40); } catch {}
 const wsKeep = () => { try { sessionStorage.setItem("ws.msgs", JSON.stringify(WS.msgs.slice(-40))); } catch {} };
 
@@ -2237,6 +2250,78 @@ document.addEventListener("click", (e) => {
   const it = priorityItems().find((i) => i.id === d.dataset.done), t = it && fuTasks().find((x) => x.id === it.task); if (!t) return;
   const f = fuState(t); fuLog(t, { type: "checkin", data: it.checkin, text: `Check-in ${fuDay(it.checkin)}: ${f.pct != null ? Math.round(f.pct * 100) + "% done" : "checked"}` });
 }, true);
+
+/* ===== AVAIBE PULSE: ACCESS — who can open Pulse and which sections (admins only) ===== */
+const AX_SECTIONS = [["home", "Workspace"], ["team", "Team"], ["followups", "Follow-ups"], ["improve", "Improve"], ["attendance", "Attendance"], ["leave", "Leave"], ["academy", "Academy"], ["security", "Security"], ["settings", "Settings"]];
+const AX_ROLE_LABEL = { admin: "Admin", manager: "Manager", hr: "HR", staff: "Staff", none: "No access", custom: "Custom" };
+const AX_ROLE_NOTE = { admin: "Everything, plus this Access page", manager: "Team, Follow-ups, Improve, Attendance, Leave, Academy", hr: "Attendance, Leave, Academy", staff: "Academy only", none: "Turned away with a message" };
+const AX = { draft: null, saving: false, add: "" };
+const axMe = () => (typeof pulseAccess === "function" ? pulseAccess() : null);
+const axIsAdmin = () => axMe()?.role === "admin";
+function axData() {
+  if (!AX.draft) { const d = JSON.parse(JSON.stringify(axMe()?.data || { admins: [], people: {}, defaultRole: "staff" }));
+    d.people ||= {}; for (const e of d.admins || []) d.people[e] ||= { role: "admin" }; d.log ||= []; AX.draft = d; }
+  return AX.draft;
+}
+const axSections = (p) => p.sections || (PULSE_ROLES[p.role] || []);
+const axName = (e) => (S.data.people || []).find((u) => u.email === e)?.name || e;
+function accessEditor() {
+  if (!axIsAdmin()) return "";
+  const d = axData(), rows = Object.entries(d.people).sort((a, b) => ["admin", "manager", "hr", "staff", "custom", "none"].indexOf(a[1].role) - ["admin", "manager", "hr", "staff", "custom", "none"].indexOf(b[1].role) || axName(a[0]).localeCompare(axName(b[0])));
+  const count = (r) => rows.filter(([, p]) => p.role === r).length;
+  const canOpen = rows.filter(([, p]) => axSections(p).length).length;
+  const others = (S.data.people || []).filter((u) => !d.people[u.email]);
+  const dirty = JSON.stringify(d.people) !== JSON.stringify((() => { const x = JSON.parse(JSON.stringify(axMe()?.data || {})); x.people ||= {}; for (const e of x.admins || []) x.people[e] ||= { role: "admin" }; return x.people; })()) || d.defaultRole !== (axMe()?.data?.defaultRole || "staff");
+  return `<section class="ax">
+    <h2 class="sec">Access</h2>
+    <p class="ax-lead"><b>${canOpen} ${canOpen === 1 ? "person" : "people"} can open Pulse</b> (${["admin", "manager", "hr", "staff"].filter(count).map((r) => `${count(r)} ${AX_ROLE_LABEL[r].toLowerCase()}`).join(", ")}${count("none") ? `, ${count("none")} blocked` : ""}). Anyone in Avaibe who isn't listed gets <b>${esc(AX_ROLE_LABEL[d.defaultRole || "staff"])}</b>${d.defaultRole === "staff" ? " (Academy only), so every employee can still do the course" : ""}. Only admins see this section.</p>
+    <div class="ax-roles">${["admin", "manager", "hr", "staff", "none"].map((r) => `<div><b>${AX_ROLE_LABEL[r]}</b><em>${count(r)}</em><p>${AX_ROLE_NOTE[r]}</p></div>`).join("")}</div>
+    <div class="ax-bar"><span class="small muted">People not listed get: <select class="inp ax-def" id="axDef">${["staff", "none"].map((r) => `<option value="${r}" ${d.defaultRole === r ? "selected" : ""}>${AX_ROLE_LABEL[r]}${r === "staff" ? " (Academy only)" : ""}</option>`).join("")}</select></span>
+      <span class="ax-add"><input class="inp" id="axAdd" list="axPpl" placeholder="Add someone: name or email" value="${esc(AX.add)}"><datalist id="axPpl">${others.map((u) => `<option value="${esc(u.email)}">${esc(u.name)}</option>`).join("")}</datalist><button type="button" class="btn go" id="axAddBtn">Add</button></span></div>
+    <div class="tablewrap"><table class="ax-t"><thead><tr><th>Person</th><th>Role</th>${AX_SECTIONS.map(([, l]) => `<th class="c">${l}</th>`).join("")}<th></th></tr></thead><tbody>
+    ${rows.map(([e, p]) => { const sec = axSections(p), me = e === axMe()?.email;
+      return `<tr data-e="${esc(e)}"><td><b>${esc(axName(e))}</b><div class="small muted">${esc(e)}${me ? " · you" : ""}</div></td>
+      <td><select class="inp ax-role r-${p.role}" ${me ? "disabled title=\"You can't change your own role\"" : ""}>${["admin", "manager", "hr", "staff", "none", "custom"].map((r) => `<option value="${r}" ${p.role === r ? "selected" : ""} ${r === "custom" && p.role !== "custom" ? "hidden" : ""}>${AX_ROLE_LABEL[r]}</option>`).join("")}</select></td>
+      ${AX_SECTIONS.map(([k]) => `<td class="c"><input type="checkbox" class="ax-ck" data-k="${k}" ${sec.includes(k) ? "checked" : ""} ${me && (k === "settings" || p.role === "admin") ? "disabled" : ""} aria-label="${k}"></td>`).join("")}
+      <td>${me ? "" : `<button type="button" class="ax-rm" title="Remove from the list (they'll get the default)" aria-label="Remove">×</button>`}</td></tr>`; }).join("")}
+    </tbody></table></div>
+    <p class="small muted" style="margin:8px 4px">A role fills in the ticks; change a tick to make an exception (the role becomes Custom). Changes apply the next time each person opens Pulse.</p>
+    <div class="ax-save"><button type="button" class="btn go" id="axSave" ${dirty && !AX.saving ? "" : "disabled"}>${AX.saving ? "Saving…" : "Save access"}</button>${dirty ? `<button type="button" class="btn ghost" id="axUndo">Discard changes</button><span class="small" style="color:#C17A12">Unsaved changes</span>` : `<span class="small muted">All changes saved</span>`}<span id="axMsg" class="small"></span></div>
+    ${(d.log || []).length ? `<div class="ax-log"><h3>Change history</h3>${d.log.slice(0, 12).map((l) => `<div><time>${fuDT(l.t)}</time>${esc(l.by.split("@")[0])}: ${esc(l.text)}</div>`).join("")}</div>` : ""}
+  </section>`;
+}
+function bindAccess() {
+  if (!document.querySelector(".ax")) return;
+  const d = axData(), re = () => render();
+  document.querySelectorAll(".ax-role").forEach((s) => s.onchange = () => { const e = s.closest("tr").dataset.e; d.people[e] = { role: s.value }; re(); });
+  document.querySelectorAll(".ax-ck").forEach((c) => c.onchange = () => { const e = c.closest("tr").dataset.e, p = d.people[e], cur = new Set(axSections(p)); c.checked ? cur.add(c.dataset.k) : cur.delete(c.dataset.k);
+    const list = AX_SECTIONS.map(([k]) => k).filter((k) => cur.has(k)), match = Object.entries(PULSE_ROLES).find(([r, v]) => r !== "none" && v.length === list.length && v.every((k) => list.includes(k)));
+    d.people[e] = match ? { role: match[0] } : list.length ? { role: "custom", sections: list } : { role: "none" }; re(); });
+  document.querySelectorAll(".ax-rm").forEach((b) => b.onclick = () => { delete d.people[b.closest("tr").dataset.e]; re(); });
+  $("axDef").onchange = () => { d.defaultRole = $("axDef").value; re(); };
+  $("axAdd").oninput = () => { AX.add = $("axAdd").value; };
+  $("axAddBtn").onclick = () => { let v = $("axAdd").value.trim().toLowerCase(); const byName = (S.data.people || []).find((u) => u.name.toLowerCase() === v); if (byName) v = byName.email;
+    if (!/^[^@\s]+@avaibe\.com$/.test(v)) { $("axMsg").innerHTML = `<span style="color:#C93A32">Use an @avaibe.com email or pick a name from the list.</span>`; return; }
+    d.people[v] ||= { role: "staff" }; AX.add = ""; re(); };
+  if ($("axUndo")) $("axUndo").onclick = () => { AX.draft = null; re(); };
+  $("axSave").onclick = async () => {
+    const before = (() => { const x = JSON.parse(JSON.stringify(axMe()?.data || {})); x.people ||= {}; for (const e of x.admins || []) x.people[e] ||= { role: "admin" }; return x; })();
+    if (!Object.values(d.people).some((p) => p.role === "admin")) { $("axMsg").innerHTML = `<span style="color:#C93A32">Keep at least one Admin.</span>`; return; }
+    const changes = [];
+    for (const [e, p] of Object.entries(d.people)) { const o = before.people[e]; if (!o) changes.push(`added ${axName(e)} as ${AX_ROLE_LABEL[p.role]}`); else if (JSON.stringify(o) !== JSON.stringify(p)) changes.push(`${axName(e)}: ${AX_ROLE_LABEL[o.role]} → ${AX_ROLE_LABEL[p.role]}${p.role === "custom" ? " (" + p.sections.join(", ") + ")" : ""}`); }
+    for (const e of Object.keys(before.people)) if (!d.people[e]) changes.push(`removed ${axName(e)} from the list`);
+    if ((before.defaultRole || "staff") !== d.defaultRole) changes.push(`people not listed now get ${AX_ROLE_LABEL[d.defaultRole]}`);
+    const out = { admins: Object.entries(d.people).filter(([, p]) => p.role === "admin").map(([e]) => e), people: d.people, defaultRole: d.defaultRole || "staff",
+      log: [...changes.map((c) => ({ t: new Date().toISOString(), by: meName(), text: c })), ...(d.log || [])].slice(0, 200), savedAt: new Date().toISOString(), savedBy: meName() };
+    AX.saving = true; re();
+    try {
+      const token = await getToken();
+      await G(`/drives/${S.driveId}/root:/pulse-access.json:/content`, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(out, null, 1) });
+      AX.saving = false; AX.draft = null; if (typeof pulseAccessReload === "function") pulseAccessReload(out); re(); toast(changes.length ? `Access saved (${fuPl(changes.length, "change")})` : "Access saved");
+    } catch (e) { AX.saving = false; re(); $("axMsg").innerHTML = `<span style="color:#C93A32">Couldn't save: ${esc(e.message)}</span>`; }
+  };
+}
+document.addEventListener("pulse-access", () => { if (typeof S !== "undefined" && S.data) { try { render(); } catch {} } });
 
 /* ===== START ===== */
 let started = false;
