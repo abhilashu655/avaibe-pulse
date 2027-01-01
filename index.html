@@ -3028,8 +3028,13 @@ function pipMeasure(pip, goal) {
 }
 
 /* ---------- to-dos for the Workspace and Today list ---------- */
+/* priorityItems → pipItems → follow-up state → priorityItems would loop forever; the inner call gets no PIP items */
 function pipItems() {
-  if (!pipAllowed() || !PIPX.loaded) return [];
+  if (!pipAllowed() || !PIPX.loaded || PIPX.inItems) return [];
+  PIPX.inItems = true;
+  try { return pipItemsNow(); } finally { PIPX.inItems = false; }
+}
+function pipItemsNow() {
   const out = [], now = Date.now(), today = todayKey();
   for (const x of PIPX.state.pips.filter((x) => x.status === "active")) {
     const n = pipFirst(x.name), due = (x.checkins || []).find((c) => !c.at && c.due <= today);
