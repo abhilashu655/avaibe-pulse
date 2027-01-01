@@ -43,12 +43,13 @@
     { k: "attendance", t: "Attendance", href: "/attendance/#live", roles: ["attendance"], ic: "M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" },
     { k: "leave", t: "Leave", href: "/attendance/#leave", roles: ["leave"], ic: "M7 3v3m10-3v3M4 9h16M5 6h14v14H5z" },
     { k: "academy", t: "Academy", href: "/academy/", roles: ["academy"], ic: "M3 9l9-5 9 5-9 5-9-5zm4 2.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5" },
+    { k: "performance", t: "Performance", href: "/team/#performance", roles: ["settings"], adminOnly: true, ic: "M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5m7 7L18 18M6 18l2.5-2.5m7-7L18 6" },
     { g: "Protection" },
     { k: "security", t: "Security", href: "/security/", roles: ["security"], ic: "M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6l8-3z" }
   ];
   const path = location.pathname;
   const mod = path === "/" || path === "/index.html" ? "home" : path.startsWith("/team") ? "team" : path.startsWith("/attendance") ? "attendance" : path.startsWith("/security") ? "security" : path.startsWith("/academy") ? "academy" : "";
-  const cur = () => mod === "team" ? (location.hash === "#improve" ? "improve" : "team") : mod === "attendance" ? (location.hash === "#leave" ? "leave" : "attendance") : mod;
+  const cur = () => mod === "team" ? (location.hash === "#improve" ? "improve" : location.hash === "#performance" ? "performance" : "team") : mod === "attendance" ? (location.hash === "#leave" ? "leave" : "attendance") : mod;
   document.documentElement.classList.add("pulse", "pm-" + mod);
   // font
   const f = document.createElement("link"); f.rel = "stylesheet";
@@ -64,7 +65,7 @@
   function draw(user) {
     const u = (user || "").toLowerCase();
     const pm = u ? permsFor(u) : null, can = (k) => pm ? pm.sections.includes(k) : k === "academy";
-    const vis = ITEMS.filter((i) => i.g || i.roles.some(can));
+    const vis = ITEMS.filter((i) => i.g || (i.adminOnly ? pm?.role === "admin" : i.roles.some(can)));
     const out = vis.filter((i, n) => !i.g || (vis[n + 1] && !vis[n + 1].g)); // drop empty groups
     const badges = window.PULSE_BADGES || {};
     document.getElementById("pulsenav").innerHTML = out.map((i) => i.g ? `<div class="ps-grp">${i.g}</div>`
