@@ -275,6 +275,55 @@ td.wrap{white-space:normal;max-width:380px}
   .dp-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px} .dp-foot .btn{width:auto!important;padding:8px 14px}
 
 
+  /* ---------- follow-ups ---------- */
+  .fu-page{padding-top:8px} .fu-h1{font-size:40px;line-height:1.1;letter-spacing:-.025em;font-weight:600;margin:6px 0 8px} .fu-sub{color:var(--muted);font-size:16px;margin:0 0 24px;max-width:78ch} .fu-sub b{color:var(--ink);font-weight:600}
+  .fu-strip{display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border:1px solid var(--line);border-radius:10px} .fu-strip div{padding:14px 16px;border-left:1px solid var(--line)} .fu-strip div:first-child{border-left:0}
+  .fu-strip span{display:block;font-size:13px;color:var(--muted)} .fu-strip b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;margin-top:2px} .fu-strip em{font-style:normal;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .fu-strip b.ok,.fu-pace.ok{color:#1E8A5C} .fu-strip b.warn,.fu-pace.warn{color:#C17A12} .fu-strip b.bad,.fu-pace.bad,b.bad{color:#C93A32} .fu-pace.vi{color:var(--p)} .fu-pace.grey{color:var(--muted)}
+  .fu-row2{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:30px 0 10px;flex-wrap:wrap} .fu-row2 h2{font-size:15px;margin:0;font-weight:600}
+  .fu-page .chips{display:flex;flex-wrap:wrap;gap:6px} .fu-page .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;color:var(--ink2);cursor:pointer}
+  .fu-list{background:var(--card);border:1px solid var(--line);border-radius:10px}
+  .fu-row{display:grid;grid-template-columns:118px minmax(0,1fr) 300px 220px;gap:18px;align-items:center;padding:15px 18px;border-top:1px solid var(--line)} .fu-row:first-child{border-top:0} .fu-row.fu-on{background:#FAF8FF}
+  .fu-st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600} .fu-st i{width:8px;height:8px;border-radius:50%;flex:none}
+  .fu-st.bad{color:#C93A32} .fu-st.bad i{background:#C93A32;box-shadow:0 0 0 3px rgba(201,58,50,.15)} .fu-st.warn{color:#C17A12} .fu-st.warn i{background:#C17A12} .fu-st.vi{color:var(--p)} .fu-st.vi i{background:var(--p)} .fu-st.ok{color:#1E8A5C} .fu-st.ok i{background:#1E8A5C} .fu-st.grey{color:var(--muted)} .fu-st.grey i{background:#B9BFCB}
+  .fu-t b{display:block;font-size:15px;font-weight:600} .fu-t small{display:block;color:var(--muted);font-size:13px;margin-top:3px} .fu-t small b.warn{display:inline;color:#C17A12;font-size:13px}
+  .fu-x{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)} .fu-x b{color:var(--ink);font-weight:600} .fu-pace{font-weight:600}
+  .fu-tl{position:relative;height:26px} .fu-tl .trk{position:absolute;left:0;right:0;top:11px;height:4px;border-radius:4px;background:#EEF1F4} .fu-tl .done{position:absolute;left:0;top:11px;height:4px;border-radius:4px;background:var(--p)} .fu-tl .done.bad{background:#C93A32} .fu-tl .done.warn{background:#C17A12} .fu-tl .done.ok{background:#1E8A5C}
+  .fu-tl .ck{position:absolute;top:8px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #B9BFCB;margin-left:-5px} .fu-tl .ck.hit{background:var(--ink);border-color:var(--ink)}
+  .fu-tl .due{position:absolute;right:0;top:7px;width:12px;height:12px;border:2px solid var(--ink);transform:rotate(45deg);background:#fff} .fu-tl .now{position:absolute;top:3px;bottom:3px;width:2px;background:var(--ink);margin-left:-1px}
+  .fu-a{display:flex;gap:6px;justify-content:flex-end} .fu-a .btn{width:auto!important;padding:6px 11px;font-size:13px;white-space:nowrap}
+  .fu-empty{padding:26px 18px;color:var(--muted)} .fu-legend{font-size:12.5px;color:var(--faint,#9AA1B0);margin:8px 2px 0}
+  .fu-charts{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:10px}
+  .fu-ch{padding:14px 16px;border-left:1px solid var(--line)} .fu-ch:first-child{border-left:0} .fu-ch-h{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)} .fu-ch-h em{font-style:normal;font-weight:600;font-size:12px} .fu-ch-h em.ok{color:#1E8A5C} .fu-ch-h em.bad{color:#C93A32} .fu-ch-h em.grey{color:var(--muted)}
+  .fu-ch b{display:block;font-size:20px;font-weight:600;margin-top:4px} .fu-ch small{color:var(--faint,#9AA1B0);font-size:12px}
+  .fu-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px} .fu-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px} .fu-card h3{font-size:14px;margin:0 0 8px}
+  .fu-hb{display:grid;grid-template-columns:170px 1fr 44px;gap:10px;align-items:center;font-size:13.5px;margin:8px 0} .fu-hb i{display:block;height:8px;border-radius:6px;background:var(--p)} .fu-hb i.ok{background:#1E8A5C} .fu-hb i.grey{background:#9AA1B0} .fu-hb b{text-align:right;font-weight:600}
+  .fu-scrim{position:fixed;inset:0;background:rgba(24,32,46,.18);z-index:900}
+  .fu-dr{position:fixed;top:0;right:0;bottom:0;width:min(580px,100%);background:#fff;z-index:950;border-left:1px solid var(--line);box-shadow:-20px 0 60px -30px rgba(24,32,46,.35);padding:22px 24px 40px;overflow:auto}
+  .fu-dr-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)} .fu-dr .x{border:0;background:none;font-size:24px;color:var(--faint,#9AA1B0);cursor:pointer;width:auto!important}
+  .fu-dr h2{font-size:20px;margin:10px 0 4px;letter-spacing:-.01em} .fu-meta{color:var(--muted);font-size:13.5px;margin-bottom:12px}
+  .fu-sec{font-size:13px;font-weight:600;margin:22px 0 8px}
+  .fu-acts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px} .fu-ab{border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;font:inherit;font-size:12.5px;font-weight:600;background:#fff;cursor:pointer;color:var(--ink)} .fu-ab span{display:block;font-size:17px;margin-bottom:3px} .fu-ab:hover{border-color:#C9CFD8} .fu-ab.on{border-color:var(--p);background:var(--p-soft);box-shadow:inset 0 0 0 1px var(--p)}
+  .fu-nudge{margin-top:12px;background:#FBF1E1;border:1px solid #F0DDB8;border-radius:10px;padding:10px 12px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center} .fu-nudge .btn{width:auto!important;padding:5px 10px;font-size:12.5px}
+  .fu-form{border:1px solid #DCCDF6;background:#FBF9FF;border-radius:12px;padding:14px 16px;margin-top:10px} .fu-form h4{margin:0 0 10px;font-size:14px}
+  .fu-form label{display:block;font-size:12.5px;font-weight:600;margin-top:10px} .fu-form .inp{display:block;width:100%;box-sizing:border-box;margin-top:5px;font-weight:400}
+  .fu-g{display:grid;grid-template-columns:1fr 1fr;gap:12px} .fu-g label{margin-top:0} .fu-ol{display:inline-block;margin-top:10px;font-size:13px;color:var(--p)}
+  .fu-fa{display:flex;justify-content:flex-end;gap:8px;margin-top:14px} .fu-fa .btn{width:auto!important;padding:7px 13px}
+  .fu-log{border-left:2px solid var(--line);margin-left:6px;padding-left:16px}
+  .fu-ev{position:relative;padding:6px 0 9px;font-size:13.5px} .fu-ev:before{content:"";position:absolute;left:-22px;top:10px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #B9BFCB}
+  .fu-ev.ev-sent:before,.fu-ev.ev-note:before,.fu-ev.ev-close:before{background:var(--ink);border-color:var(--ink)} .fu-ev.ev-meeting:before{background:var(--p);border-color:var(--p)} .fu-ev.ev-jira:before,.fu-ev.ev-github:before{border-color:var(--p)} .fu-ev.ev-notdone:before,.fu-ev.ev-extend:before{border-color:#C17A12}
+  .fu-ev time{display:block;font-size:12px;color:var(--muted)} .fu-ev em{font-style:normal;font-size:11px;color:var(--faint,#9AA1B0);border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-left:8px}
+  .fu-note{background:#F7F8FA;border-radius:8px;padding:7px 10px;margin-top:5px;font-size:13px;color:var(--ink2)}
+  .tlbox{margin:14px 0 4px;border:1px solid #DCCDF6;background:#FBF9FF;border-radius:12px;padding:12px 14px}
+  .tlb-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap} .tlb-h b{font-size:14px} .tlb-h span{font-size:12.5px;color:var(--muted)}
+  .tlb-g{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-top:10px} .tlb-l{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
+  .tlbox .seg{display:flex;flex-wrap:wrap;gap:5px} .tlbox .seg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer;width:auto!important} .tlbox .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tlbox .inp{width:100%;box-sizing:border-box;margin-top:6px}
+  .tlb-bar{position:relative;height:22px;margin:12px 6px 0} .tlb-bar:before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:#E6E0F5}
+  .tlb-bar i{position:absolute;top:5px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--p);margin-left:-5px} .tlb-bar i.a{background:var(--p)} .tlb-bar i.d{border-radius:0;transform:rotate(45deg);border-color:var(--ink);width:11px;height:11px}
+  .tlb-lab{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);margin-top:2px}
+  @media (max-width:1100px){.fu-row{grid-template-columns:100px 1fr;}.fu-pg{grid-column:1/-1}.fu-a{grid-column:1/-1;justify-content:flex-start}.fu-strip,.fu-charts{grid-template-columns:repeat(3,1fr)}.fu-cols{grid-template-columns:1fr}.tlb-g{grid-template-columns:1fr}}
+
   /* ---------- workspace (chat) ---------- */
   html.pm-home main:has(.ws){padding-top:0!important;max-width:none!important}
   .ws{max-width:780px;margin:0 auto}
@@ -353,7 +402,7 @@ td.wrap{white-space:normal;max-width:380px}
 <header>
   <div class="brandrow">
     <a class="brand" href="#priorities"><svg><use href="#logo"/></svg>avaibe<small>Team Insights</small></a>
-    <nav class="tabs" id="tabs" hidden><a href="#priorities" data-v="priorities">My priorities</a><a href="#improve" data-v="improve">Improve</a><a href="#overview" data-v="overview">Overview</a><a href="#people" data-v="people">People</a><a href="#projects" data-v="projects">Projects</a><a href="#code" data-v="code">Code</a><a href="#settings" data-v="settings">Settings</a></nav>
+    <nav class="tabs" id="tabs" hidden><a href="#priorities" data-v="priorities">My priorities</a><a href="#followups" data-v="followups">Follow-ups</a><a href="#improve" data-v="improve">Improve</a><a href="#overview" data-v="overview">Overview</a><a href="#people" data-v="people">People</a><a href="#projects" data-v="projects">Projects</a><a href="#code" data-v="code">Code</a><a href="#settings" data-v="settings">Settings</a></nav>
   </div>
   <div class="right"><button class="newmail" data-newmail title="Write an email">✉ New email</button><span class="upd" id="upd"></span><button id="refreshBtn" hidden>↻ Refresh</button><button id="signOutBtn" hidden>Sign out</button></div>
 </header>
@@ -527,20 +576,20 @@ const av = (p) => `<span class="av" style="--h:${hueOf(p.name)}">${esc(ini(p.nam
 function delta(a, b, goodUp = true) { const d = pctDelta(a, b); if (d == null || d === 0 || !isFinite(d)) return ""; const up = d > 0; return `<span class="dlt ${up === goodUp ? "up" : "down"}">${up ? "▲" : "▼"}${Math.abs(d)}%</span>`; }
 
 function render() {
-  const v = ["priorities", "improve", "overview", "people", "projects", "code", "settings"].includes(location.hash.slice(1)) ? location.hash.slice(1) : IS_HOME ? "home" : ONPULSE ? "overview" : "priorities"; S.view = v;
+  const v = ["priorities", "followups", "improve", "overview", "people", "projects", "code", "settings"].includes(location.hash.slice(1)) ? location.hash.slice(1) : IS_HOME ? "home" : ONPULSE ? "overview" : "priorities"; S.view = v;
   document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.v === v));
   S.charts.forEach((c) => c.destroy()); S.charts = [];
   const d = S.data, ago = Math.round((Date.now() - Date.parse(d.generatedAt)) / 60000);
   $("upd").className = "upd" + (ago > 180 ? " stale" : ""); $("upd").innerHTML = `<i></i>Data ${ago < 1 ? "just now" : ago < 60 ? ago + " min ago" : Math.round(ago / 60) + " h ago"}`;
   const projects = [...new Set((d.jira?.issues || []).map((i) => i.project))].filter(Boolean).sort();
   const srcState = (k, label) => { const e = d.errors?.[k], st = d.stale?.[k]; const cls = e && !d[k] ? "bad" : st ? "stale" : d[k] ? "" : "off"; return `<span class="src ${cls}" title="${esc(e || (st ? "Showing data from " + new Date(st).toLocaleString() : ""))}"><i></i>${label}</span>`; };
-  const bar = v === "settings" || v === "priorities" || v === "improve" || v === "home" ? "" : `<div class="bar">
+  const bar = v === "settings" || v === "priorities" || v === "improve" || v === "followups" || v === "home" ? "" : `<div class="bar">
     <div class="seg" id="per">${[7, 30, 90].map((n) => `<button data-p="${n}" class="${S.period === n ? "on" : ""}">${n === 7 ? "7 days" : n === 30 ? "30 days" : "90 days"}</button>`).join("")}</div>
     <select class="sel" id="proj"><option value="">All Jira projects</option>${projects.map((k) => `<option ${S.project === k ? "selected" : ""} value="${esc(k)}">${esc(k)} · ${esc((d.jira.issues.find((i) => i.project === k) || {}).projectName || "")}</option>`).join("")}</select>
     <label class="small muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sub" ${S.subtasks ? "checked" : ""}> Count subtasks</label>
     <div class="sources">${srcState("jira", "Jira")}${srcState("github", "GitHub")}${srcState("shifts", "Shifts")}${srcState("m365", "Microsoft 365")}</div></div>
     ${Object.entries(d.errors || {}).filter(([k]) => !d[k] || !d.stale?.[k]).map(([k, e]) => `<div class="warnbox"><b>${esc(k)}:</b> ${esc(e)}</div>`).join("")}`;
-  const body = v === "home" ? (wsIsUser() ? workspaceView() : homeView()) : v === "priorities" ? prioritiesView() : v === "improve" ? improveView() : v === "people" ? peopleView() : v === "projects" ? projectsView() : v === "code" ? codeView() : v === "settings" ? settingsView() : overviewView();
+  const body = v === "home" ? (wsIsUser() ? workspaceView() : homeView()) : v === "followups" ? followupsView() : v === "priorities" ? prioritiesView() : v === "improve" ? improveView() : v === "people" ? peopleView() : v === "projects" ? projectsView() : v === "code" ? codeView() : v === "settings" ? settingsView() : overviewView();
   $("app").innerHTML = bar + `<div class="enter">${body}</div>`;
   document.querySelectorAll("#per button").forEach((b) => b.onclick = () => { S.period = +b.dataset.p; try { localStorage.setItem("ti.period", S.period); } catch {} render(); });
   const pj = $("proj"); if (pj) pj.onchange = () => { S.project = pj.value; render(); };
@@ -978,7 +1027,7 @@ function priorityItems() {
     if (n > lead) continue;
     add({ id: "watch-" + w.id, p: n <= 3 ? 1 : n <= 7 ? 2 : 3, cat: "Deadline", ic: "📅", title: w.title, why: `${n < 0 ? "Overdue since" : n === 0 ? "Due today," : `Due in ${n} day${n > 1 ? "s" : ""},`} ${new Date(w.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}. ${w.why}`, steps: w.steps, link: w.link, linkText: w.linkText });
   }
-  return learnAdjust(items.concat(typeof crossItems === "function" ? crossItems() : []).map((x) => ({ ...x, link: ONPULSE ? homeLink(x.link) : x.link })));
+  return learnAdjust(items.concat(typeof crossItems === "function" ? crossItems() : [], typeof taskItems === "function" ? taskItems(items) : []).map((x) => ({ ...x, link: ONPULSE ? homeLink(x.link) : x.link })));
 }
 function priState(it) {
   const s = PR.state.items[it.id]; if (!s) return "open";
@@ -1317,6 +1366,7 @@ function dueText(p) {
   return "when you get a chance this month";
 }
 function draftFor(src) {
+  if (src.draft) return src.draft;
   const lead = src.leadEmail && src.leadEmail !== meName() ? (S.data.people || []).find((u) => u.email === src.leadEmail) : null;
   const c = lead ? { k: "lead", first: lead.name.split(" ")[0], email: lead.email } : contact(src.route || ROUTE[src.cat] || "pm"), me = (pca.getActiveAccount()?.name || "Abhilash").split(" ")[0];
   const subj = `${src.p === 1 ? "[Action today] " : src.p === 2 ? "[This week] " : ""}${src.title}`;
@@ -1349,16 +1399,18 @@ function openCompose(d) {
     <label>Cc<input name="cc" value="${esc(d.cc.join(", "))}" list="mail-ppl" placeholder="optional"></label>
     <datalist id="mail-ppl">${people.map((u) => `<option value="${esc(u.email)}">${esc(u.name)}</option>`).join("")}</datalist>
     <label>Subject<input name="subject" value="${esc(d.subject)}" required></label>
+    ${d.itemId && !d.taskId && typeof fuTimelineBox === "function" ? fuTimelineBox(d) : ""}
     <label>Message<textarea name="body" rows="13" required>${esc(d.body)}</textarea></label>
     <div class="mail-err" hidden></div>
     <div class="mail-a">
-      <label class="chk"><input type="checkbox" name="track" ${d.itemId ? "checked" : "disabled"}> Track it: hide this item for 3 days, then bring it back as a follow-up if it's still open</label>
+      <label class="chk"><input type="checkbox" name="track" ${d.itemId ? "checked" : "disabled"}> Track it in Follow-ups (with the timeline above)</label>
       <span style="flex:1"></span>
       <button type="button" class="btn ghost" data-mo>Open in Outlook instead</button>
       <button type="submit" class="btn go">Send</button>
     </div>
   </form>`;
   document.body.appendChild(el);
+  if (typeof fuTimelineBind === "function") fuTimelineBind(el);
   const f = el.querySelector("form"), err = el.querySelector(".mail-err"), close = () => el.remove();
   const list = (v) => v.split(/[;,\s]+/).map((x) => x.trim()).filter(Boolean);
   el.querySelector("[data-mx]").onclick = close;
@@ -1373,7 +1425,8 @@ function openCompose(d) {
   el.querySelector("[data-mo]").onclick = () => {
     const q = new URLSearchParams({ subject: f.subject.value, body: f.body.value }); if (f.cc.value.trim()) q.set("cc", list(f.cc.value).join(","));
     location.href = `mailto:${list(f.to.value).join(",")}?${q.toString().replace(/\+/g, "%20")}`;
-    if (f.track.checked) trackSent(d.itemId, list(f.to.value), "outlook");
+    if (f.track.checked) { const tl = typeof fuTimelineRead === "function" ? fuTimelineRead(el) : null; if (d.itemId && typeof fuCreate === "function") fuCreate(d, tl, list(f.to.value)); trackSent(d.itemId, list(f.to.value), "outlook"); }
+    if (d.taskId) { const t = fuTasks().find((x) => x.id === d.taskId); if (t) { fuLog(t, { type: "reminder", text: `Asked ${list(f.to.value).map(fuName).join(", ")} for an update (Outlook)` }); savePriState().catch(() => {}); } }
     close();
   };
   f.onsubmit = async (e) => {
@@ -1391,7 +1444,8 @@ function openCompose(d) {
         body: JSON.stringify({ message: { subject: f.subject.value, body: { contentType: "HTML", content: `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.5">${html}</div>` },
           toRecipients: to.map((a) => ({ emailAddress: { address: a } })), ccRecipients: cc.map((a) => ({ emailAddress: { address: a } })) }, saveToSentItems: true }) });
       if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.error?.message || r.statusText), { status: r.status }); }
-      if (f.track.checked) await trackSent(d.itemId, to, "sent");
+      if (f.track.checked) { const tl = typeof fuTimelineRead === "function" ? fuTimelineRead(el) : null; if (d.itemId && typeof fuCreate === "function") fuCreate(d, tl, to); await trackSent(d.itemId, to, "sent"); }
+      if (d.taskId) { const t = fuTasks().find((x) => x.id === d.taskId); if (t) { fuLog(t, { type: "reminder", text: `Asked ${to.map(fuName).join(", ")} for an update` }); render(); savePriState().catch(() => {}); } }
       close(); toast(`✓ Sent to ${to.map((a) => CONTACTS.find((c) => c.email === a)?.first || a).join(", ")}. It's in your Sent Items.`);
     } catch (x) {
       err.hidden = false;
@@ -1668,6 +1722,7 @@ const WSA = {
     return { text: "Here's what I can do for now. Type it, or tap a suggestion.", html: `<ul class="ws-help">
       <li><b>What needs me today?</b> Your list, with Email, Not today and Done</li>
       <li><b>Show this week</b> Everything open, grouped by priority</li>
+      <li><b>How are my follow-ups doing?</b> Assigned work against its timeline, check-ins due</li>
       <li><b>What am I waiting on?</b> Emails you sent and items you're waiting on</li>
       <li><b>Who's working?</b> · <b>Who's on leave?</b> · <b>Who's late?</b> Live from Teams Shifts</li>
       <li><b>How is the team doing?</b> Health score and the weakest areas</li>
@@ -1756,6 +1811,16 @@ const WSA = {
     const open = wsOpen().filter((x) => (x.who || []).some((n) => ppl.some((p) => p.name === n)));
     return { text: `${d.name}: ${facts.join(", ")}.${open.length ? ` ${plural(open.length, "open item")} involve this team:` : ""}`, items: open.length ? open.slice(0, 6) : undefined, html: open.length ? "" : `<a class="ws-link" href="${MOD("team", "#people")}">Open People</a>` };
   },
+  followups() {
+    if (typeof fuTasks !== "function") return { text: "Follow-ups aren't available here." };
+    if (fuMigrate()) savePriState().catch(() => {});
+    const rows = fuTasks().map((t) => ({ t, f: fuState(t) })), open = rows.filter((r) => r.t.status === "open");
+    if (!rows.length) return { text: "You haven't assigned anything from Pulse yet. Use the Email button on an item and keep “Track it” ticked." };
+    const by = (k) => open.filter((r) => r.f.s.k === k), ck = open.filter((r) => r.f.ckDue.length);
+    const list = [...by("overdue"), ...ck.filter((r) => r.f.s.k !== "overdue"), ...by("risk").filter((r) => !r.f.ckDue.length), ...by("fixed"), ...by("nodate")].slice(0, 6);
+    return { text: `${plural(open.length, "open follow-up")}: ${by("track").length} on track, ${by("risk").length} behind, ${by("overdue").length} overdue${by("fixed").length ? `, ${by("fixed").length} look done` : ""}${by("nodate").length ? `, ${by("nodate").length} without a timeline` : ""}.`,
+      html: `${list.length ? `<div class="ws-list">${list.map((r) => `<div class="ws-row"><i class="dot ${r.f.s.c === "bad" ? "p1" : r.f.s.c === "warn" ? "p2" : "p3"}"></i><div><b>${esc(r.t.title)}</b><small>${esc(r.f.s.l)} · ${esc((r.t.to || []).map(fuName).join(", "))}${r.t.due ? " · due " + fuDay(r.t.due) : ""}${r.f.ckDue.length ? " · check-in due" : ""}</small></div></div>`).join("")}</div>` : ""}<a class="ws-link" href="${MOD("team", "#followups")}">Open Follow-ups</a>` };
+  },
   slip() {
     const rec = skips(30); if (!rec.length) return { text: "You haven't put anything off with “Not today” in the last 30 days, so there's no pattern yet." };
     const by = {}; rec.forEach((x) => by[x.reason] = (by[x.reason] || 0) + 1);
@@ -1783,7 +1848,8 @@ function wsUnderstand(text) {
   const dm = depts().find((d) => l.includes(d.name.toLowerCase()) || l.includes(d.name.toLowerCase().split(/[ \/&]/)[0]));
   if (dm) return { do: "dept", id: dm.id };
   if (has("help", "what can you", "commands")) return { do: "help" };
-  if (has("waiting", "follow up", "follow-up", "pending reply")) return { do: "waiting" };
+  if (has("follow-up", "follow up", "followup", "assigned", "deadline", "overdue task", "check-in", "check in")) return { do: "followups" };
+  if (has("waiting", "pending reply")) return { do: "waiting" };
   if (has("late", "not clocked", "hasn't clocked", "haven't clocked", "absent")) return { do: "late" };
   if (has("leave", "holiday", "off today", "time off", "vacation")) return { do: "leave" };
   if (has("working", "on shift", "who is in", "who's in", "attendance", "clocked in", "break")) return { do: "working" };
@@ -1834,7 +1900,7 @@ function wsHandle(text) {
 }
 
 /* ---------- view ---------- */
-const WS_SUGS = ["What needs me today?", "Who's working?", "Who's on leave?", "What am I waiting on?", "How is the team doing?", "Security"];
+const WS_SUGS = ["What needs me today?", "How are my follow-ups doing?", "Who's working?", "Who's on leave?", "How is the team doing?", "Security"];
 function workspaceView() {
   const hr = +new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Dubai" }).format(new Date());
   const greet = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
@@ -1870,6 +1936,307 @@ document.addEventListener("click", (e) => {
   else if (fb) { e.preventDefault(); wsHandle("feedback: " + fb.dataset.wsfb); }
   else if (c) { e.preventDefault(); WS.msgs = []; WS.last = []; wsKeep(); render(); }
 });
+
+/* ===== AVAIBE PULSE: FOLLOW-UPS — assigned work with timelines, updates and outcomes ===== */
+const FU_REASONS = ["Waiting on client", "Person on other work", "Bigger than expected", "Priority changed", "Blocked by another team", "Other"];
+const FU = { open: null, mode: null, filter: "all", who: "" };
+const fuTasks = () => (PR.state.tasks ||= []);
+const fuNow = () => Date.now();
+const fuDay = (d) => new Date(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Dubai" });
+const fuDT = (d) => new Date(d).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
+const fuPl = (n, w) => `${n} ${n === 1 ? w : w + "s"}`;
+const fuName = (email) => CONTACTS.find((c) => c.email === email)?.first || ((S.data.people || []).find((u) => u.email === email)?.name || email || "").split(" ")[0];
+
+/* the number a task is about, read from its item title ("clean up 42 in-progress tickets", "(65 days waiting)") */
+function fuNum(title) {
+  const m = (title || "").match(/(\d[\d,]*)\s*(?:days? waiting|in-progress|tickets?|unowned|overdue|stuck|pull requests?|people|staff|open|alerts?|accounts?|haven't)/i) || (title || "").match(/\((\d+)[^)]*\)/);
+  return m ? +m[1].replace(/,/g, "") : null;
+}
+function fuDefaultTarget(it) {
+  if (/^wip-/.test(it.id)) { const p = P.find((x) => (it.who || []).includes(x.name)); const n = p ? wipLimit(p) : 5; return { text: `${n} or fewer in progress`, num: n }; }
+  if (/^prs/.test(it.id)) return { text: "All reviewed", num: 0 };
+  if (/^pr/.test(it.id)) return { text: "Reviewed (2 days or less waiting)", num: 2 };
+  return { text: "No longer flagged", num: 0 };
+}
+const fuTitle = (x) => { const m = (x || "").match(/^Ask (.+?) to (.+)$/); return m ? `${m[1]}: ${m[2]}` : (x || ""); };
+/* migrate the emails sent before tasks existed */
+function fuMigrate() {
+  const st = PR.state; if (st.tasksMigrated) return false;
+  const items = Object.fromEntries(priorityItems().map((i) => [i.id, i]));
+  for (const s of st.sent || []) {
+    if (fuTasks().some((t) => t.itemId === s.id && t.at === s.at)) continue;
+    const it = items[s.id] || { id: s.id, title: s.id, cat: "" }, tg = fuDefaultTarget(it), to = (s.to || []).map((n) => CONTACTS.find((c) => c.first === n)?.email || n);
+    fuTasks().push({ id: "t" + Date.parse(s.at).toString(36), itemId: s.id, title: fuTitle(it.title), cat: it.cat, who: it.who || [], to, at: s.at, by: s.by,
+      due: null, checkins: [], target: tg.text, targetNum: tg.num, base: fuNum(it.title), baseNote: "tracked from " + fuDay(fuNow()), status: "open",
+      log: [{ t: s.at, type: "sent", by: s.by, text: `You emailed ${to.map(fuName).join(", ")}` }] });
+  }
+  st.tasksMigrated = true; return true;
+}
+
+/* live state of one task */
+function fuItems() { if (!FU.ic || Date.now() - FU.icT > 1500) { FU.ic = priorityItems(); FU.icT = Date.now(); } return FU.ic; }
+function fuState(t, base) {
+  const it = (base || fuItems()).find((i) => i.id === t.itemId);
+  const now = it ? fuNum(it.title) : (t.itemId ? t.targetNum : null);
+  const gone = t.itemId && !it;
+  let pct = null;
+  if (gone) pct = 1;
+  else if (t.base != null && now != null && t.targetNum != null && t.base > t.targetNum) pct = Math.max(0, Math.min(1, (t.base - now) / (t.base - t.targetNum)));
+  const start = Date.parse(t.at), due = t.due ? Date.parse(t.due) : null;
+  const timePct = due ? Math.max(0, Math.min(1, (fuNow() - start) / Math.max(1, due - start))) : null;
+  let s;
+  if (t.status === "closed") s = { k: "closed", l: t.closedAt && due && Date.parse(t.closedAt) > due + DAY / 2 ? "Closed late" : "Closed", c: "ok" };
+  else if (t.status === "notdone") s = { k: "notdone", l: "Not finished", c: "bad" };
+  else if (pct === 1) s = { k: "fixed", l: "Looks done", c: "ok" };
+  else if (due && fuNow() > due) s = { k: "overdue", l: "Overdue", c: "bad" };
+  else if (!due) s = { k: "nodate", l: "No timeline", c: "grey" };
+  else if (pct == null) s = { k: timePct > 0.75 ? "risk" : "track", l: timePct > 0.75 ? "At risk" : "On track", c: timePct > 0.75 ? "warn" : "vi" };
+  else if (pct + 0.1 >= timePct) s = { k: "track", l: pct > timePct + 0.15 ? "Ahead of pace" : "On track", c: "vi" };
+  else s = { k: "risk", l: "Behind pace", c: "warn" };
+  const ckDue = (t.checkins || []).filter((c) => Date.parse(c) <= fuNow() && !(t.log || []).some((e) => e.type === "checkin" && e.data === c));
+  return { it, now, gone, pct, timePct, s, ckDue, dueOver: due && fuNow() > due ? Math.floor((fuNow() - due) / DAY) : 0 };
+}
+
+/* what happened in Jira and GitHub since the task was sent */
+function fuTrail(t) {
+  const out = [], since = Date.parse(t.at), iss = S.data.jira?.issues || [];
+  const ppl = P.filter((p) => (t.who || []).includes(p.name));
+  for (const p of ppl) {
+    const mine = iss.filter((i) => i.a && p.jira.has(i.a));
+    const done = mine.filter((i) => { const d = doneAt(i); return d && d > since; }).length;
+    const back = mine.filter((i) => i.cat === "new" && i.catChanged && Date.parse(i.catChanged) > since).length;
+    const started = mine.filter((i) => i.cat === "indeterminate" && i.catChanged && Date.parse(i.catChanged) > since).length;
+    if (done) out.push({ t: null, type: "jira", text: `${p.name.split(" ")[0]}: ${fuPl(done, "ticket")} moved to Done since you assigned this` });
+    if (back) out.push({ t: null, type: "jira", text: `${fuPl(back, "ticket")} moved back to To do` });
+    if (started) out.push({ t: null, type: "jira", text: `${fuPl(started, "ticket")} newly started` });
+    const commits = (S.data.github?.commits || []).filter((c) => p.gh.has(ghKey(c)) && Date.parse(c.date) > since).length;
+    if (commits) out.push({ t: null, type: "github", text: `${p.name.split(" ")[0]}: ${fuPl(commits, "commit")} since then` });
+  }
+  const pr = (t.title.match(/#(\d+)/) || [])[1];
+  if (pr) { const x = (S.data.github?.prs || []).find((y) => String(y.number) === pr);
+    if (x?.merged && Date.parse(x.merged) > since) out.push({ t: x.merged, type: "github", text: `PR #${pr} merged` });
+    else if (x && (x.reviewers || []).length) out.push({ t: null, type: "github", text: `PR #${pr} has ${fuPl(x.reviewers.length, "reviewer")}` }); }
+  return out;
+}
+
+/* items for Workspace / My priorities: check-ins due and overdue tasks */
+function taskItems(base) {
+  if (!PR.state?.tasks) return [];
+  const out = [];
+  for (const t of fuTasks().filter((x) => x.status === "open")) {
+    const f = fuState(t, base || []); const to = (t.to || []).map(fuName).join(" and ");
+    const prog = f.pct != null ? `${Math.round(f.pct * 100)}% done` : "progress not measurable";
+    const exp = f.timePct != null ? `, ${Math.round(f.timePct * 100)}% of the time used` : "";
+    if (f.s.k === "fixed") out.push({ id: "fx-" + t.id, p: 2, cat: "Follow-up", ic: "✓", title: `Confirm it's done: ${t.title}`, why: `It's no longer flagged. Close it in Follow-ups so it counts as ${t.due && fuNow() > Date.parse(t.due) ? "late" : "on time"}.`, link: "#followups", task: t.id });
+    else if (f.dueOver) out.push({ id: "od-" + t.id + "-" + todayKey(), p: 1, cat: "Follow-up", ic: "⏰", title: `Overdue: ${t.title}`, why: `Due ${fuDay(t.due)} (${fuPl(f.dueOver, "day")} ago), ${prog}. Ask ${to} for an update, extend it, or close it.`, link: "#followups", task: t.id, draft: fuUpdateDraft(t, f) });
+    else for (const c of f.ckDue) out.push({ id: "ck-" + t.id + "-" + c.slice(0, 10), p: 1, cat: "Follow-up", ic: "◷", title: `Check in with ${to}: ${t.title}`, why: `Check-in ${fuDay(c)}: ${prog}${exp}.`, link: "#followups", task: t.id, checkin: c, draft: fuUpdateDraft(t, f) });
+  }
+  return out;
+}
+function fuUpdateDraft(t, f) {
+  f = f || fuState(t);
+  const first = (t.to || []).map(fuName).join(" and "), me = (pca.getActiveAccount()?.name || "").split(" ")[0];
+  const where = f.now != null && t.base != null ? `It's at ${f.now} now (it was ${t.base}; the target is ${t.target}).` : `The target is: ${t.target}.`;
+  const when = t.due ? (fuNow() > Date.parse(t.due) ? `It was due on ${fuDay(t.due)}.` : `It's due on ${fuDay(t.due)}.`) : "";
+  return { to: t.to || [], cc: [], subject: `Update please: ${t.title}`, body: `Hi ${first},\n\nChecking in on "${t.title}". ${where} ${when}\n\nCould you send me a quick update: what's been done, what's left, and anything blocking you?\n\nThanks,\n${me}`, itemId: null, taskId: t.id, kind: "reminder" };
+}
+
+/* ---------- saving ---------- */
+async function fuSave(msg) { FU.ic = null; render(); try { await savePriState(); if (msg) toast(msg); } catch (e) { alert("Couldn't save to SharePoint: " + e.message); } }
+function fuLog(t, e) { (t.log ||= []).push({ t: new Date().toISOString(), by: meName(), ...e }); }
+function fuCreate(d, timeline, to) {
+  const it = priorityItems().find((i) => i.id === d.itemId) || { id: d.itemId, title: d.subject, cat: "" };
+  const t = { id: "t" + Date.now().toString(36), itemId: d.itemId, title: fuTitle(it.title), cat: it.cat, who: it.who || [], to, at: new Date().toISOString(), by: meName(),
+    due: timeline?.due || null, checkins: timeline?.checkins || [], target: timeline?.target || fuDefaultTarget(it).text, targetNum: timeline?.targetNum ?? fuDefaultTarget(it).num, base: fuNum(it.title), status: "open", log: [] };
+  fuLog(t, { type: "sent", text: `You assigned it to ${to.map(fuName).join(", ")}${t.due ? ` · due ${fuDay(t.due)}` : ""}${t.checkins.length ? ` · check-in ${t.checkins.map(fuDay).join(", ")}` : ""}` });
+  fuTasks().unshift(t); PR.state.tasks = fuTasks().slice(0, 300);
+  return t;
+}
+
+/* ---------- timeline box inside the email window ---------- */
+function fuTimelineBox(d) {
+  const it = priorityItems().find((i) => i.id === d.itemId) || {}; const tg = fuDefaultTarget({ id: d.itemId || "", who: it.who || [] });
+  return `<div class="tlbox" id="tlbox"><div class="tlb-h"><b>Timeline</b><span>Pulse tracks progress against this and reminds you on each check-in.</span></div>
+    <div class="tlb-g">
+      <div><span class="tlb-l">Due</span><div class="seg" id="tlDue">${[["2", "2 days"], ["7", "1 week"], ["14", "2 weeks"], ["pick", "Pick date"], ["", "No deadline"]].map(([v, l]) => `<button type="button" data-due="${v}" class="${v === "7" ? "on" : ""}">${l}</button>`).join("")}</div><input type="date" class="inp" id="tlDate" hidden></div>
+      <div><span class="tlb-l">Check in</span><div class="seg" id="tlCk">${[["none", "None"], ["half", "Halfway"], ["2d", "Every 2 days"]].map(([v, l]) => `<button type="button" data-ck="${v}" class="${v === "half" ? "on" : ""}">${l}</button>`).join("")}</div></div>
+      <div><span class="tlb-l">Done means</span><input class="inp" id="tlTarget" value="${esc(tg.text)}"></div>
+    </div><div class="tlb-strip" id="tlStrip"></div></div>`;
+}
+function fuTimelineRead(el) {
+  const box = el.querySelector("#tlbox"); if (!box) return null;
+  const dv = box.querySelector("#tlDue .on")?.dataset.due ?? "7", ck = box.querySelector("#tlCk .on")?.dataset.ck || "none";
+  const base = Date.parse(todayKey() + "T17:00:00+04:00");
+  let due = null;
+  if (dv === "pick") { const v = box.querySelector("#tlDate").value; if (v) due = new Date(v + "T17:00:00+04:00"); }
+  else if (dv) due = rollWork(new Date(base + (+dv) * DAY));
+  const checkins = [];
+  const before = (d) => d && due && new Date(d).toISOString().slice(0, 10) < due.toISOString().slice(0, 10);
+  if (due && ck === "half") checkins.push(rollWork(new Date(Date.parse(todayKey() + "T09:00:00+04:00") + Math.max(1, Math.round((due - base) / DAY / 2)) * DAY)).toISOString());
+  if (due && ck === "2d") for (let x = 2; Date.parse(todayKey() + "T09:00:00+04:00") + x * DAY < due.getTime(); x += 2) checkins.push(rollWork(new Date(Date.parse(todayKey() + "T09:00:00+04:00") + x * DAY)).toISOString());
+  const target = box.querySelector("#tlTarget").value.trim() || "Done";
+  const n = target.match(/\d+/);
+  return { due: due ? due.toISOString() : null, checkins: [...new Set(checkins)].filter(before), target, targetNum: n ? +n[0] : 0 };
+}
+function fuTimelineBind(el) {
+  const box = el.querySelector("#tlbox"); if (!box) return;
+  const body = el.querySelector("textarea[name=body]"); let last = "";
+  body.value = body.value.replace(/ and reply by [^,.]+? with what/, " and reply with what"); // the timeline sets the date
+  const upd = () => {
+    const tl = fuTimelineRead(el);
+    box.querySelector("#tlStrip").innerHTML = tl.due ? `<div class="tlb-bar"><i class="a" style="left:0"></i>${tl.checkins.map((c) => `<i style="left:${Math.round((Date.parse(c) - Date.now()) / (Date.parse(tl.due) - Date.now()) * 100)}%"></i>`).join("")}<i class="d" style="left:100%"></i></div><div class="tlb-lab"><span>Today</span>${tl.checkins.length ? `<span>Check-in ${tl.checkins.map(fuDay).join(", ")}</span>` : ""}<span>Due ${fuDay(tl.due)}</span></div>` : `<div class="tlb-lab"><span>No deadline: Pulse will track progress but won't mark it late.</span></div>`;
+    const goal = /no longer flagged|^done$/i.test(tl.target) ? "" : ` (target: ${tl.target})`;
+    const line = tl.due ? `Please get this done by ${fuDay(tl.due)}${goal}.${tl.checkins.length ? ` I'll check in on ${tl.checkins.map(fuDay).join(" and ")}.` : ""}` : "";
+    let v = body.value;
+    if (last && v.includes(last)) v = v.replace(last, line); else if (line) v = v.replace(/\n\n(Thanks|Regards|Best)/, `\n\n${line}\n\n$1`);
+    v = v.replace(/\n\n\n+/g, "\n\n"); body.value = v; last = line;
+  };
+  box.querySelectorAll("[data-due]").forEach((b) => b.onclick = () => { box.querySelectorAll("[data-due]").forEach((x) => x.classList.toggle("on", x === b)); box.querySelector("#tlDate").hidden = b.dataset.due !== "pick"; upd(); });
+  box.querySelectorAll("[data-ck]").forEach((b) => b.onclick = () => { box.querySelectorAll("[data-ck]").forEach((x) => x.classList.toggle("on", x === b)); upd(); });
+  box.querySelector("#tlDate").onchange = upd; box.querySelector("#tlTarget").oninput = upd;
+  upd();
+}
+
+/* ---------- the Follow-ups page ---------- */
+function fuBar(t, f) {
+  const pc = f.pct != null ? Math.round(f.pct * 100) : 0, tp = f.timePct != null ? Math.round(f.timePct * 100) : null, start = Date.parse(t.at), due = t.due ? Date.parse(t.due) : null;
+  return `<div class="fu-pg"><div class="fu-x"><span>${t.base != null ? `${t.base} → <b>${f.gone ? "fixed" : f.now ?? "?"}</b> · ` : ""}target ${esc(t.target)}</span><span class="fu-pace ${f.s.c}">${f.s.k === "overdue" ? `Overdue ${fuPl(f.dueOver, "day")}` : f.s.l}</span></div>
+    <div class="fu-tl"><span class="trk"></span><span class="done ${f.s.c}" style="width:${pc}%"></span>${due ? (t.checkins || []).map((c) => `<i class="ck ${Date.parse(c) <= fuNow() ? "hit" : ""}" style="left:${Math.round((Date.parse(c) - start) / (due - start) * 100)}%"></i>`).join("") + `<span class="due"></span>` : ""}${tp != null && t.status === "open" ? `<span class="now" style="left:${tp}%"></span>` : ""}</div>
+    <div class="fu-x"><span>${fuDay(t.at)}</span><span>${due ? `due <b>${fuDay(t.due)}</b>` : "no deadline"}</span></div></div>`;
+}
+function fuRow(t) {
+  const f = fuState(t), to = (t.to || []).map(fuName).join(", ");
+  const meta = [`To ${esc(to)}`, `sent ${fuDay(t.at)}`];
+  if (f.ckDue.length) meta.push(`<b class="warn">check-in due</b>`); else { const nx = (t.checkins || []).find((c) => Date.parse(c) > fuNow()); if (nx && t.status === "open") meta.push(`next check-in ${fuDay(nx)}`); }
+  const meets = (t.log || []).filter((e) => e.type === "meeting").length; if (meets) meta.push(fuPl(meets, "meeting"));
+  const act = t.status !== "open" ? `<button class="btn ghost" data-fuopen="${t.id}">View</button>`
+    : f.s.k === "fixed" ? `<button class="btn go" data-fuquick="close" data-id="${t.id}">Close</button><button class="btn ghost" data-fuopen="${t.id}">View</button>`
+    : f.s.k === "overdue" || f.s.k === "risk" || f.ckDue.length ? `<button class="btn go" data-fuask="${t.id}">Ask for update</button><button class="btn ghost" data-fuopen="${t.id}">Update</button>`
+    : !t.due ? `<button class="btn go" data-fuopen="${t.id}" data-fumode="extend">Set timeline</button><button class="btn ghost" data-fuopen="${t.id}">Update</button>`
+    : `<button class="btn ghost" data-fuopen="${t.id}">Update</button>`;
+  return `<div class="fu-row ${FU.open === t.id ? "fu-on" : ""}"><span class="fu-st ${f.s.c}"><i></i>${f.s.l}</span><div class="fu-t"><b>${esc(t.title)}</b><small>${meta.join(" · ")}</small></div>${fuBar(t, f)}<div class="fu-a">${act}</div></div>`;
+}
+function fuDrawer(t) {
+  const f = fuState(t), to = (t.to || []).map(fuName).join(", "), m = FU.mode;
+  const ppl = [...new Set([...(t.to || []).map((e) => (S.data.people || []).find((u) => u.email === e)?.name || e), ...(t.who || [])])].join(", ");
+  const inH = (d) => new Date(d).toLocaleString("sv-SE", { timeZone: "Asia/Dubai" }).slice(0, 16).replace(" ", "T");
+  const forms = {
+    close: `<h4>Close this task</h4><div class="fu-g"><label>Closed on<input type="date" class="inp" name="when" value="${todayKey()}"></label><label>Result<select class="inp" name="result"><option value="met">Target met</option><option value="partial">Good enough / partly met</option></select></label></div><label>Note <span class="muted">(optional)</span><input class="inp" name="note" placeholder="e.g. board down to 3, Gayathri reviewing weekly"></label>`,
+    notdone: `<h4>Close as not finished</h4><label>Reason<select class="inp" name="reason">${FU_REASONS.map((r) => `<option>${r}</option>`).join("")}</select></label><label>Note <span class="muted">(optional)</span><input class="inp" name="note" placeholder="What happened?"></label>`,
+    extend: `<h4>${t.due ? "Extend the deadline" : "Set a timeline"}</h4><div class="fu-g"><label>New due date<input type="date" class="inp" name="due" value="${t.due ? new Date(Date.parse(t.due) + 3 * DAY).toISOString().slice(0, 10) : new Date(Date.now() + 7 * DAY).toISOString().slice(0, 10)}"></label><label>Check-in<input type="date" class="inp" name="ck" value=""></label></div>${t.due ? `<label>Reason<select class="inp" name="reason">${FU_REASONS.map((r) => `<option>${r}</option>`).join("")}</select></label>` : `<label>Done means<input class="inp" name="target" value="${esc(t.target)}"></label>`}<label>Note <span class="muted">(optional)</span><input class="inp" name="note"></label>`,
+    meeting: `<h4>Log a meeting</h4><div class="fu-g"><label>With<input class="inp" name="with" value="${esc(ppl)}"></label><label>When<input type="datetime-local" class="inp" name="when" value="${inH(Date.now())}"></label></div><label>Status<select class="inp" name="status"><option value="held">Held</option><option value="planned">Planned</option><option value="cancelled">Cancelled</option></select></label><label>What was agreed <span class="muted">(optional)</span><input class="inp" name="note"></label><a class="fu-ol" target="_blank" rel="noopener" href="https://outlook.office.com/calendar/deeplink/compose?subject=${encodeURIComponent(t.title)}&to=${encodeURIComponent((t.to || []).join(","))}&body=${encodeURIComponent("Follow-up: " + t.title + (t.due ? " (due " + fuDay(t.due) + ")" : ""))}">Not booked yet? Open Outlook to schedule it ↗</a>`,
+    note: `<h4>Add a note</h4><label>Note<textarea class="inp" name="note" rows="3" placeholder="e.g. Gayathri says Afsal is covering a client release this week"></textarea></label>`,
+  };
+  const log = [...(t.log || []).map((e) => ({ ...e, src: e.type === "checkin" || e.type === "reminder" || e.type === "sent" ? "Pulse" : "You" })), ...fuTrail(t).map((e) => ({ ...e, src: e.type === "jira" ? "Jira" : "GitHub" }))]
+    .sort((a, b) => (b.t ? Date.parse(b.t) : fuNow()) - (a.t ? Date.parse(a.t) : fuNow()));
+  return `<aside class="fu-dr" role="dialog" aria-label="Follow-up">
+    <div class="fu-dr-top"><span>Follow-up · assigned to ${esc(to)}</span><button class="x" data-fuclose aria-label="Close">×</button></div>
+    <h2>${esc(t.title)}</h2>
+    <div class="fu-meta"><span class="fu-st ${f.s.c}"><i></i>${f.s.l}</span> · sent ${fuDay(t.at)} · ${t.due ? "due " + fuDay(t.due) : "no deadline"} · done means “${esc(t.target)}”</div>
+    ${fuBar(t, f)}
+    ${t.status === "open" ? `<div class="fu-sec">Update this task</div>
+    <div class="fu-acts">${[["close", "✓", "Close"], ["notdone", "◐", "Not finished"], ["extend", "↦", t.due ? "Extend" : "Set timeline"], ["meeting", "◷", "Log meeting"], ["note", "✎", "Add note"]].map(([k, i, l]) => `<button class="fu-ab ${m === k ? "on" : ""}" data-fumode="${k}" data-fuopen="${t.id}"><span>${i}</span>${l}</button>`).join("")}</div>
+    ${f.ckDue.length || f.s.k === "overdue" || f.s.k === "risk" ? `<div class="fu-nudge">${f.ckDue.length ? `Check-in due (${f.ckDue.map(fuDay).join(", ")}).` : f.s.k === "overdue" ? "This is past its due date." : "This is behind pace."} <button class="btn go" data-fuask="${t.id}">Ask for update</button>${f.ckDue.length ? ` <button class="btn ghost" data-fuck="${t.id}">Mark check-in done</button>` : ""}</div>` : ""}
+    ${m ? `<form class="fu-form" data-fuform="${m}" data-id="${t.id}">${forms[m]}<div class="fu-fa"><button type="button" class="btn ghost" data-fumode="" data-fuopen="${t.id}">Cancel</button><button class="btn go" type="submit">Save</button></div></form>` : ""}`
+    : `<div class="fu-nudge">${t.status === "closed" ? "Closed" : "Closed as not finished"} on ${fuDay(t.closedAt)}${t.reason ? " · " + esc(t.reason) : ""}. <button class="btn ghost" data-fureopen="${t.id}">Reopen</button></div>`}
+    <div class="fu-sec">Activity</div>
+    <div class="fu-log">${log.map((e) => `<div class="fu-ev ev-${e.type}"><time>${e.t ? fuDT(e.t) : "Since assigned"}</time><span>${esc(e.text)}<em>${e.src}</em></span>${e.note ? `<div class="fu-note">${esc(e.note)}</div>` : ""}</div>`).join("")}</div>
+  </aside>`;
+}
+function fuSpark(aid, tasks) {
+  const a = AREAS.find((x) => x.id === aid); if (!a) return "";
+  const snaps = (IMP.state.snapshots || []).filter((s) => s.m && s.m[aid] != null).slice(-30); if (!snaps.length) return "";
+  const vals = snaps.map((s) => s.m[aid]), now = areaNow(a) ?? vals[vals.length - 1], first = vals[0];
+  const all = vals.concat([a.target]), mn = Math.min(...all), mx = Math.max(...all), rg = (mx - mn) || 1, n = vals.length, W = 250, H = 60;
+  const X = (i) => n === 1 ? W / 2 : 6 + i * (W - 12) / (n - 1), Y = (v) => 6 + (H - 12) * (1 - (v - mn) / rg);
+  const days = snaps.map((s) => s.day), marks = [...new Set(tasks.map((t) => new Date(t.at).toISOString().slice(0, 10)))].map((d) => days.indexOf(d)).filter((i) => i >= 0);
+  const lowerBetter = a.dir !== "up"; const ch = first ? (lowerBetter ? (first - now) / first : (now - first) / first) : 0;
+  const tone = Math.abs(ch) < 0.03 ? ["grey", "No change"] : ch > 0 ? ["ok", `${Math.round(ch * 100)}% better`] : ["bad", `${Math.round(-ch * 100)}% worse`];
+  return `<div class="fu-ch"><div class="fu-ch-h"><span>${esc(a.name)}</span><em class="${tone[0]}">${tone[1]}</em></div><b>${fmt1(first)} → ${fmt1(now)}${esc(a.unit || "")}</b><small>target ${a.target}${esc(a.unit || "")} · since ${fuDay(snaps[0].day + "T12:00:00Z")}</small>
+    <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}"><line x1="6" x2="${W - 6}" y1="${Y(a.target)}" y2="${Y(a.target)}" stroke="#1E8A5C" stroke-dasharray="3 3"/>${marks.map((i) => `<line x1="${X(i)}" x2="${X(i)}" y1="2" y2="${H - 2}" stroke="#C9CFD8"/><circle cx="${X(i)}" cy="4" r="3" fill="#18202E"/>`).join("")}<polyline fill="none" stroke="#6B2BD9" stroke-width="2" stroke-linejoin="round" points="${vals.map((v, i) => `${X(i)},${Y(v)}`).join(" ")}"/><circle cx="${X(n - 1)}" cy="${Y(vals[n - 1])}" r="3.5" fill="#6B2BD9"/></svg></div>`;
+}
+function followupsView() {
+  if (fuMigrate()) savePriState().catch(() => {});
+  const all = fuTasks(), rows = all.map((t) => ({ t, f: fuState(t) }));
+  const cnt = (k) => rows.filter((r) => r.f.s.k === k).length;
+  const open = rows.filter((r) => r.t.status === "open"), ck = open.filter((r) => r.f.ckDue.length);
+  const over = cnt("overdue"), risk = cnt("risk"), track = cnt("track"), fixed = cnt("fixed"), closed = rows.filter((r) => r.t.status === "closed"), nd = rows.filter((r) => r.t.status === "notdone");
+  const onTime = closed.filter((r) => !(r.t.due && Date.parse(r.t.closedAt) > Date.parse(r.t.due) + DAY / 2)).length;
+  const head = !all.length ? "Nothing assigned yet." : over ? `${over === 1 ? "One is" : over + " are"} overdue${risk ? `, ${risk} behind pace` : ""}.` : risk ? `${risk === 1 ? "One is" : risk + " are"} behind pace.` : ck.length ? `${fuPl(ck.length, "check-in")} due.` : open.length ? "Everything is on track." : "All follow-ups are closed.";
+  const people = [...new Set(all.flatMap((t) => t.to || []))];
+  const shown = rows.filter((r) => (FU.filter === "all" || (FU.filter === "open" ? r.t.status === "open" : FU.filter === "closed" ? r.t.status !== "open" : r.f.s.k === FU.filter)) && (!FU.who || (r.t.to || []).includes(FU.who)));
+  const chip = (k, l, n) => `<button class="chip ${FU.filter === k ? "on" : ""}" data-fuf="${k}">${l}${n != null ? " " + n : ""}</button>`;
+  const meetAll = all.flatMap((t) => (t.log || []).filter((e) => e.type === "meeting").map((e) => ({ ...e, task: t })));
+  const ext = all.flatMap((t) => (t.log || []).filter((e) => e.type === "extend" && e.data?.from));
+  const extDays = ext.reduce((a, e) => a + Math.max(0, Math.round((Date.parse(e.data.to) - Date.parse(e.data.from)) / DAY)), 0);
+  const reasons = {}; for (const t of all) for (const e of t.log || []) if ((e.type === "notdone" || (e.type === "extend" && e.data?.from)) && e.data?.reason) reasons[e.data.reason] = (reasons[e.data.reason] || 0) + 1;
+  const rmax = Math.max(1, ...Object.values(reasons));
+  const closedAll = closed.concat(nd);
+  const withM = closedAll.filter((r) => (r.t.log || []).some((e) => e.type === "meeting" && e.data?.status === "held")), noM = closedAll.filter((r) => !withM.includes(r));
+  const rate = (arr) => arr.length ? Math.round(arr.filter((r) => r.t.status === "closed" && !(r.t.due && Date.parse(r.t.closedAt) > Date.parse(r.t.due) + DAY / 2)).length / arr.length * 100) : null;
+  const avgDays = closed.length ? fmt1(closed.reduce((a, r) => a + (Date.parse(r.t.closedAt) - Date.parse(r.t.at)) / DAY, 0) / closed.length) : "—";
+  const byP = people.map((e) => { const mine = rows.filter((r) => (r.t.to || []).includes(e)); const cl = mine.filter((r) => r.t.status === "closed");
+    return { e, n: mine.length, open: mine.filter((r) => r.t.status === "open").length, ontime: cl.filter((r) => !(r.t.due && Date.parse(r.t.closedAt) > Date.parse(r.t.due) + DAY / 2)).length, late: cl.filter((r) => r.t.due && Date.parse(r.t.closedAt) > Date.parse(r.t.due) + DAY / 2).length,
+      nd: mine.filter((r) => r.t.status === "notdone").length, ext: mine.reduce((a, r) => a + (r.t.log || []).filter((x) => x.type === "extend" && x.data?.from).length, 0), meet: mine.reduce((a, r) => a + (r.t.log || []).filter((x) => x.type === "meeting").length, 0),
+      over: mine.filter((r) => r.f.s.k === "overdue").length, avg: cl.length ? fmt1(cl.reduce((a, r) => a + (Date.parse(r.t.closedAt) - Date.parse(r.t.at)) / DAY, 0) / cl.length) : "—" }; });
+  const sub = all.length ? `Of <b>${fuPl(all.length, "task")}</b> you assigned: <b>${track}</b> on track, <b>${risk}</b> behind, <b>${over}</b> overdue${fixed ? `, <b>${fixed}</b> look done` : ""}, <b>${closed.length + nd.length}</b> closed.${open.some((r) => !r.t.due) ? ` <b>${open.filter((r) => !r.t.due).length}</b> still need a timeline.` : ""}` : "When you email someone from Pulse with “Track it” ticked, the task appears here with its timeline.";
+  return `<section class="fu-page">
+    <div class="th-date">Follow-ups${all.length ? ` · since ${fuDay(all[all.length - 1].at)}` : ""}</div>
+    <h1 class="fu-h1">${head}</h1><p class="fu-sub">${sub}</p>
+    <div class="fu-strip"><div><span>Assigned</span><b>${all.length}</b><em>to ${fuPl(people.length, "person").replace("persons", "people")}</em></div><div><span>On track</span><b>${track}</b><em>at or ahead of pace</em></div><div><span>At risk</span><b class="${risk ? "warn" : ""}">${risk}</b><em>behind pace</em></div><div><span>Overdue</span><b class="${over ? "bad" : ""}">${over}</b><em>past due date</em></div><div><span>Check-ins due</span><b>${ck.length}</b><em>${ck.length ? esc(ck[0].t.title.slice(0, 28)) + (ck.length > 1 ? "…" : "") : "none today"}</em></div><div><span>Closed</span><b>${closed.length + nd.length}</b><em>${onTime} on time · ${nd.length} not finished</em></div></div>
+    <div class="fu-row2"><h2>Your follow-ups</h2><div class="chips">${chip("all", "All", all.length)}${chip("open", "Open", open.length)}${chip("overdue", "Overdue", over)}${chip("risk", "At risk", risk)}${chip("track", "On track", track)}${chip("nodate", "No timeline", cnt("nodate"))}${chip("closed", "Closed", closed.length + nd.length)}${people.map((e) => `<button class="chip ${FU.who === e ? "on" : ""}" data-fuwho="${esc(e)}">${esc(fuName(e))}</button>`).join("")}</div></div>
+    <div class="fu-list">${shown.length ? shown.map((r) => fuRow(r.t)).join("") : `<div class="fu-empty">${all.length ? "Nothing matches this filter." : "No follow-ups yet. Use the ✉ button on any item, keep “Track it” ticked, and set a timeline."}</div>`}</div>
+    <p class="fu-legend">Bar = progress towards the target · ● check-ins · ◆ due date · | today · “Pace” compares progress with the time used.</p>
+    <div class="fu-row2"><h2>Is the plan working?</h2><span class="small muted">Daily snapshots · ● days you assigned work · dashed line = target</span></div>
+    <div class="fu-charts">${["wip", "stale", "lead", "review"].map((id) => fuSpark(id, all)).join("")}</div>
+    <div class="fu-row2"><h2>Outcomes</h2><span class="small muted">From the updates you record on each task</span></div>
+    <div class="fu-strip"><div><span>Closed on time</span><b class="ok">${onTime}</b><em>of ${closed.length} closed</em></div><div><span>Closed late</span><b>${closed.length - onTime}</b><em>after the due date</em></div><div><span>Not finished</span><b class="${nd.length ? "bad" : ""}">${nd.length}</b><em>closed without result</em></div><div><span>Extended</span><b class="${ext.length ? "warn" : ""}">${ext.length}</b><em>${ext.length ? "+" + fuPl(extDays, "day") + " in total" : "—"}</em></div><div><span>Meetings</span><b>${meetAll.length}</b><em>${meetAll.filter((m) => m.data?.status === "held").length} held · ${meetAll.filter((m) => m.data?.status === "cancelled").length} cancelled</em></div><div><span>Avg days to close</span><b>${avgDays}</b><em>closed tasks</em></div></div>
+    <div class="fu-cols"><div class="fu-card"><h3>Why tasks weren't finished or were extended</h3>${Object.keys(reasons).length ? Object.entries(reasons).sort((a, b) => b[1] - a[1]).map(([r, n]) => `<div class="fu-hb"><span>${esc(r)}</span><i style="width:${n / rmax * 100}%"></i><b>${n}</b></div>`).join("") : `<p class="small muted">Reasons appear here when you mark a task Not finished or Extend it.</p>`}</div>
+      <div class="fu-card"><h3>Do meetings help?</h3>${closedAll.length ? `<div class="fu-hb"><span>With a meeting</span><i class="ok" style="width:${rate(withM) ?? 0}%"></i><b>${rate(withM) ?? "—"}${rate(withM) != null ? "%" : ""}</b></div><div class="fu-hb"><span>Without a meeting</span><i class="grey" style="width:${rate(noM) ?? 0}%"></i><b>${rate(noM) ?? "—"}${rate(noM) != null ? "%" : ""}</b></div><p class="small muted">Share of closed tasks finished on time.</p>` : `<p class="small muted">Shows once some tasks are closed.</p>`}</div></div>
+    <div class="fu-row2"><h2>Who acts on what you send</h2></div>
+    <div class="tablewrap"><table><thead><tr><th>Person</th><th class="num">Assigned</th><th class="num">Open</th><th class="num">On time</th><th class="num">Late</th><th class="num">Not finished</th><th class="num">Extended</th><th class="num">Meetings</th><th class="num">Overdue now</th><th class="num">Avg days to close</th></tr></thead><tbody>${byP.map((p) => `<tr><td><b>${esc((S.data.people || []).find((u) => u.email === p.e)?.name || p.e)}</b></td><td class="num">${p.n}</td><td class="num">${p.open}</td><td class="num">${p.ontime}</td><td class="num">${p.late}</td><td class="num">${p.nd}</td><td class="num">${p.ext}</td><td class="num">${p.meet}</td><td class="num">${p.over ? `<b class="bad">${p.over}</b>` : 0}</td><td class="num">${p.avg}</td></tr>`).join("") || `<tr><td colspan="10" class="muted">No one yet.</td></tr>`}</tbody></table></div>
+  </section>${FU.open && all.find((t) => t.id === FU.open) ? `<div class="fu-scrim" data-fuclose></div>` + fuDrawer(all.find((t) => t.id === FU.open)) : ""}`;
+}
+
+/* ---------- interactions ---------- */
+document.addEventListener("click", (e) => {
+  const g = (s) => e.target.closest(s);
+  let b;
+  if ((b = g("[data-fuf]"))) { FU.filter = b.dataset.fuf; render(); }
+  else if ((b = g("[data-fuwho]"))) { FU.who = FU.who === b.dataset.fuwho ? "" : b.dataset.fuwho; render(); }
+  else if ((b = g("[data-fuclose]"))) { FU.open = null; FU.mode = null; render(); }
+  else if ((b = g("[data-fuopen]"))) { e.preventDefault(); FU.open = b.dataset.fuopen; FU.mode = "fumode" in b.dataset ? (b.dataset.fumode || null) : null; render(); }
+  else if ((b = g("[data-fuask]"))) { const t = fuTasks().find((x) => x.id === b.dataset.fuask); if (t) openCompose(fuUpdateDraft(t)); }
+  else if ((b = g("[data-fuck]"))) { const t = fuTasks().find((x) => x.id === b.dataset.fuck); if (t) { const f = fuState(t); f.ckDue.forEach((c) => fuLog(t, { type: "checkin", data: c, text: `Check-in ${fuDay(c)}: ${f.pct != null ? Math.round(f.pct * 100) + "% done" : "checked"}${f.timePct != null ? `, ${Math.round(f.timePct * 100)}% of the time used` : ""}` })); fuSave("Check-in recorded"); } }
+  else if ((b = g("[data-fureopen]"))) { const t = fuTasks().find((x) => x.id === b.dataset.fureopen); if (t) { t.status = "open"; t.closedAt = null; fuLog(t, { type: "reopen", text: "Reopened" }); fuSave("Reopened"); } }
+  else if ((b = g("[data-fuquick]"))) { const t = fuTasks().find((x) => x.id === b.dataset.id); if (t) { t.status = "closed"; t.closedAt = new Date().toISOString(); fuLog(t, { type: "close", text: "Closed: no longer flagged", data: { result: "met" } }); fuSave("Closed"); } }
+});
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("[data-fuform]"); if (!f) return; e.preventDefault();
+  const t = fuTasks().find((x) => x.id === f.dataset.id); if (!t) return;
+  const v = (n) => f.elements[n]?.value?.trim() || "";
+  const kind = f.dataset.fuform;
+  if (kind === "close") { t.status = "closed"; t.closedAt = new Date(v("when") + "T17:00:00+04:00").toISOString(); t.reason = null; fuLog(t, { type: "close", text: `Closed${v("result") === "partial" ? " (partly met)" : ""}`, note: v("note"), data: { result: v("result") } }); }
+  else if (kind === "notdone") { t.status = "notdone"; t.closedAt = new Date().toISOString(); t.reason = v("reason"); fuLog(t, { type: "notdone", text: `Closed as not finished: ${v("reason")}`, note: v("note"), data: { reason: v("reason") } }); }
+  else if (kind === "extend") {
+    if (!v("due")) return alert("Pick a due date.");
+    const from = t.due, to = new Date(v("due") + "T17:00:00+04:00").toISOString();
+    t.due = to; if (v("ck")) t.checkins = [...(t.checkins || []).filter((c) => Date.parse(c) <= fuNow()), new Date(v("ck") + "T09:00:00+04:00").toISOString()];
+    if (!from && v("target")) { t.target = v("target"); const n = v("target").match(/\d+/); t.targetNum = n ? +n[0] : 0; }
+    fuLog(t, from ? { type: "extend", text: `Extended ${fuDay(from)} → ${fuDay(to)}: ${v("reason")}`, note: v("note"), data: { from, to, reason: v("reason") } } : { type: "extend", text: `Timeline set: due ${fuDay(to)}${v("ck") ? ", check-in " + fuDay(v("ck") + "T09:00:00+04:00") : ""}`, note: v("note"), data: { to } });
+  }
+  else if (kind === "meeting") { fuLog(t, { type: "meeting", text: `Meeting ${v("status")} with ${v("with")} (${fuDT(v("when"))})`, note: v("note"), data: { with: v("with"), when: v("when"), status: v("status") } }); }
+  else if (kind === "note") { if (!v("note")) return; fuLog(t, { type: "note", text: "Note", note: v("note") }); }
+  FU.mode = null; fuSave("Saved");
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && FU.open && !document.querySelector(".mail-bg,.nt-bg")) { FU.open = null; FU.mode = null; render(); } });
+
+/* ticking Done on a check-in item records the check-in on its task */
+document.addEventListener("click", (e) => {
+  const d = e.target.closest("[data-done]"); if (!d || !/^ck-/.test(d.dataset.done)) return;
+  const it = priorityItems().find((i) => i.id === d.dataset.done), t = it && fuTasks().find((x) => x.id === it.task); if (!t) return;
+  const f = fuState(t); fuLog(t, { type: "checkin", data: it.checkin, text: `Check-in ${fuDay(it.checkin)}: ${f.pct != null ? Math.round(f.pct * 100) + "% done" : "checked"}` });
+}, true);
 
 /* ===== START ===== */
 let started = false;
