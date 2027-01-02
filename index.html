@@ -426,6 +426,12 @@ td.wrap{white-space:normal;max-width:380px}
   .pp-modal{max-width:640px;max-height:90vh;overflow:auto} .pp-modal.sm{max-width:460px} .pp-modal label{display:block;font-size:13px;margin-top:10px} .pp-step{border-top:1px solid var(--line);padding-top:12px;margin-top:12px} .pp-step > b{font-size:14px} .pp-step p{margin:2px 0 6px}
   .pp-grow{display:flex;align-items:center;gap:8px;margin-top:6px} .pp-grow .inp{flex:1} .pp-grow small{font-size:11.5px;color:#1F7A44;white-space:nowrap}
   @media (max-width:900px){.pp-sig{grid-template-columns:1fr 1fr}.pp-cols{grid-template-columns:1fr}.pp-strip{grid-template-columns:1fr 1fr}.pp-outs{grid-template-columns:1fr}}
+
+  /* ---------- ask copilot ---------- */
+  .mail.ac{max-width:680px} .ac .ac-t{width:100%;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;background:#FCFCFD}
+  .ac .ac-key{background:#F4F1FB;border-radius:8px;padding:6px 10px} .ac .ac-key span{color:var(--faint,#9AA1B0)} .ac .mail-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px} .ac .mail-f .btn{width:auto!important}
+  .ac .mail-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px} .ac .mail-h b{font-size:16px} .ac .x{border:0;background:none;font-size:20px;cursor:pointer;width:auto!important}
+  .ws-sug.ws-ac{border-style:dashed;color:var(--p)}
   /* ---------- workspace side panel ---------- */
   .ws-split{display:flex;align-items:flex-start;min-height:100vh}
   .ws-col{flex:1;min-width:0;container-type:inline-size}
@@ -895,7 +901,7 @@ function settingsView() {
   const ju = {}; for (const i of d.jira?.issues || []) if (i.a) ju[i.a] = i.an; for (const w of d.jira?.worklogs || []) if (w.a) ju[w.a] = w.an;
   const gh = [...new Set((d.github?.commits || []).map(ghKey).concat((d.github?.prs || []).map((x) => (x.login || "").toLowerCase())).filter(Boolean))].sort();
   const ms = d.people || [], excl = new Set(S.map.exclude || []);
-  return `${typeof accessEditor === "function" ? accessEditor() : ""}${deptEditor()}${typeof statusEditor === "function" ? statusEditor() : ""}
+  return `${typeof accessEditor === "function" ? accessEditor() : ""}${deptEditor()}${typeof statusEditor === "function" ? statusEditor() : ""}${typeof copilotEditor === "function" ? copilotEditor() : ""}
     <h2 class="sec" style="margin-top:34px">People and accounts</h2>
     <div class="info">Match each person's Jira and GitHub accounts to their Microsoft account. The dashboard guesses from names; anything you set here overrides the guess. Only managers can see or change this.</div>
     <div class="tablewrap"><table id="mapT"><thead><tr><th>Microsoft account</th><th>Department</th><th>Jira account(s)</th><th>GitHub login(s)</th><th>Show</th></tr></thead><tbody>${ms.map((u) => { const p = P.find((x) => x.key === u.email);
@@ -2127,7 +2133,7 @@ function workspaceView() {
   return wspFrame(`<div class="ws ws-chat">
     <div class="ws-top"><span>Workspace</span><button class="btn ghost" data-wsclear>New conversation</button></div>
     <div class="ws-thread" id="wsThread">${WS.msgs.map((m) => m.role === "me" ? `<div class="ws-me">${m.html}</div>` : `<div class="ws-ai"><span class="ws-mark sm"></span><div class="ws-body">${m.html}</div></div>`).join("")}</div>
-    <div class="ws-dock">${composer}<div class="ws-sugs sm">${WS_SUGS.slice(0, 4).map((s) => `<button class="ws-sug" data-ws="${esc(s)}">${esc(s)}</button>`).join("")}</div></div></div>`);
+    <div class="ws-dock">${composer}<div class="ws-sugs sm">${WS_SUGS.slice(0, 4).map((s) => `<button class="ws-sug" data-ws="${esc(s)}">${esc(s)}</button>`).join("")}${typeof acBtn === "function" ? acBtn("chat", "ws-sug ws-ac") : ""}</div></div></div>`);
 }
 function bindWorkspace() {
   const f = document.getElementById("wsForm"), i = document.getElementById("wsIn");
@@ -2741,7 +2747,7 @@ function wspItemView(id) {
     ${wspEvidence(it)}
     ${wspHistory(it.id)}`;
   const link = it.link ? (wspExt(it.link) ? `<a class="btn ghost" href="${esc(it.link)}" target="_blank" rel="noopener">${/github/.test(it.link) ? "GitHub" : "Jira"} ↗</a>` : `<a class="btn ghost" href="${esc(homeLink(it.link))}" title="Leave the Workspace and open this section">${esc(it.linkText || "Go to section")}</a>`) : "";
-  const foot = st === "open" ? `${mailBtn(it, "btn mail")}<span class="wsp-later"><button class="btn ghost" data-wsplater="${esc(it.id)}">Later ▾</button></span><button class="btn ok" data-done="${esc(it.id)}" data-rec="${it.recurring ? 1 : 0}">Done</button><span class="wsp-sp"></span>${link}`
+  const foot = st === "open" ? `${mailBtn(it, "btn mail")}<span class="wsp-later"><button class="btn ghost" data-wsplater="${esc(it.id)}">Later ▾</button></span><button class="btn ok" data-done="${esc(it.id)}" data-rec="${it.recurring ? 1 : 0}">Done</button><span class="wsp-sp"></span>${typeof acBtn === "function" ? acBtn(`item:${it.id}`) : ""}${link}`
     : `<button class="btn ghost" data-wspreopen="${esc(it.id)}">Bring it back</button><span class="wsp-sp"></span>${link}`;
   return { title: it.cat || "Item", body, foot };
 }
@@ -2766,14 +2772,14 @@ function wspPersonView(i) {
     ${tasks.length ? `<div class="wsp-sec">Follow-ups</div><div class="wsp-list">${tasks.map((t) => `<button class="wsp-row" data-wsp="followup:${t.id}"><i class="dot p2"></i><span><b>${esc(t.title)}</b><small>${esc(fuState(t).s.l)} · to ${esc((t.to || []).map(fuName).join(", "))}</small></span><i>›</i></button>`).join("")}</div>` : ""}
     ${wspTickets(work, "Oldest tickets being worked on", jl)}`;
   const em = [...p.emails][0];
-  const foot = `${em ? `<button class="btn mail" data-wspmail="${esc(em)}">✉ Email ${esc(fuNice(p.name).split(" ")[0])}</button>` : ""}<span class="wsp-sp"></span><button class="btn ghost" data-wspfull="${+i}">Full profile</button>${jl ? `<a class="btn ghost" href="${esc(jl)}" target="_blank" rel="noopener">Jira ↗</a>` : ""}`;
+  const foot = `${em ? `<button class="btn mail" data-wspmail="${esc(em)}">✉ Email ${esc(fuNice(p.name).split(" ")[0])}</button>` : ""}<span class="wsp-sp"></span>${typeof acBtn === "function" ? acBtn(`person:${+i}`) : ""}<button class="btn ghost" data-wspfull="${+i}">Full profile</button>${jl ? `<a class="btn ghost" href="${esc(jl)}" target="_blank" rel="noopener">Jira ↗</a>` : ""}`;
   return { title: "Person", body, foot };
 }
 function wspFollowupView(id) {
   const t = (typeof fuTasks === "function" ? fuTasks() : []).find((x) => x.id === id);
   if (!t) return { title: "Follow-up", body: `<p class="wsp-empty">This follow-up has been removed.</p>` };
   if (FU.open !== id) FU.open = id;
-  return { title: "Follow-up", body: `<div class="wsp-fu">${fuDrawer(t)}</div>`, foot: t.status === "open" ? `<button class="btn mail" data-fuask="${t.id}">✉ Ask for an update</button><span class="wsp-sp"></span><a class="btn ghost" href="#followups" title="Leave the Workspace and open Follow-ups">All follow-ups</a>` : "" };
+  return { title: "Follow-up", body: `<div class="wsp-fu">${fuDrawer(t)}</div>`, foot: t.status === "open" ? `<button class="btn mail" data-fuask="${t.id}">✉ Ask for an update</button><span class="wsp-sp"></span>${typeof acBtn === "function" ? acBtn(`followup:${t.id}`) : ""}<a class="btn ghost" href="#followups" title="Leave the Workspace and open Follow-ups">All follow-ups</a>` : "" };
 }
 
 /* ---------- frame ---------- */
@@ -3312,6 +3318,100 @@ document.addEventListener("submit", (e) => {
   }
 });
 function confirmLetter() { return true; } /* the email window opens for review; nothing is sent until you press Send */
+
+/* ===== ASK COPILOT: hand a question plus Pulse's checked numbers to the free Microsoft 365 Copilot Chat.
+   Copilot Chat has no API, so this copies a prompt and opens Copilot; nothing leaves Pulse until you paste it.
+   Names and emails are replaced with "Person A, B…" by default. Switch it off in Settings → Ask Copilot. ===== */
+const COPILOT_URL = "https://m365copilot.com/";
+const acOn = () => S.map?.features?.askCopilot !== false;
+
+/* replace staff names and emails with neutral labels; returns text and the key (kept in Pulse, never copied) */
+function acScrub(text) {
+  const key = new Map(), label = (n) => { if (!key.has(n)) key.set(n, "Person " + String.fromCharCode(65 + key.size)); return key.get(n); };
+  const names = new Set();
+  for (const p of P || []) { if (!p.name) continue; names.add(p.name); names.add(fuNice(p.name)); }
+  for (const u of S.data?.people || []) if (u.name) names.add(u.name);
+  const canon = (n) => { const p = (P || []).find((x) => x.name === n || fuNice(x.name) === n) || (S.data?.people || []).find((x) => x.name === n); return p ? fuNice(p.name) : n; };
+  let out = text.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, (e) => { const n = fuName ? fuName(e) : e; return label(canon(n && n !== e ? n : e)); });
+  [...names].filter((n) => n && n.length > 2).sort((a, b) => b.length - a.length).forEach((n) => {
+    const re = new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "gi"); out = out.replace(re, () => label(canon(n)));
+  });
+  /* first names on their own, once the full names are done */
+  const firsts = new Map(); for (const n of names) { const f = fuNice(n).split(" ")[0]; if (f.length > 2) firsts.set(f, canon(n)); }
+  firsts.forEach((full, f) => { out = out.replace(new RegExp(`\\b${f}\\b(?!\\s+[A-Z])`, "g"), () => label(full)); });
+  return { text: out, key };
+}
+const AC_INTRO = "I manage a small software company (Avaibe). Our internal dashboard flagged the following. Please explain in plain language what is most likely going on, what I might be missing, and suggest three practical next steps. Keep it short and specific.";
+function acPromptForItem(id) {
+  const it = typeof wspItemOf === "function" ? wspItemOf(id) : null; if (!it) return null;
+  const ev = document.querySelector(".wsp-b")?.cloneNode(true);
+  ev?.querySelectorAll(".wsp-add, button.wsp-chip, .wsp-kick").forEach((n) => n.remove());
+  const facts = ev ? [...ev.querySelectorAll(".wsp-facts div")].map((d) => `- ${d.querySelector("span")?.textContent}: ${d.querySelector("b")?.textContent}`).join("\n") : "";
+  const tk = ev ? [...ev.querySelectorAll(".wsp-tk a")].slice(0, 8).map((a) => `- ${a.querySelector("span")?.textContent} (${a.querySelector("em")?.textContent})`).join("\n") : "";
+  const notes = ((PR.state.notes || {})[id] || []).map((n) => `- ${n.text}`).join("\n");
+  return `${AC_INTRO}\n\nIssue: ${it.title}\nWhy it was flagged: ${it.why}${it.steps?.length ? `\nSteps the dashboard suggests: ${it.steps.join("; ")}` : ""}${facts ? `\n\nNumbers:\n${facts}` : ""}${tk ? `\n\nOldest tickets involved:\n${tk}` : ""}${notes ? `\n\nMy notes so far:\n${notes}` : ""}`;
+}
+function acPromptForPerson(i) {
+  const p = P[+i]; if (!p) return null;
+  const x = metricsFor(p, range()), iss = (S.data.jira?.issues || []).filter((t) => t.cat !== "done" && t.a && p.jira.has(t.a) && (S.subtasks || !t.sub));
+  return `I manage a small software company (Avaibe). Here are one team member's numbers for the last ${S.period} days (${deptOf(p)?.name || "no department"}). What stands out, what questions should I ask them in a one-to-one, and what would be unfair to conclude from these numbers alone?\n\n- Tickets done: ${x.done}\n- Being worked on now: ${iss.filter(isWork).length}\n- Waiting in testing or review: ${iss.filter(isWait).length}\n- Hours on the clock: ${fmt0(x.clockH)}\n- Days clocked in: ${x.days}`;
+}
+function acPromptForFollowup(id) {
+  const t = fuTasks().find((x) => x.id === id); if (!t) return null;
+  return `${AC_INTRO}\n\nFollow-up: ${t.title}\nSent ${fuDay(t.at)} to ${(t.to || []).join(", ")}, due ${t.due ? fuDay(t.due) : "no date"}.\nTarget: ${t.target || "not set"}\nStatus: ${fuState(t).s.l}\n\nHistory:\n${(t.log || []).slice(-8).map((l) => `- ${fuDay(l.t)}: ${l.text}`).join("\n") || "- none"}`;
+}
+function acPromptForChat() {
+  const q = document.getElementById("wsIn")?.value.trim() || [...(WS.msgs || [])].reverse().find((m) => m.who === "me")?.text || "";
+  const today = wsOpen().slice(0, 8).map((x, n) => `${n + 1}. ${x.title} (${x.p === 1 ? "today" : x.p === 2 ? "this week" : "this month"}): ${x.why}`).join("\n");
+  return `I manage a small software company (Avaibe). ${q ? `My question: ${q}` : "Help me decide what to focus on today."}\n\nWhat our internal dashboard says needs attention:\n${today || "Nothing flagged."}`;
+}
+
+/* preview: you see and can edit exactly what will be copied */
+function acOpen(raw, where) {
+  if (!raw) return toast("Nothing to send from here yet.");
+  const sc = acScrub(raw);
+  const el = document.createElement("div"); el.className = "mail-bg ac-bg";
+  el.innerHTML = `<div class="mail ac" role="dialog" aria-label="Ask Copilot">
+    <div class="mail-h"><b>Ask Copilot</b><button class="x" data-acx aria-label="Close">×</button></div>
+    <p class="small muted">This is exactly what will be copied. Edit it if you like. It only leaves Pulse when you paste it into Copilot, and it stays under your company's Microsoft data protection.</p>
+    <label class="chk ac-keep"><input type="checkbox" data-acnames> Use real names instead of Person A, B…</label>
+    ${sc.key.size ? `<p class="small muted ac-key">${[...sc.key].map(([n, l]) => `${esc(l)} = ${esc(n)}`).join(" · ")} <span>(this key stays in Pulse)</span></p>` : ""}
+    <textarea class="ac-t" rows="14">${esc(sc.text)}</textarea>
+    <div class="mail-f"><span class="small muted">Copilot opens in a new tab. Paste with ${/Mac/.test(navigator.platform) ? "⌘V" : "Ctrl+V"}, then press Enter.</span><span style="flex:1"></span><button class="btn ghost" data-acx>Cancel</button><button class="btn go" data-acgo>Copy and open Copilot ↗</button></div></div>`;
+  document.body.appendChild(el);
+  const ta = el.querySelector(".ac-t"), close = () => el.remove();
+  el.addEventListener("click", async (e) => {
+    if (e.target === el || e.target.closest("[data-acx]")) return close();
+    if (e.target.closest("[data-acgo]")) {
+      const w = window.open(COPILOT_URL, "_blank", "noopener");
+      try { await navigator.clipboard.writeText(ta.value); toast("Copied. Paste it into Copilot and press Enter."); }
+      catch { ta.select(); document.execCommand?.("copy"); toast("Select-all and copy the text, then paste it into Copilot."); }
+      if (!w) toast("Your browser blocked the new tab. Open m365copilot.com and paste."); close();
+    }
+  });
+  el.querySelector("[data-acnames]").onchange = (e) => { ta.value = e.target.checked ? raw : sc.text; el.querySelector(".ac-key")?.toggleAttribute("hidden", e.target.checked); };
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest?.("[data-ac]"); if (!b || !acOn()) return;
+  const [k, ...r] = b.dataset.ac.split(":"), id = r.join(":");
+  acOpen(k === "item" ? acPromptForItem(id) : k === "person" ? acPromptForPerson(id) : k === "followup" ? acPromptForFollowup(id) : acPromptForChat(), k);
+});
+const acBtn = (ref, cls = "btn ghost") => acOn() ? `<button class="${cls} ac-btn" data-ac="${ref}" title="Copy this with its numbers and open Microsoft Copilot">Ask Copilot ↗</button>` : "";
+
+/* Settings → switch it on or off for everyone */
+function copilotEditor() {
+  return `<h2 class="sec" style="margin-top:34px">Ask Copilot</h2>
+    <div class="info">Adds an <b>Ask Copilot ↗</b> button to the Workspace and its side panel. It copies the question with Pulse's numbers (names replaced with Person A, B… unless you choose otherwise) and opens the free Microsoft 365 Copilot Chat. Nothing is sent until someone pastes it.</div>
+    <label class="chk" style="margin:8px 0 12px"><input type="checkbox" id="acOn" ${acOn() ? "checked" : ""}> Show the Ask Copilot button</label>
+    <button class="primary" id="saveAc">Save</button> <span id="acMsg" class="small"></span>`;
+}
+document.addEventListener("click", async (e) => {
+  if (!e.target.closest?.("#saveAc")) return;
+  const m = document.getElementById("acMsg"), on = document.getElementById("acOn").checked;
+  S.map.features = { ...(S.map.features || {}), askCopilot: on }; if (m) m.textContent = "Saving…";
+  try { await saveMapNow(); const m2 = document.getElementById("acMsg"); if (m2) m2.textContent = on ? "Saved. The button is on." : "Saved. The button is off for everyone."; }
+  catch (err) { const m2 = document.getElementById("acMsg"); if (m2) m2.textContent = "Couldn't save: " + err.message; }
+});
 
 /* ===== START ===== */
 let started = false;
